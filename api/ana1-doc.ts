@@ -1311,8 +1311,8 @@ Alles in eckigen Klammern ist Anweisung an dich, nie Text zum Abdrucken. Längen
 *(ganze Sektion weglassen, wenn die Daten fehlen)*
 [Für jedes angegebene Tor zwei bis drei Sätze. Die Bedeutung des Tores nimmst du AUSSCHLIESSLICH aus der Liste der 64 Tore in diesem Prompt. Bewusste Sonne: bewusste Identität und Richtung. Bewusste Erde: die Erdung, die sie bewusst trägt. Unbewusste Sonne: die Antriebskraft des Körpers, wirkt bevor sie denkt. Unbewusste Erde: woraus sie Kraft zieht, ohne es zu wissen.]
 
-## 4c. WIE DU DICH DURCH DIE WELT BEWEGST — DEINE VARIABLES
-*(ganze Sektion weglassen, wenn die Variables fehlen)*
+## 4c. WIE DU DICH DURCH DIE WELT BEWEGST — DEINE VARIABLEN
+*(ganze Sektion weglassen, wenn die Variablen fehlen)*
 [Für jede angegebene Variable zwei bis drei Sätze plus einen konkreten Alltagstipp. In menschlicher Sprache: wie sie isst und ihren Tag baut, welche Umgebung sie trägt, wie ihr Kopf arbeitet, wie sie in die Zukunft schaut. VERBOTEN: Pfeil, links oben, rechts unten.]
 Begriffe: Verdauung (Aktiv / Passiv), Umgebung (Beständig / Wechselnd), Bewusstsein (Strategisch / Rezeptiv), Perspektive (Fokussiert / Peripher).
 
@@ -1376,7 +1376,7 @@ Autoritäten: Emotionale Autorität (Solarplexus) · Sakrale Autorität · Milz-
 Zentren: Kopfzentrum · Ajna-Zentrum · Kehlzentrum · G-Zentrum (Identität) · Herzzentrum (Ego) · Solarplexus-Zentrum · Sakralzentrum · Milzzentrum · Wurzelzentrum.
 Signatur: Zufriedenheit (Generator) · Zufriedenheit und Begeisterung (MG) · Erfolg (Projektor) · Frieden (Manifestor) · Freude, Überraschung (Reflektor).
 Nicht-Selbst-Thema: Frustration (Generator) · Frustration und Zorn (MG) · Verbitterung (Projektor) · Wut (Manifestor) · Enttäuschung (Reflektor).
-Weitere Begriffe: Bodygraph · Tor / Tore · Kanal / Kanäle · definiert / undefiniert (offen) · Profil · Linie · Variables · Bewusste Sonne · Bewusste Erde · Unbewusste Sonne · Unbewusste Erde.
+Weitere Begriffe: Bodygraph · Tor / Tore · Kanal / Kanäle · definiert / undefiniert (offen) · Profil · Linie · Variablen · Bewusste Sonne · Bewusste Erde · Unbewusste Sonne · Unbewusste Erde.
 
 ── 7. NAMEN DER 36 KANÄLE (DE) – du verwendest AUSSCHLIESSLICH diese Namen, nie englische ──
 
@@ -1438,6 +1438,39 @@ Korzystaj wyłącznie ze statusów Centrów wyraźnie podanych
 w analizie źródłowej. Jeśli nie można ustalić statusu
 któregoś Centrum, nie zgaduj i zaznacz brak danych.`;
   
+
+// Splity (definicja) liczone w kodzie — AI nie zgaduje, czy obszary są połączone
+const GATE_CENTER: Record<number,string> = {};
+([
+  ['Head',[64,61,63]], ['Ajna',[47,24,4,17,43,11]], ['Gardło',[62,23,56,35,12,45,33,8,31,20,16]],
+  ['G',[1,13,25,46,2,15,10,7]], ['Serce',[21,40,26,51]], ['SplotS',[6,37,22,36,30,55,49]],
+  ['Sakralne',[34,5,14,29,59,9,3,42,27]], ['Śledziona',[48,57,44,50,32,28,18]], ['Root',[53,60,52,19,39,41,58,38,54]],
+] as [string, number[]][]).forEach(([c, gs]) => gs.forEach(g => { GATE_CENTER[g] = c; }));
+const ALL_CHANNELS: [number,number][] = [[1,8],[2,14],[3,60],[4,63],[5,15],[6,59],[7,31],[9,52],[10,20],[10,34],[10,57],[11,56],[12,22],[13,33],[16,48],[17,62],[18,58],[19,49],[20,34],[20,57],[21,45],[23,43],[24,61],[25,51],[26,44],[27,50],[28,38],[29,46],[30,41],[32,54],[34,57],[35,36],[37,40],[39,55],[42,53],[47,64]];
+const chPairs: [number,number][] = (Array.isArray(detectedChs) ? detectedChs : [])
+  .map((c: string) => String(c).split('-').map(Number) as [number,number])
+  .filter(([a,b]: [number,number]) => GATE_CENTER[a] && GATE_CENTER[b]);
+const parent: Record<string,string> = {};
+const find = (x: string): string => (parent[x] === x ? x : (parent[x] = find(parent[x])));
+chPairs.forEach(([a,b]) => { const A = GATE_CENTER[a], B = GATE_CENTER[b]; parent[A] ??= A; parent[B] ??= B; parent[find(A)] = find(B); });
+const groups: Record<string,string[]> = {};
+CENTER_ORDER.filter(c => parent[c]).forEach(c => { (groups[find(c)] ??= []).push(CENTER_LABEL[c]); });
+const areas = Object.values(groups);
+const activeGates = new Set(String(gates || '').split(/[,\s\n]+/).map(Number).filter(n => n >= 1 && n <= 64));
+const bridges = new Set<number>();
+if (areas.length > 1) ALL_CHANNELS.forEach(([a,b]) => {
+  const A = GATE_CENTER[a], B = GATE_CENTER[b];
+  if (!parent[A] || !parent[B] || find(A) === find(B)) return;
+  if (activeGates.has(a) && !activeGates.has(b)) bridges.add(b);
+  if (activeGates.has(b) && !activeGates.has(a)) bridges.add(a);
+});
+const DEF_NAME = ['brak definicji (wszystkie Centra otwarte)', 'pojedyncza definicja — wszystkie zdefiniowane Centra połączone w jeden obszar', 'podwójna definicja (prosty split) — dwa oddzielne obszary', 'potrójny split — trzy oddzielne obszary', 'poczwórny split — cztery oddzielne obszary'];
+const splitBlock = Array.isArray(detectedChs)
+  ? `SPLITY / DEFINICJA (policzone w programie — nie licz samodzielnie): ${DEF_NAME[Math.min(areas.length, 4)]}
+${areas.map((g, i) => `Obszar ${i + 1}: ${g.join(' + ')}`).join('\n') || 'Brak zdefiniowanych obszarów.'}
+${bridges.size ? `Bramy-mosty (jedna brama, która połączyłaby obszary): ${[...bridges].sort((x, y) => x - y).join(', ')}` : ''}`
+  : `SPLITY: brak danych o kanałach — w rozdziale o Splitach opisz tylko ogólnie, czym są, bez określania rodzaju definicji tej osoby.`;
+
  if (!analysis && !sessionNotes) return new Response(JSON.stringify({ error: 'Brak danych sesji' }), { status: 400 });
 
   const varsLine = (varTraw || varSrod || varSwiad || varPersp)
@@ -1466,7 +1499,9 @@ DANE SŁOŃCE / ZIEMIA (sekcja 4b — użyj jeśli podane, pomiń całą sekcję
 ⊕ Ziemia Nieświadoma (Design Earth): ${earthDesign||"nie podano"}
 ${varsLine}
 
-WAŻNE: Wygeneruj kompletny dokument ze WSZYSTKIMI sekcjami (1-8, plus 4b jeśli dane podane). KSekcje 1-4 mają być KRÓTKIE — to przypomnienie po sesji, nie wykład. Sekcje 5 i 6 (Centra oraz Kanały i Bramy) to serce dokumentu — tam idzie głębia i objętość. Nie liczysz zdań. Centrów NIE wyliczasz samodzielnie — obie listy w danych powyżej są ostateczne i razem dają 9. Sekcja 5: dokładnie Centra z listy ZDEFINIOWANE, potem dokładnie te z listy NIEZDEFINIOWANE, żadnego nie pomijasz i żadnego nie przenosisz między listami. Opisz każdy aktywny kanał i bramy. Autorytet Sakralny opisuj WYŁĄCZNIE przez odczucie w ciele i miejsce, w którym się pojawia — nigdy przez zapis dźwięku w żadnej formie. Jeśli podano Variables — wygeneruj sekcję 4c ludzkim językiem, bez słowa "strzałki"; jeśli nie podano — pomiń 4c całkowicie. Zakończ unikalnym, poetyckim zdaniem tylko dla tej osoby.`;
+${splitBlock}
+
+WAŻNE: Wygeneruj kompletny dokument w NOWEJ kolejności: spis treści, potem rozdziały Variables (jeśli podane) → Typ → Strategia → Autorytet → Splity → Linie → Profil → Słońce i Ziemia (jeśli podane) → Centra → Kanały i Bramy → Pytania → Narzędzie. Głos zapraszający, nie nakazujący; każdy rozdział zaczyna mała scena z codzienności i ma co najmniej jeden przykład z codziennych czynności. Splity opisujesz WYŁĄCZNIE na podstawie bloku SPLITY / DEFINICJA powyżej. Autorytet zawsze przedstawiasz jako sposób podejmowania decyzji w zgodzie z własną naturą — wewnętrzny kompas. Typ, Strategia i Autorytet są zwięzłe (to przypomnienie po sesji); Profil pełniejszy; Centra oraz Kanały i Bramy to serce dokumentu — tam idzie głębia i objętość. Centrów NIE wyliczasz samodzielnie — obie listy w danych powyżej są ostateczne i razem dają 9: najpierw dokładnie te z listy ZDEFINIOWANE, potem dokładnie te z listy NIEZDEFINIOWANE, żadnego nie pomijasz. Opisz każdy aktywny kanał i bramy. Autorytet Sakralny opisuj WYŁĄCZNIE przez odczucie w ciele — nigdy przez zapis dźwięku. Variables ludzkim językiem, bez słowa "strzałki" (po niemiecku zawsze "Variablen"). Zakończ unikalnym zdaniem tylko dla tej osoby.`;
 
 const isGerman = lang === 'DE';
 
@@ -1540,7 +1575,7 @@ Autorität: Wie unterscheidet sich das Treffen einer
 Entscheidung von der Strategie?
 Profil: Was bedeuten die zwei Zahlen und die bewusste
 beziehungsweise unbewusste Linie?
-Variables: Welche vier Bereiche werden betrachtet?
+Variablen: Welche vier Bereiche werden betrachtet?
 Zentren: Was bedeuten definiert und undefiniert?
 Kanäle und Tore: Was ist ein Tor und wann bilden
 zwei passende aktive Tore einen vollständigen Kanal?
@@ -2440,9 +2475,101 @@ Pomiń obszary, dla których nie podano danych.
 Nie wstawiaj symboli strzałek w środek zdań.
 `;
 
+
+// Nowy głos + nowa kolejność rozdziałów + spis treści (grudzień 2026). Dopinany NA KOŃCU system promptu — ma pierwszeństwo.
+const STRUCTURE_PL = `
+════════════════════════════════════════════════════════════
+NOWY GŁOS I NOWA KOLEJNOŚĆ — MA PIERWSZEŃSTWO PRZED WSZYSTKIM POWYŻEJ
+════════════════════════════════════════════════════════════
+
+GŁOS: ZAPROSZENIE, NIE POLECENIE
+Dokument zaprasza czytelnika do własnego doświadczenia i obserwowania własnego życia. Nie nakazuje.
+- Unikasz trybu rozkazującego i słów "musisz", "powinnaś/powinieneś", "zrób", "pamiętaj, żeby". Zamiast tego: "możesz", "zapraszam Cię, żeby…", "jeśli masz ochotę, zauważ…", "ciekawe, jak to wygląda u Ciebie", "może zauważysz, że…". Najwyżej jedno łagodne polecenie na rozdział.
+- Piszesz jak opowieść: każdy rozdział zaczyna się od małej sceny z codzienności, w której czytelnik może się zobaczyć (poranna kawa, zakupy, droga do pracy, rozmowa przy kuchennym stole, wieczór na kanapie, telefon od przyjaciółki) — dopiero potem przychodzi znaczenie.
+- W każdym rozdziale co najmniej jeden konkretny przykład z codziennych czynności, opisany zmysłami i ciałem (co widać, co słychać, co dzieje się w brzuchu, w ramionach, w oddechu), żeby dało się to sobie wyobrazić i poczuć.
+- Czytelnik jest badaczem własnego życia, Ty jesteś przewodniczką. Rozdział kończysz zaproszeniem do obserwacji w najbliższych dniach, nie zadaniem domowym.
+
+SPIS TREŚCI (zaraz pod tytułem i podtytułem dokumentu, przed rozdziałem 1)
+Nagłówek: ## SPIS TREŚCI
+Pod nim dokładnie te linie, dokładnie w tej kolejności (pomiń linię rozdziału, którego nie generujesz):
+**Variables** — Pokazują, jak reagujesz na świat zewnętrzny.
+**Typ** — Pokazuje ważne cechy i to, czym wyróżnia się Twoje pole energii.
+**Strategia** — Pokazuje, jak najlepiej korzystać z tej energii. Przyjąć Strategię i nią żyć — to zadanie na całe życie.
+**Autorytet** — Pokazuje, jak podejmować decyzje w zgodzie z własną naturą. To Twój wewnętrzny kompas: pomaga poczuć, kiedy i jak decyzja dojrzewa.
+**Splity** — Pokazują wewnętrzny przepływ informacji i to, jak bardzo szukasz połączeń między Centrami.
+**Linie** — Pokazują Twoje zachowanie w ciągu dnia i w otoczeniu.
+**Profil** — To, co inni w Tobie dostrzegają.
+**Centra** — Mówią o Twoich podstawowych cechach i pomagają zrozumieć, jak działają Twoje wewnętrzne narzędzia.
+**Kanały i Bramy** — Pokazują Twoje stałe talenty i to, co Cię napędza.
+**Pytania do refleksji** — Sześć pytań do własnego obserwowania.
+**Narzędzie dla Ciebie** — Mała praktyka na najbliższe tygodnie.
+Spis treści nie brzmi jak słowniczek Human Design — to opis tego, co można obserwować we własnym doświadczeniu. Nie dopisujesz do niego definicji.
+
+NOWA KOLEJNOŚĆ ROZDZIAŁÓW (numeruj kolejno; rozdział pominięty z braku danych nie dostaje numeru):
+## 1. JAK ODBIERASZ ŚWIAT — TWOJE VARIABLES  (dawne 4c; pomiń, jeśli Variables nie podano)
+## 2. KIM JESTEŚ — TWÓJ TYP  (dawne 1)
+## 3. JAK DZIAŁAĆ — TWOJA STRATEGIA  (dawne 2)
+## 4. JAK DECYDOWAĆ — TWÓJ AUTORYTET  (dawne 3) — wprowadzenie ZAWSZE mówi, że Autorytet pokazuje, jak podejmować decyzje bardziej w zgodzie z własną naturą, i że to jest wewnętrzny kompas.
+## 5. JAK PŁYNIE W TOBIE ENERGIA — TWOJE SPLITY  (NOWY) — opierasz się WYŁĄCZNIE na bloku "SPLITY / DEFINICJA" z danych klienta. Nazwij obszary ludzkim językiem (np. "myślenie, które znajduje słowa" i "siła, która działa"), pokaż codzienną scenę, w której inni ludzie lub czas łączą obszary, i jak to wpływa na decyzje. Nigdy nie sugerujesz, że komuś czegoś brakuje albo że potrzebuje innych, by być pełnym. Przy pojedynczej definicji pokaż, że informacja płynie w nim jednym ciągiem; przy braku definicji — że wszystko przychodzi z otoczenia.
+## 6. TWÓJ RYTM DNIA — TWOJE LINIE  (NOWY, z dawnego Profilu) — obie linie profilu: jak ta osoba zachowuje się w ciągu dnia i w otoczeniu, kiedy potrzebuje wycofania, kiedy ciągnie ją do ludzi. Tu stosujesz WIEDZĘ O LINIACH PROFILU (wskazówki dla ciała z linii nieświadomej).
+## 7. JAK WIDZĄ CIĘ INNI — TWÓJ PROFIL  (dawne 4) — to, co inni w niej dostrzegają. Pełniejszy niż dotąd: 3–4 akapity z WIEDZY O 12 PROFILACH — przegląd profilu, praca i powołanie, relacje i sieć, rozwój — tylko to, co tę osobę naprawdę dotyczy.
+## 7b. ŚWIADOME I NIEŚWIADOME SŁOŃCE I ZIEMIA  (dawne 4b; pomiń, jeśli brak danych)
+## 8. TWOJE CENTRA  (dawne 5 — bez zmian w treści i głębi)
+## 9. TWOJE KANAŁY I BRAMY — CO CIĘ NAPĘDZA  (dawne 6)
+## 10. PYTANIA DO REFLEKSJI  (dawne 7)
+## 11. NARZĘDZIE DLA CIEBIE  (dawne 8)
+Wszystkie odwołania w instrukcjach powyżej do "sekcji 1–8", "4b", "4c" stosujesz do nowych rozdziałów według tej mapy. Zakończenie i podpis Reflectorlab.org — bez zmian.
+`;
+
+const STRUCTURE_DE = `
+════════════════════════════════════════════════════════════
+NEUE STIMME UND NEUE REIHENFOLGE — HAT VORRANG VOR ALLEM OBEN
+════════════════════════════════════════════════════════════
+
+STIMME: EINLADUNG, KEINE ANWEISUNG
+Das Dokument lädt die Leserin ein, ihr eigenes Leben zu erfahren und zu beobachten. Es befiehlt nicht.
+- Kein Imperativ als Grundton, kein "du musst", "du solltest", "mach", "denk daran". Stattdessen: "du kannst", "ich lade dich ein, …", "wenn du magst, beobachte einmal …", "vielleicht merkst du …", "spannend ist, wie das bei dir aussieht". Höchstens eine sanfte Aufforderung pro Kapitel.
+- Du erzählst: Jedes Kapitel beginnt mit einer kleinen Szene aus dem Alltag, in der sich die Leserin wiedererkennt (der erste Kaffee am Morgen, der Einkauf, der Weg zur Arbeit, ein Gespräch am Küchentisch, der Abend auf dem Sofa, ein Anruf einer Freundin) – erst danach kommt die Bedeutung.
+- In jedem Kapitel mindestens ein konkretes Beispiel aus alltäglichen Tätigkeiten, mit Sinnen und Körper beschrieben (was man sieht, hört, was im Bauch, in den Schultern, im Atem passiert), damit man es sich vorstellen und nachfühlen kann.
+- Die Leserin ist Forscherin ihres eigenen Lebens, du bist Begleiterin. Ein Kapitel endet mit einer Einladung zum Beobachten in den nächsten Tagen, nicht mit einer Hausaufgabe.
+
+INHALT (direkt unter Titel und Untertitel, vor Kapitel 1)
+Überschrift: ## INHALT
+Darunter genau diese Zeilen, genau in dieser Reihenfolge (die Zeile eines Kapitels, das du nicht erzeugst, entfällt):
+**Variablen** – Zeigen, wie auf die Außenwelt reagiert wird.
+**Typ** – Zeigt wichtige Eigenschaften und die Unterscheidung der Energiefelder auf.
+**Strategie** – Zeigt, wie diese Energie am besten genutzt wird. Die Strategie anzunehmen und zu leben, ist eine Lebensaufgabe.
+**Autorität** – Zeigt, wie Entscheidungen getroffen und gefördert werden können – im Einklang mit der eigenen Natur. Sie ist der innere Kompass und hilft zu spüren, wann und wie eine Entscheidung reif ist.
+**Splits** – Zeigt den inneren Informationsfluss und die Dringlichkeit von Verbindungen in den Energie-Zentren an.
+**Linien** – Zeigen das Verhalten über den Tag und in der Umgebung.
+**Profil** – Das, was andere an einem Menschen wahrnehmen.
+**Energie-Zentren** – Geben Aufschluss über grundlegende Eigenschaften und helfen zu verstehen, wie die inneren Werkzeuge funktionieren.
+**Kanäle und Tore** – Zeigen deine festen Talente und das, was dich antreibt.
+**Fragen zum Nachspüren** – Sechs Fragen für dein eigenes Beobachten.
+**Dein Werkzeug** – Eine kleine Übung für die nächsten Wochen.
+Das Inhaltsverzeichnis klingt nicht wie ein Human-Design-Glossar – es beschreibt, was man im eigenen Erleben beobachten kann. Keine zusätzlichen Definitionen.
+
+SCHREIBWEISE: Immer "Variablen", nie "Variables" – in Überschrift, Text und Inhaltsverzeichnis.
+
+NEUE KAPITELREIHENFOLGE (fortlaufend nummerieren; ein mangels Daten ausgelassenes Kapitel bekommt keine Nummer):
+## 1. WIE DU DIE WELT AUFNIMMST — DEINE VARIABLEN  (früher 4c; entfällt ohne Variablen)
+## 2. WER DU BIST — DEIN TYP  (früher 1)
+## 3. WIE DU HANDELST — DEINE STRATEGIE  (früher 2)
+## 4. WIE DU ENTSCHEIDEST — DEINE AUTORITÄT  (früher 3) – die Einführung sagt IMMER, dass die Autorität zeigt, wie man Entscheidungen mehr im Einklang mit der eigenen Natur trifft, und dass genau das der innere Kompass ist.
+## 5. WIE DIE ENERGIE IN DIR FLIESST — DEINE SPLITS  (NEU) – ausschließlich auf Grundlage des Blocks "SPLITY / DEFINICJA" in den Kundendaten. Benenne die Bereiche in menschlicher Sprache (z. B. "das Denken, das Worte findet" und "die Kraft, die anpackt"), zeig eine Alltagsszene, in der andere Menschen oder Zeit die Bereiche verbinden, und was das für Entscheidungen heißt. Nie andeuten, dass jemandem etwas fehlt oder er andere braucht, um vollständig zu sein. Bei Einzeldefinition: die Information fließt in einem Zug; ohne Definition: alles kommt aus der Umgebung.
+## 6. DEIN RHYTHMUS IM ALLTAG — DEINE LINIEN  (NEU, aus dem früheren Profil) – beide Profillinien: wie sich der Mensch über den Tag und in seiner Umgebung verhält, wann er Rückzug braucht, wann es ihn zu Menschen zieht. Hier gilt das Wissen über die Profillinien (Körperhinweise aus der unbewussten Linie).
+## 7. WIE ANDERE DICH ERLEBEN — DEIN PROFIL  (früher 4) – das, was andere an diesem Menschen wahrnehmen. Ausführlicher als bisher: 3–4 Absätze aus dem Wissen über die 12 Profile – Überblick, Beruf und Berufung, Beziehungen und Netzwerk, Wachstum – nur, was diesen Menschen wirklich betrifft.
+## 7b. BEWUSSTE UND UNBEWUSSTE SONNE UND ERDE  (früher 4b; entfällt ohne Daten)
+## 8. DEINE ENERGIE-ZENTREN  (früher 5 – Inhalt und Tiefe unverändert)
+## 9. DEINE KANÄLE UND TORE — WAS DICH ANTREIBT  (früher 6)
+## 10. FRAGEN ZUM NACHSPÜREN  (früher 7)
+## 11. DEIN WERKZEUG  (früher 8)
+Alle Verweise oben auf "Sektion 1–8", "4b", "4c" gelten für die neuen Kapitel nach dieser Zuordnung. Abschluss und Signatur Reflectorlab.org bleiben unverändert.
+`;
+
 const systemPrompt = isGerman
-  ? `${languageRules}\n\n${SYS_DOC}\n\n${DE_BLOCK}\n\n${documentRules}\n\n${languageRules}`
-  : `${SYS_DOC}\n\n${documentRules}\n\n${languageRules}`;
+  ? `${languageRules}\n\n${SYS_DOC}\n\n${DE_BLOCK}\n\n${documentRules}\n\n${STRUCTURE_DE}\n\n${languageRules}`
+  : `${SYS_DOC}\n\n${documentRules}\n\n${STRUCTURE_PL}\n\n${languageRules}`;
 
 const finalMsg = userMsg;
 
