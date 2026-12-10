@@ -260,9 +260,7 @@ export type MasterOptions = {
   dateText?: string;
   title?: string;        // metadane PDF
   typeFallback?: string; // Typ z formularza, gdy AI nie podało @typ
-  veil?: boolean;        // jasne, półprzezroczyste tło pod pytaniem i stopką (tła z ciemnymi chmurami u dołu)
 };
-const VEIL = "rgba(250,246,238,0.88)";
 
 type PageMap = Record<string, number>;
 const pad = (n?: number) => (n ? String(n).padStart(2, "0") : "");
@@ -271,16 +269,12 @@ const Mark = ({ id, pm }: { id: string; pm: PageMap }) => (
 );
 
 function Footer({ o, label }: { o: MasterOptions; label: string }) {
+  // Stopka: tylko nazwa rozdziału i numer strony — lekko, bez ozdobników.
   const L = o.layout;
   return (
-    <View fixed style={{ position: "absolute", top: L.pageNoTop, left: 0, right: 0, flexDirection: "row", justifyContent: "center" }}>
-     <View style={{ flexDirection: "row", alignItems: "center", ...(o.veil ? { backgroundColor: VEIL, borderRadius: 8, paddingVertical: 3, paddingHorizontal: 8 } : {}) }}>
-      <Text style={{ fontFamily: "MBarlow", fontWeight: 500, fontSize: 5.8, letterSpacing: 2, color: GOLD, textTransform: "uppercase", width: 150, textAlign: "right" }}>{label}</Text>
-      <View style={{ width: 26, height: 0.5, backgroundColor: GOLD_SOFT, marginHorizontal: 9 }} />
-      <Text style={{ fontFamily: "MCorm", fontSize: 11, color: INK }} render={({ pageNumber }) => pad(pageNumber)} />
-      <View style={{ width: 26, height: 0.5, backgroundColor: GOLD_SOFT, marginHorizontal: 9 }} />
-      <Text style={{ fontFamily: "MBarlow", fontWeight: 500, fontSize: 5.8, letterSpacing: 2, color: GOLD_SOFT, textTransform: "uppercase", width: 150 }}>{o.docLabel}</Text>
-     </View>
+    <View fixed style={{ position: "absolute", top: L.pageNoTop, left: 0, right: 0, flexDirection: "row", alignItems: "center", justifyContent: "center" }}>
+      <Text style={{ fontFamily: "MBarlow", fontSize: 5.6, letterSpacing: 2.2, color: GOLD_SOFT, textTransform: "uppercase" }}>{label}</Text>
+      <Text style={{ fontFamily: "MCorm", fontSize: 10, color: "#8A7A63", marginLeft: 10 }} render={({ pageNumber }) => pad(pageNumber)} />
     </View>
   );
 }
@@ -404,7 +398,7 @@ function MasterDocument({ o, d, pm }: { o: MasterOptions; d: MasterDoc; pm: Page
                 <View style={{ flexGrow: 1, borderBottomWidth: 0.6, borderBottomColor: RULE, borderBottomStyle: "dotted", marginHorizontal: 6, marginBottom: 4 }} />
                 <Text style={{ fontFamily: "MCorm", fontSize: 12, color: MUTED }}>{pad(pm[c.id])}</Text>
               </View>
-              {c.desc && c.kind !== "closing" ? <Text style={{ fontFamily: "MBarlow", fontSize: 8.8, color: "#4A4238", marginTop: 2, lineHeight: "13pt" }}>{c.desc}</Text> : null}
+              {c.desc && c.kind !== "closing" ? <Text style={{ fontFamily: "MBarlow", fontSize: 9.4, color: "#4A4238", marginTop: 3, lineHeight: "14pt" }}>{c.desc}</Text> : null}
             </View>
           </View>
         ))}
@@ -487,7 +481,7 @@ function ChapterPages({ o, c, n, pm, L }: { o: MasterOptions; c: Chapter; n: num
           {s.question.length ? (
             <>
               <View style={{ flexGrow: 1 }} />
-              <View wrap={false} style={{ borderTopWidth: 0.6, borderBottomWidth: 0.6, borderColor: RULE, paddingVertical: 11, marginTop: 14, marginHorizontal: 14, ...(o.veil ? { backgroundColor: VEIL, paddingHorizontal: 12 } : {}) }}>
+              <View wrap={false} style={{ borderTopWidth: 0.6, borderBottomWidth: 0.6, borderColor: RULE, paddingVertical: 11, marginTop: 14, marginHorizontal: 14 }}>
                 {s.question.map((q, i) => <Inline key={i} t={q} base={{ fontFamily: "MCorm", fontStyle: "italic", fontSize: 12.5, lineHeight: "17.5pt", color: "#4A3C2A", textAlign: "center" }} />)}
               </View>
             </>
