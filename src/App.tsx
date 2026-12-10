@@ -217,6 +217,7 @@ export default function ANA1() {
     if(!form.profile) m.push("Profil");
     if(form.hdType!=="Reflektor"&&!form.definition) m.push("Definicja (Splits)");
     if(!["sunC","earthC","sunU","earthU"].every(k=>GATE_RE.test((form[k]||"").trim()))) m.push("Słońce i Ziemia (4 pola, np. 13.3)");
+    if(!["varTraw","varSrod","varSwiad","varPersp"].every(k=>!!form[k])) m.push("Variables (wszystkie 4 strzałki)");
     if(!form.pain&&!intake) m.push("Wzorzec/ból");
     return m;
   };
@@ -537,7 +538,7 @@ const S: Record<string,any> = {
               )}
             </div>
             <div style={{...S.card, marginBottom:14, border:"1px solid #1e2a1a"}}>
-              <div style={{...S.sT, marginBottom:10}}>Variables — Strzałki <span style={{color:"#3a3428",fontWeight:"normal",fontSize:9,letterSpacing:1}}>(opcjonalne — jak ta osoba porusza się w świecie)</span></div>
+              <div style={{...S.sT, marginBottom:10}}>Variables — Strzałki<span style={S.req}>*</span> <span style={{color:"#3a3428",fontWeight:"normal",fontSize:9,letterSpacing:1}}>(obowiązkowe — wszystkie 4)</span></div>
               <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:12}}>
                 {[
                   {k:"varTraw", l:"Trawienie · lewa góra",  opts:["← Aktywne","→ Pasywne"]},
@@ -548,7 +549,7 @@ const S: Record<string,any> = {
                   <div key={f.k}>
                     <label style={S.lbl}>{f.l}</label>
                     <select style={S.sel} value={form[f.k]||""} onChange={e=>setF(f.k,e.target.value)}>
-                      <option value="">— nie podano —</option>
+                      <option value="">— wybierz —</option>
                       {f.opts.map(o=><option key={o}>{o}</option>)}
                     </select>
                   </div>

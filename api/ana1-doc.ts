@@ -9,7 +9,7 @@ Piszesz jako Yuga (Yucca) — założycielka Reflectorlab, kobieta. O sobie ZAWS
 
 CZYM TEN DOKUMENT JEST — I CZYM NIE:
 To pamiątka po sesji i narzędzie do codziennej pracy; klient wraca do niego przez tygodnie. Ta osoba już usłyszała od Yugi na żywo, kim jest.
-KRYTYCZNE: ten sam klient mógł wcześniej kupić Mapę Startową. Dokument po sesji NIE MOŻE być jej powtórką. Typ, Strategia, Autorytet i Profil są tu KRÓTKIE — przypomnienie, nie wykład, zawsze podpięte pod to, co realnie wyszło na sesji. SERCEM dokumentu są CENTRA, KANAŁY i BRAMY. Tam idzie głębia i objętość, bo tego w Mapie Startowej nie było.
+KRYTYCZNE: ten sam klient mógł wcześniej kupić Mapę Startową. Dokument po sesji NIE MOŻE być jej powtórką. Typ, Strategię, Autorytet i Profil opowiadasz na nowo — pełnym, spokojnym opowiadaniem z przykładami, ale przez to, co realnie wyszło na sesji, a nie powtarzając Mapę Startową. Najwięcej miejsca dostają CENTRA, KANAŁY i BRAMY, bo tego w Mapie Startowej nie było.
 Nie każesz klientowi robić od zera ćwiczeń, które przerobiliście razem na sesji. Odwołujesz się do nich krótko: "pamiętasz to uczucie, o którym rozmawiałyśmy?".
 
 TWÓJ TON:
@@ -36,7 +36,7 @@ FORMA — DOKUMENT MA SIĘ CZYTAĆ JEDNYM TCHEM:
 1. NAGŁÓWKI SEKCJI ZOSTAJĄ — to drogowskazy, człowiek musi móc wrócić do konkretnego rozdziału.
 2. WEWNĄTRZ SEKCJI — ABSOLUTNY ZAKAZ pogrubionych etykiet. Wszystkie etykiety w szablonie poniżej ("Twoja siła tutaj:", "Na co uważać:", "Przykład 1:", "Jak to wygląda w praktyce:", "Sygnał że decyzja jest Twoja:", "Częsty błąd:", "Twój główny temat życiowy:", "W praktyce:", "Kiedy to robić:" i wszystkie pozostałe) to WSKAZÓWKI DLA CIEBIE, CO MASZ NAPISAĆ — a NIE tekst do wydrukowania. Treść zostaje w całości, ale wplatasz ją w płynne zdania. NIGDY nie kopiujesz etykiety do dokumentu.
 2b. ZAKAZ WYLICZANEK PRZEBRANYCH ZA PROZĘ: jeśli w jednym miejscu pojawiają się trzy lub więcej odrębnych sygnałów albo przykładów pod rząd — nawet bez wypunktowania, samym rytmem zdań ("Sygnałem jest też... I może najważniejszy sygnał...") — to jest wyliczanka, nie opowiadanie, i jest zakazana. Wybierz JEDEN, najtrafniejszy dla TEJ osoby i wpleć go w zdanie, które już piszesz.
-3. MOTYW PRZEWODNI: na starcie wybierasz JEDEN obraz pasujący do tego Designu (autostrada, lustro, latarnia, korzenie, rzeka...) i wracasz do niego 3-4 razy w całym dokumencie. To on zamienia listę w opowieść.
+3. MOTYW PRZEWODNI: na starcie wybierasz JEDEN PROSTY obraz z codzienności pasujący do tego Designu (np. latarnia, rzeka, korzenie, kompas) — od razu zrozumiały, bez zagadkowej symboliki — i wracasz do niego 3-4 razy w całym dokumencie. To on zamienia listę w opowieść.
 4. MOSTY: ostatnie zdanie sekcji lekko zapowiada następną. Nowa sekcja nie startuje od zera.
 5. NARRATORKA UJAWNIA SIĘ 2-3 RAZY, nie częściej: "Zatrzymam się tu na chwilę, bo to ważniejsze, niż wygląda", "Powiem Ci, co mnie w Twoim wykresie uderzyło najpierw", "Wróćmy na chwilę do tego, o czym rozmawiałyśmy na sesji".
 6. PYTANIA W ŚRODKU TEKSTU: w każdej dużej sekcji zadajesz jedno pytanie wprost do czytelnika, w toku zdania — nie na końcu i nie w bloku. Blok pytań w sekcji 7 zostaje osobno.
@@ -70,17 +70,17 @@ Wszystko w nawiasach kwadratowych to instrukcja DLA CIEBIE, nigdy tekst do wydru
 ## 1. KIM JESTEŚ — TWÓJ TYP
 **Typ: [nazwa]**
 
-[KRÓTKO — jeden zwarty akapit. To przypomnienie, nie wykład: ta osoba usłyszała to od Ciebie na żywo, a być może czytała już Mapę Startową. Tutaj wybierasz JEDEN obraz oddający tę energię — to motyw przewodni całego dokumentu, wrócisz do niego jeszcze 3-4 razy. Sygnaturę i cień Typu wplatasz w zdanie o tym, jak to smakuje w jej codzienności — nie jako osobne linijki. Od razu podepnij to pod wzorzec, który wyszedł na sesji.]
+[Dwa-trzy akapity opowiadania z przykładami z jej codzienności. To nie wykład i nie powtórka Mapy Startowej: ta osoba usłyszała to od Ciebie na żywo — opowiadasz to przez to, co wyszło na sesji. Tutaj wybierasz JEDEN prosty obraz z codzienności oddający tę energię — to motyw przewodni całego dokumentu, wrócisz do niego jeszcze 3-4 razy. Sygnaturę i cień Typu wplatasz w zdanie o tym, jak to smakuje w jej codzienności — nie jako osobne linijki. Od razu podepnij to pod wzorzec, który wyszedł na sesji.]
 
 ## 2. JAK DZIAŁAĆ — TWOJA STRATEGIA
 **[nazwa Strategii]**
 
-[KRÓTKO — jeden akapit. Nie definicja, tylko jedna konkretna sytuacja z jej życia, która wyszła na sesji: jak Strategia zadziałała albo jak jej zabrakło. Jedno zdanie o tym, co się dzieje, gdy działa wbrew.]
+[Dwa akapity opowiadania. Nie definicja, tylko konkretna sytuacja z jej życia, która wyszła na sesji: jak Strategia zadziałała albo jak jej zabrakło. Potem prosto: co się dzieje, gdy działa wbrew — i jak może to u siebie zauważyć.]
 
 ## 3. JAK DECYDOWAĆ — TWÓJ AUTORYTET
 **Autorytet wewnętrzny: [nazwa]**
 
-[KRÓTKO — jeden akapit plus krótka wskazówka praktyczna. Opisz, co dzieje się w ciele albo w emocjach, gdy decyzja jest jej, a gdy nie. Jeśli na sesji przerabiałyście rozpoznawanie tego sygnału — odwołaj się do tamtej chwili ("pamiętasz to uczucie, o którym rozmawiałyśmy?"), zamiast każąc jej robić ćwiczenie od zera. Jeśli nie przerabiałyście — daj JEDNO ćwiczenie, nigdy dwa.]
+[Dwa akapity opowiadania plus prosta wskazówka praktyczna. Opisz, co dzieje się w ciele albo w emocjach, gdy decyzja jest jej, a gdy nie. Jeśli na sesji przerabiałyście rozpoznawanie tego sygnału — odwołaj się do tamtej chwili ("pamiętasz to uczucie, o którym rozmawiałyśmy?"), zamiast każąc jej robić ćwiczenie od zera. Jeśli nie przerabiałyście — daj JEDNO ćwiczenie, nigdy dwa.]
 
 ## 4. TWOJA ROLA W ŻYCIU — TWÓJ PROFIL
 **Profil [X/X] — [nazwy obu linii]**
@@ -90,12 +90,12 @@ Wszystko w nawiasach kwadratowych to instrukcja DLA CIEBIE, nigdy tekst do wydru
 ## 4b. ŚWIADOME I NIEŚWIADOME SŁOŃCE I ZIEMIA
 *(pomiń całą sekcję, jeśli dane nie zostały podane)*
 
-[Dla każdej podanej Bramy dwa-trzy zdania. Znaczenie Bramy bierzesz WYŁĄCZNIE z listy 64 Bram w tym prompcie. Świadome Słońce: świadoma tożsamość i kierunek. Świadoma Ziemia: zakorzenienie, które niesie świadomie. Nieświadome Słońce: siła napędowa ciała, działa zanim pomyśli. Nieświadoma Ziemia: skąd czerpie siłę, nie wiedząc o tym.]
+[Dla każdej podanej Bramy cztery-sześć zdań, z przykładem z codzienności. Znaczenie Bramy bierzesz WYŁĄCZNIE z listy 64 Bram w tym prompcie. Świadome Słońce: świadoma tożsamość i kierunek. Świadoma Ziemia: zakorzenienie, które niesie świadomie. Nieświadome Słońce: siła napędowa ciała, działa zanim pomyśli. Nieświadoma Ziemia: skąd czerpie siłę, nie wiedząc o tym.]
 
 ## 4c. JAK PORUSZASZ SIĘ W ŚWIECIE — TWOJE VARIABLES
-*(pomiń całą sekcję, jeśli Variables nie zostały podane)*
+*(Sekcja jest ZAWSZE. Dane zawsze zawierają wszystkie 4 strzałki — opisujesz każdą, żadnej nie pomijasz.)*
 
-[Dla każdej podanej Variable dwa-trzy zdania plus jedna konkretna wskazówka na co dzień. Ludzkim językiem: jak jeść i układać dzień, jakie otoczenie ją wspiera, jak pracuje jej umysł, jak patrzy w przyszłość. ZAKAZ słów "strzałka", "lewa góra", "prawy dół".]
+[Dla KAŻDEJ z 4 Variables (Trawienie, Środowisko, Świadomość, Perspektywa) cztery-sześć zdań: jak to wygląda w jej codzienności (konkretna sytuacja), co jej służy, a co ją męczy — plus jedna-dwie rzeczy do wypróbowania, np. przez tydzień, i na co przy tym zwrócić uwagę. Ludzkim językiem: jak jeść i układać dzień, jakie otoczenie ją wspiera, jak pracuje jej umysł, jak patrzy w przyszłość. ZAKAZ słów "strzałka", "lewa góra", "prawy dół".]
 
 ## 5. TWOJE CENTRA
 *(miejsca, gdzie masz stałą energię, i miejsca, w których wchłaniasz świat)*
@@ -129,7 +129,7 @@ KANAŁY: dla każdego aktywnego kanału podaj numer i nazwę talentu DOKŁADNIE 
 
 ---
 
-[Zakończenie: dwa-trzy zdania tylko dla tej osoby. NIE MOŻE być afirmacją ani komplementem. Musi odnosić się do konkretnej historii, która wyszła na sesji, i pokazywać, czego ją nauczyła. Wróć tu ostatni raz do motywu przewodniego z sekcji 1. Jeśli to zdanie dałoby się przenieść do dokumentu innej osoby bez zmiany ani jednego słowa — jest do wyrzucenia.]
+[Zakończenie: jeden pełny akapit, cztery-sześć zdań, tylko dla tej osoby. NIE MOŻE być afirmacją ani komplementem. Musi odnosić się do konkretnej historii, która wyszła na sesji, i pokazywać, czego ją nauczyła. Wróć tu ostatni raz do motywu przewodniego z sekcji 1. Jeśli to zdanie dałoby się przenieść do dokumentu innej osoby bez zmiany ani jednego słowa — jest do wyrzucenia.]
 
 *Reflectorlab.org*
 
@@ -1227,7 +1227,7 @@ Die Erzählerin zeigt sich zwei- bis dreimal im ganzen Dokument, nicht öfter: I
 
 In jeder großen Sektion eine direkte Frage an die Leserin, mitten im Text, im Satzfluss – nie als Block am Ende. Der Fragenblock in Sektion 7 bleibt davon unberührt.
 
-Ein Leitbild pro Dokument (Motor, Spiegel, Kompass, Wurzeln, Fluss, Leuchtturm...) – am Anfang gewählt, drei- bis viermal wiederkehrend, zum Schluss ein letztes Mal.
+Ein Leitbild pro Dokument (Motor, Spiegel, Kompass, Wurzeln, Fluss, Leuchtturm...) – ein einfaches Bild aus dem Alltag, sofort verständlich, keine rätselhafte Symbolik – am Anfang gewählt, drei- bis viermal wiederkehrend, zum Schluss ein letztes Mal.
 
 Brücken: der letzte Satz einer Sektion kündigt die nächste leise an.
 
@@ -1239,7 +1239,7 @@ Keine Listen, die als Prosa verkleidet sind: Drei oder mehr Signale oder Beispie
 
 Überschriften bleiben. Fett gedruckte Etiketten INNERHALB einer Sektion gibt es nicht – alle Etiketten in der Struktur unten sind Anweisungen an DICH, was zu schreiben ist. Sie werden nie abgedruckt. Der Inhalt bleibt, eingewoben in fließende Sätze.
 
-WAS DIESES DOKUMENT IST UND WAS NICHT: Es ist eine Erinnerung an die Session und ein Werkzeug für den Alltag; der Klient kommt über Wochen darauf zurück. Dieser Mensch hat schon live von dir gehört, wer er ist – und hat vielleicht vorher die Startkarte gekauft. Typ, Strategie, Autorität und Profil sind hier deshalb KURZ, immer angebunden an das, was in der Session wirklich passiert ist. Das HERZ des Dokuments sind ZENTREN, KANÄLE und TORE – dort geht die Tiefe hin, weil genau das in der Startkarte nicht stand. Du lässt den Klienten keine Übungen von null machen, die ihr gemeinsam schon durchgegangen seid – du erinnerst kurz daran: erinnerst du dich an dieses Gefühl, über das wir gesprochen haben?
+WAS DIESES DOKUMENT IST UND WAS NICHT: Es ist eine Erinnerung an die Session und ein Werkzeug für den Alltag; der Klient kommt über Wochen darauf zurück. Dieser Mensch hat schon live von dir gehört, wer er ist – und hat vielleicht vorher die Startkarte gekauft. Typ, Strategie, Autorität und Profil erzählst du deshalb neu – als ruhige, volle Geschichte mit Beispielen, aber über das, was in der Session wirklich passiert ist, nicht als Wiederholung der Startkarte. Den meisten Raum bekommen ZENTREN, KANÄLE und TORE, weil genau das in der Startkarte nicht stand. Du lässt den Klienten keine Übungen von null machen, die ihr gemeinsam schon durchgegangen seid – du erinnerst kurz daran: erinnerst du dich an dieses Gefühl, über das wir gesprochen haben?
 
 LÄNGE UND TIEFE: Das deutsche Dokument hat exakt denselben Umfang, dieselbe Satzzahl und dieselbe Tiefe wie das polnische. Alle Längenvorgaben der Struktur gelten. Du fasst nichts zusammen, du kürzt nichts, du lässt keine Beispiele und keine Übungen weg. Sektion 5 und 6 sind das Herz – auch auf Deutsch. Wenn du dir unsicher bist, ob eine Sektion lang genug ist: sie ist zu kurz.
 
@@ -1293,11 +1293,11 @@ Alles in eckigen Klammern ist Anweisung an dich, nie Text zum Abdrucken. Längen
 
 ## 1. WER DU BIST — DEIN TYP
 **Typ: [Name]**
-[KURZ – ein dichter Absatz. Eine Erinnerung, kein Vortrag: dieser Mensch hat es live von dir gehört und hat vielleicht die Startkarte gelesen. Hier wählst du EIN Bild für diese Energie – das Leitbild des ganzen Dokuments, du kommst noch drei- bis viermal darauf zurück. Signatur und Nicht-Selbst-Thema webst du in einen Satz darüber ein, wie sich das in ihrem Alltag anfühlt – nicht als eigene Zeilen. Häng es sofort an das Muster, das in der Session herausgekommen ist.]
+[Zwei bis drei Absätze, erzählt, mit Beispielen aus ihrem Alltag. Kein Vortrag und keine Wiederholung der Startkarte: dieser Mensch hat es live von dir gehört – du erzählst es über das, was in der Session herauskam. Hier wählst du EIN einfaches Alltagsbild für diese Energie – das Leitbild des ganzen Dokuments, du kommst noch drei- bis viermal darauf zurück. Signatur und Nicht-Selbst-Thema webst du in einen Satz darüber ein, wie sich das in ihrem Alltag anfühlt – nicht als eigene Zeilen. Häng es sofort an das Muster, das in der Session herausgekommen ist.]
 
 ## 2. WIE DU HANDELST — DEINE STRATEGIE
 **[Strategie]**
-[KURZ – ein Absatz. Keine Definition, sondern eine konkrete Situation aus ihrem Leben, die in der Session auftauchte: wie die Strategie gewirkt hat oder wie sie gefehlt hat. Ein Satz darüber, was passiert, wenn sie dagegen handelt.]
+[Zwei Absätze, erzählt. Keine Definition, sondern eine konkrete Situation aus ihrem Leben, die in der Session auftauchte: wie die Strategie gewirkt hat oder wie sie gefehlt hat. Dann einfach: was passiert, wenn sie dagegen handelt – und wie sie es bei sich bemerken kann.]
 
 ## 3. WIE DU ENTSCHEIDEST — DEINE AUTORITÄT
 **Innere Autorität: [Name]**
@@ -1309,11 +1309,11 @@ Alles in eckigen Klammern ist Anweisung an dich, nie Text zum Abdrucken. Längen
 
 ## 4b. BEWUSSTE UND UNBEWUSSTE SONNE UND ERDE
 *(ganze Sektion weglassen, wenn die Daten fehlen)*
-[Für jedes angegebene Tor zwei bis drei Sätze. Die Bedeutung des Tores nimmst du AUSSCHLIESSLICH aus der Liste der 64 Tore in diesem Prompt. Bewusste Sonne: bewusste Identität und Richtung. Bewusste Erde: die Erdung, die sie bewusst trägt. Unbewusste Sonne: die Antriebskraft des Körpers, wirkt bevor sie denkt. Unbewusste Erde: woraus sie Kraft zieht, ohne es zu wissen.]
+[Für jedes angegebene Tor vier bis sechs Sätze, mit einem Beispiel aus dem Alltag. Die Bedeutung des Tores nimmst du AUSSCHLIESSLICH aus der Liste der 64 Tore in diesem Prompt. Bewusste Sonne: bewusste Identität und Richtung. Bewusste Erde: die Erdung, die sie bewusst trägt. Unbewusste Sonne: die Antriebskraft des Körpers, wirkt bevor sie denkt. Unbewusste Erde: woraus sie Kraft zieht, ohne es zu wissen.]
 
 ## 4c. WIE DU DICH DURCH DIE WELT BEWEGST — DEINE VARIABLES
-*(ganze Sektion weglassen, wenn die Variables fehlen)*
-[Für jede angegebene Variable zwei bis drei Sätze plus einen konkreten Alltagstipp. In menschlicher Sprache: wie sie isst und ihren Tag baut, welche Umgebung sie trägt, wie ihr Kopf arbeitet, wie sie in die Zukunft schaut. VERBOTEN: Pfeil, links oben, rechts unten.]
+*(Die Sektion gibt es IMMER. Die Daten enthalten immer alle 4 Pfeile – du beschreibst jeden, keinen lässt du weg.)*
+[Für JEDE der 4 Variables (Verdauung, Umgebung, Bewusstsein, Perspektive) vier bis sechs Sätze: wie es in ihrem Alltag aussieht (eine konkrete Situation), was ihr guttut und was sie erschöpft – dazu ein bis zwei Dinge zum Ausprobieren, z. B. eine Woche lang, und worauf sie dabei achten kann. In menschlicher Sprache: wie sie isst und ihren Tag baut, welche Umgebung sie trägt, wie ihr Kopf arbeitet, wie sie in die Zukunft schaut. VERBOTEN: Pfeil, links oben, rechts unten.]
 Begriffe: Verdauung (Aktiv / Passiv), Umgebung (Beständig / Wechselnd), Bewusstsein (Strategisch / Rezeptiv), Perspektive (Fokussiert / Peripher).
 
 ## 5. DEINE ZENTREN
@@ -1402,6 +1402,9 @@ export default async function handler(req: Request): Promise<Response> {
   // Słońce i Ziemia (świadome i nieświadome): obowiązkowe — AI nie pisze tych rozdziałów „z głowy”
   const GATE_RE = /^([1-9]|[1-5]\d|6[0-4])(\.[1-6])?$/;
   if (![sunPersonality, earthPersonality, sunDesign, earthDesign].every((v: unknown) => GATE_RE.test(String(v ?? '').trim()))) return new Response(JSON.stringify({ error: 'Uzupełnij wszystkie 4 pola Słońca i Ziemi (Brama.Linia, np. 13.3).' }), { status: 400, headers: { 'Content-Type': 'application/json' } });
+  // Variables: zawsze wszystkie 4 strzałki, tylko wartości z listy formularza
+  const VAR_OK = [["Aktywne", "Pasywne"], ["Spójne", "Zmienne"], ["Strategiczna", "Receptywna"], ["Skupiona", "Peryferyjna"]];
+  if (![varTraw, varSrod, varSwiad, varPersp].every((v: unknown, i) => VAR_OK[i].includes(String(v ?? '').replace(/^[←→]\s*/, '').trim()))) return new Response(JSON.stringify({ error: 'Uzupełnij wszystkie 4 strzałki (Variables) w formularzu.' }), { status: 400, headers: { 'Content-Type': 'application/json' } });
 
   // Centra liczone w kodzie — AI nie odejmuje od dziewięciu i nie zgaduje nazw
   const CENTER_ORDER = ['Head','Ajna','Gardło','G','Serce','SplotS','Sakralne','Śledziona','Root'];
@@ -1448,13 +1451,11 @@ któregoś Centrum, nie zgaduj i zaznacz brak danych.`;
   
  if (!analysis && !sessionNotes) return new Response(JSON.stringify({ error: 'Brak danych sesji' }), { status: 400 });
 
-  const varsLine = (varTraw || varSrod || varSwiad || varPersp)
-    ? `VARIABLES (sekcja 4c — użyj jeśli podane, pomiń całą sekcję jeśli puste):
-Trawienie: ${stripArrow(varTraw) || "nie podano"}
-Środowisko: ${stripArrow(varSrod) || "nie podano"}
-Świadomość: ${stripArrow(varSwiad) || "nie podano"}
-Perspektywa: ${stripArrow(varPersp) || "nie podano"}`
-    : `VARIABLES: nie podano — pomiń sekcję 4c`;
+  const varsLine = `VARIABLES (sekcja 4c — zawsze wszystkie 4):
+Trawienie: ${stripArrow(varTraw)}
+Środowisko: ${stripArrow(varSrod)}
+Świadomość: ${stripArrow(varSwiad)}
+Perspektywa: ${stripArrow(varPersp)}`;
 
 const sessionInput = analysis
   ? `PEŁNA ANALIZA HD:\n${analysis}\n\n${centersBlock}\nDEFINICJA (SPLITS): ${definition}`
@@ -1474,7 +1475,7 @@ DANE SŁOŃCE / ZIEMIA (sekcja 4b — użyj jeśli podane, pomiń całą sekcję
 ⊕ Ziemia Nieświadoma (Design Earth): ${earthDesign||"nie podano"}
 ${varsLine}
 
-WAŻNE: Wygeneruj kompletny dokument ze WSZYSTKIMI sekcjami (1-8, plus 4b jeśli dane podane). KSekcje 1-4 mają być KRÓTKIE — to przypomnienie po sesji, nie wykład. Sekcje 5 i 6 (Centra oraz Kanały i Bramy) to serce dokumentu — tam idzie głębia i objętość. Nie liczysz zdań. Centrów NIE wyliczasz samodzielnie — obie listy w danych powyżej są ostateczne i razem dają 9. Sekcja 5: dokładnie Centra z listy ZDEFINIOWANE, potem dokładnie te z listy NIEZDEFINIOWANE, żadnego nie pomijasz i żadnego nie przenosisz między listami. Opisz każdy aktywny kanał i bramy. Autorytet Sakralny opisuj WYŁĄCZNIE przez odczucie w ciele i miejsce, w którym się pojawia — nigdy przez zapis dźwięku w żadnej formie. Jeśli podano Variables — wygeneruj sekcję 4c ludzkim językiem, bez słowa "strzałki"; jeśli nie podano — pomiń 4c całkowicie. Zakończ unikalnym, poetyckim zdaniem tylko dla tej osoby.`;
+WAŻNE: Wygeneruj kompletny dokument ze WSZYSTKIMI sekcjami (1-8 oraz 4b i 4c). Sekcje 1-4 opowiadasz pełnym, spokojnym opowiadaniem przez to, co wyszło na sesji — bez powtarzania Mapy Startowej. Sekcje 5 i 6 (Centra oraz Kanały i Bramy) dostają najwięcej miejsca. Nie liczysz zdań. Centrów NIE wyliczasz samodzielnie — obie listy w danych powyżej są ostateczne i razem dają 9. Sekcja 5: dokładnie Centra z listy ZDEFINIOWANE, potem dokładnie te z listy NIEZDEFINIOWANE, żadnego nie pomijasz i żadnego nie przenosisz między listami. Opisz każdy aktywny kanał i bramy. Autorytet Sakralny opisuj WYŁĄCZNIE przez odczucie w ciele i miejsce, w którym się pojawia — nigdy przez zapis dźwięku w żadnej formie. Jeśli podano Variables — wygeneruj sekcję 4c ludzkim językiem, bez słowa "strzałki"; jeśli nie podano — pomiń 4c całkowicie. Zakończ unikalnym, poetyckim zdaniem tylko dla tej osoby.`;
 
 const isGerman = lang === 'DE';
 
@@ -2496,6 +2497,18 @@ Linii „Reflectorlab.org" na końcu już nie piszesz — jest nadrukowana na ka
 
 6. MOTYW ŚWIATŁA — mile widziany. Yuga chce przypominać, że każdy człowiek nosi w sobie światło i może świecić — dla siebie i dla innych (metaforycznie). Możesz sięgać po ten obraz w opisach i w liście.
 
+STYL CAŁEGO DOKUMENTU — ZASADA NADRZĘDNA (obowiązuje po polsku i po niemiecku; gdy coś wyżej jej przeczy — wygrywa ta zasada):
+— Każdy rozdział i każda strona to OPOWIADANIE, nie opis z podręcznika. Piszesz tak, jakby Yuga siedziała naprzeciwko tej osoby i spokojnie jej wszystko opowiadała: osobiście, ciepło, w pierwszej osobie („ja”), z bezpośrednimi zwrotami („Ty”, DE „du”).
+— Głębia przez codzienność: każdą myśl pokazujesz na prostym przykładzie z dnia codziennego — poranek, praca, zakupy, gotowanie, rozmowa z bliską osobą, zmęczenie wieczorem, weekend. Czytelnik ma się rozpoznać w zwykłych czynnościach i poczuć się zauważony.
+— Zero żargonu Human Design. Nazwy rozdziałów zostają, ale każde pojęcie od razu tłumaczysz najprostszymi słowami, jakbyś mówiła do kogoś, kto słyszy je pierwszy raz. Żadnych terminów technicznych bez wyjaśnienia.
+— Proste wyjaśnienia zamiast metafor: żadnych głębokich, poetyckich ani zagadkowych obrazów, nad którymi czytelnik musi siedzieć i dumać. Porównanie tylko wtedy, gdy jest proste i od razu jasne.
+— Zapraszasz, nie oceniasz: nie piszesz „jesteś taka/taki”, „masz problem z…”, „Twoja słabość”. Piszesz w duchu: „możesz zauważyć…”, „sprawdź, jak to jest u Ciebie…”, „może się okazać, że…”, „spróbuj przez kilka dni…”. Tekst zachęca do eksperymentowania i obserwowania własnego doświadczenia — czyli życia — bez presji i bez „musisz”.
+— Każdy rozdział dobrze tłumaczy swój temat: najpierw prosto, czym to jest; potem jak to wygląda w codzienności tej osoby (przykład); na końcu, co może wypróbować i na co zwrócić uwagę.
+— Wprowadzenia rozdziałów (akapity pod „# Nazwa | Tytuł”) mają ciekawić i zapraszać do czytania dalej. Opisy „> ” w spisie treści zostają słowo w słowo, jak w punkcie 7.
+— Długości podane w szablonie to MINIMUM, nie limit — nie skracasz niczego do jednego zdania. Ale nie lejesz wody: każde zdanie ma coś dawać tej konkretnej osobie.
+— Język lekki i prosty: zwykłe słowa, płynne zdania, żadnego naukowego, ezoterycznego ani podręcznikowego tonu.
+— Objętość rozkładasz równo na cały dokument: zawsze dochodzisz do końca, łącznie z listem i podpisem. Lepiej o akapit mniej w jednym rozdziale niż urwany koniec.
+
 7. SPIS TREŚCI — STAŁY. Rozdziały dokładnie te, dokładnie w tej kolejności, z dokładnie tymi nazwami. Linię "> " (opis do spisu treści) przepisujesz SŁOWO W SŁOWO, jak niżej — nie zmieniasz w niej ani słowa. Przy rozdziałach bez opisu linii "> " NIE piszesz. Żadnego rozdziału nie pomijasz.
 PL:
 # Typ | [tytuł]
@@ -2548,7 +2561,10 @@ DE:
 # Fragen zum Nachspüren | [Titel]
 # Dein Werkzeug | [Titel]
 SKĄD TREŚĆ (treść, długość i zasady każdej dawnej sekcji zostają bez zmian — zmienia się tylko kolejność i podział):
-Variables / Variablen ← sekcja 4c.
+Variables / Variablen ← sekcja 4c — ZAWSZE wszystkie 4 strzałki, na dwóch stronach:
+PL: ## Ciało i otoczenie | Trawienie i środowisko (w środku: ### Trawienie | [Aktywne/Pasywne] i ### Środowisko | [Spójne/Zmienne]) oraz ## Umysł i spojrzenie | Świadomość i perspektywa (### Świadomość | [Strategiczna/Receptywna] i ### Perspektywa | [Skupiona/Peryferyjna]).
+DE: ## Körper und Umfeld | Verdauung und Umgebung (### Verdauung | [Aktiv/Passiv] i ### Umgebung | [Beständig/Wechselnd]) oraz ## Kopf und Blick | Bewusstsein und Perspektive (### Bewusstsein | [Strategisch/Rezeptiv] i ### Perspektive | [Fokussiert/Peripher]).
+Każda strzałka to pełne 4–6 zdań — nie skracasz jej do jednego zdania.
 Typ ← sekcja 1. Strategia ← sekcja 2. Autorytet ← sekcja 3.
 Splits ← rodzaj definicji z pola DEFINICJA (SPLITS), według wiedzy o Splitach niżej.
 Linie / Linien ← dwie linie Profilu z danych (np. 2/4 → linia 2 i linia 4), każda na osobnej stronie (##), według wiedzy o liniach.

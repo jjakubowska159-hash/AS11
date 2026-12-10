@@ -1200,6 +1200,9 @@ export default async function handler(req: Request): Promise<Response> {
   // Słońce i Ziemia (świadome i nieświadome): obowiązkowe — AI nie pisze tych rozdziałów „z głowy”
   const GATE_RE = /^([1-9]|[1-5]\d|6[0-4])(\.[1-6])?$/;
   if (![sunC, earthC, sunU, earthU].every((v: unknown) => GATE_RE.test(String(v ?? '').trim()))) return new Response(JSON.stringify({ error: 'Uzupełnij wszystkie 4 pola Słońca i Ziemi (Brama.Linia, np. 13.3).' }), { status: 400, headers: { 'Content-Type': 'application/json' } });
+  // Variables: zawsze wszystkie 4 strzałki, tylko wartości z listy formularza
+  const VAR_OK = [["Aktywne", "Pasywne"], ["Spójne", "Zmienne"], ["Strategiczna", "Receptywna"], ["Skupiona", "Peryferyjna"]];
+  if (![varTraw, varSrod, varSwiad, varPersp].every((v: unknown, i) => VAR_OK[i].includes(String(v ?? '').replace(/^[←→]\s*/, '').trim()))) return new Response(JSON.stringify({ error: 'Uzupełnij wszystkie 4 strzałki (Variables) w formularzu.' }), { status: 400, headers: { 'Content-Type': 'application/json' } });
 
 const languageRules = lang === 'DE'
   ? `
