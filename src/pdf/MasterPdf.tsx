@@ -39,11 +39,11 @@ const LIGHT = "#F3EBDD", HL = "#F1E5CB";
 // ───────────────────────── TYP → OBRAZ ─────────────────────────
 export function typeImage(typ: string): string | null {
   const t = (typ || "").toLowerCase();
-  if (/manifestuj|manifestier|manifesting|\bmg\b/.test(t)) return "/pdf/typy/manifesting_generator.jpg";
-  if (/manifestor/.test(t)) return "/pdf/typy/manifestor.jpg";
-  if (/generator/.test(t)) return "/pdf/typy/generator.jpg";
-  if (/projekt|projector/.test(t)) return "/pdf/typy/projector.jpg";
-  if (/reflekt|reflector/.test(t)) return "/pdf/typy/reflector.jpg";
+  if (/manifestuj|manifestier|manifesting|\bmg\b/.test(t)) return "/pdf/typy/manifesting_generator-strona.jpg";
+  if (/manifestor/.test(t)) return "/pdf/typy/manifestor-strona.jpg";
+  if (/generator/.test(t)) return "/pdf/typy/generator-strona.jpg";
+  if (/projekt|projector/.test(t)) return "/pdf/typy/projector-strona.jpg";
+  if (/reflekt|reflector/.test(t)) return "/pdf/typy/reflector-strona.jpg";
   return null;
 }
 
@@ -291,25 +291,14 @@ function LightPage({ o, label, children, id, pm }: { o: MasterOptions; label: st
   );
 }
 
-function DarkPage({ children, id, pm, image, imageTop }: { children: ReactNode; id?: string; pm: PageMap; image?: string; imageTop?: number }) {
-  // imageTop: obraz Typu przesunięty w dół, żeby nazwa typu nie zasłaniała głowy postaci; szew wygładza miękki gradient.
-  const T = imageTop || 0;
+// Strona Typu: gotowe tło A4 (public/pdf/typy/*-strona.jpg) — postać wyśrodkowana między nazwą Typu a danymi na dole,
+// brzegi obrazu miękko przechodzą w ciemne tło. Oryginalne obrazy Typów nie są zmieniane.
+const BG_DARK = "#0D0E16";
+
+function DarkPage({ children, id, pm, image, typeImage }: { children: ReactNode; id?: string; pm: PageMap; image?: string; typeImage?: string }) {
   return (
-    <Page size="A4" style={{ backgroundColor: T ? "#0D0E16" : "#0E0F18" }}>
-      {T ? (
-        <Image fixed src={image!} style={{ position: "absolute", top: T, left: 0, width: PW, height: PW * 1.5 }} />
-      ) : (
-        <Image fixed src={image || "/pdf/dark.jpg"} style={{ position: "absolute", top: 0, left: 0, width: PW, height: PH, objectFit: "cover" }} />
-      )}
-      {T ? (
-        // Miękkie przejście: 40 pasków po 2 pt z malejącą nieprzezroczystością (gradient SVG z opacity nie działa w react-pdf)
-        <View fixed style={{ position: "absolute", top: 0, left: 0, width: PW }}>
-          <View style={{ height: T, backgroundColor: "#0D0E16" }} />
-          {Array.from({ length: 40 }, (_, i) => (
-            <View key={i} style={{ height: 2, backgroundColor: "#0D0E16", opacity: Math.pow(1 - (i + 1) / 41, 1.6) }} />
-          ))}
-        </View>
-      ) : null}
+    <Page size="A4" style={{ backgroundColor: typeImage ? BG_DARK : "#0E0F18" }}>
+      <Image fixed src={typeImage || image || "/pdf/dark.jpg"} style={{ position: "absolute", top: 0, left: 0, width: PW, height: PH, objectFit: "cover" }} />
       <View style={{ position: "absolute", top: 20, left: 20, right: 20, bottom: 20, borderWidth: 0.5, borderColor: "#6E5B3C" }} />
       {id ? <Mark id={id} pm={pm} /> : null}
       {children}
@@ -351,7 +340,7 @@ function MasterDocument({ o, d, pm }: { o: MasterOptions; d: MasterDoc; pm: Page
   const timg = typeImage(typ);
   const forLine = o.forLine || [`${o.lang === "DE" ? "Für" : "Dla"} ${m.dla || o.clientName || ""}`.trim(), o.dateText || formatDate(o.lang)].filter(Boolean).join(" · ");
   const grid: [string, string][] = [[L.typ, typ], [L.profil, m.profil || ""], [L.strategia, m.strategia || ""], [L.autorytet, m.autorytet || ""]];
-  const bottomLine = [m.profil ? L.profil + " " + m.profil.split(/\s[–—-]\s/)[0] : "", m.autorytet || "", m.centra ? L.centersLabel + ": " + m.centra : ""].filter(Boolean).join(" · ");
+  const typeFacts = ([[L.strategia, m.strategia || ""], [L.autorytet, m.autorytet || ""], [L.profil, m.profil || ""]] as [string, string][]).filter(([, v]) => v);
   const tocRows = [...d.chapters.map((c, i) => ({ c, n: pad(i + 1) })), ...(d.closing ? [{ c: d.closing, n: "✦" }] : [])];
   return (
     <Document title={o.title || o.docTitle} author="Reflectorlab" creator="Reflectorlab" producer="Reflectorlab">
@@ -406,15 +395,22 @@ function MasterDocument({ o, d, pm }: { o: MasterOptions; d: MasterDoc; pm: Page
 
       {/* STRONA TYPU */}
       {timg ? (
-        <DarkPage pm={pm} image={timg} imageTop={64}>
-          <View style={{ position: "absolute", top: 46, left: 0, right: 0, alignItems: "center" }}>
+        <DarkPage pm={pm} typeImage={timg}>
+          <View style={{ position: "absolute", top: 48, left: 0, right: 0, alignItems: "center" }}>
             <Kicker t={L.design} color={GOLD_SOFT} lines />
-            <Title t={typ} size={36} color={LIGHT} />
+            <Title t={typ} size={typ.length > 18 ? 30 : 36} color={LIGHT} />
           </View>
-          {bottomLine ? (
-            <View style={{ position: "absolute", bottom: 46, left: 50, right: 50, alignItems: "center" }}>
-              <Star size={6} color={GOLD_SOFT} />
-              <Text style={{ fontFamily: "MCorm", fontStyle: "italic", fontSize: 11.5, color: LIGHT, textAlign: "center", marginTop: 6 }}>{bottomLine}</Text>
+          {typeFacts.length ? (
+            <View style={{ position: "absolute", bottom: 50, left: 56, right: 56, alignItems: "center" }}>
+              <View style={{ width: 70, height: 0.5, backgroundColor: GOLD_SOFT, marginBottom: 12, opacity: 0.7 }} />
+              <View style={{ flexDirection: "row", justifyContent: "center", width: "100%" }}>
+                {typeFacts.map(([k, v], i) => (
+                  <View key={k} style={{ flex: 1, alignItems: "center", paddingHorizontal: 8, borderLeftWidth: i ? 0.5 : 0, borderLeftColor: "#6E5B3C" }}>
+                    <Text style={{ fontFamily: "MBarlow", fontWeight: 500, fontSize: 5.8, letterSpacing: 2.2, color: GOLD_SOFT, textTransform: "uppercase" }}>{k}</Text>
+                    <Text style={{ fontFamily: "MCorm", fontSize: 12.5, color: LIGHT, marginTop: 4, textAlign: "center", lineHeight: 1.25 }}>{v}</Text>
+                  </View>
+                ))}
+              </View>
             </View>
           ) : null}
         </DarkPage>
