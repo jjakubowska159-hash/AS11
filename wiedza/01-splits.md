@@ -63,6 +63,20 @@ Status: zebrane — jeszcze NIE wpięte do promptów analiz.
 - Osoby te muszą zrozumieć swój układ, aby nie być zdane na łaskę swojego potrójnego podziału.
 - Podejmowanie decyzji wymaga dużo czasu i przestrzeni, ponieważ często są zaabsorbowane sobą i nadmiarem informacji.
 - Potrzeba wielu partnerów wymiany, aby przepływ informacji był stale aktywowany na różne sposoby.
-- Osoby te są podatne na wpływy (uwaga: w źródle „ponieważ co najmniej 8 centrów jest aktywnych" — do WERYFIKACJI z Yugą, bo przy wielu aktywnych centrach otwartych zostaje mało).
+- Osoby te są podatne na wpływy poprzez nieaktywne centra energetyczne, ponieważ co najmniej 8 centrów energetycznych jest aktywnych. (Potwierdzone w oryginale DE: „Diese Menschen sind über inaktive Energiezentren beeinflussbar, da mind. 8 Energiezentren aktiv sind." W analizie NIE dopowiadać własnej interpretacji tego „ponieważ".)
 - Osoby te pokazują, jak wiele może się dziać jednocześnie w nas i wokół nas, i że to wszystko wymaga czasu. (Mogą być trudne dla innych.)
 - Osoby te powinny indywidualnie zbadać swoje aktywne obszary definicji.
+
+### Przykład: potrójny Split przy przeprowadzce (oryginał DE: „Beispiel Dreifach Split bei einem Umzug")
+
+Załóżmy, że ktoś chce się przeprowadzić. Jak to wygląda u osoby z potrójnym Splitem:
+- Najpierw ten człowiek decyduje głową, że przeprowadzka jest w ogóle istotna.
+- Potem chce przetworzyć przeprowadzkę emocjonalnie.
+- Potem sprawdza, czy jest w nim siła (energia) na przeprowadzkę.
+- Potem zadaje sobie pytanie, czy w ogóle chce się przeprowadzić.
+- Problem: oglądane mieszkanie jest już zajęte. Osoba potrzebowała zbyt dużo czasu, żeby podjąć decyzję.
+
+(Wniosek do użycia w analizie: każdy obszar definicji „przetwarza" decyzję osobno i po kolei — to nie jest niezdecydowanie ani słabość, tylko budowa. Takiej osobie służy z góry zaplanowany czas na decyzję i rozmowy z różnymi ludźmi.)
+
+### Uwaga o obrazach
+Diagramy bodygraphów z tych slajdów są materiałem Human Design Club / Masterclass (prawa autorskie). Służą jako źródło wiedzy — NIE trafiają do PDF-ów dla klientów bez zgody autora.
