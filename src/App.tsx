@@ -161,6 +161,7 @@ export default function ANA1() {
   const [validErr,setValidErr]   = useState('');
   const [copied,setCopied]       = useState(false);
   const [copiedDoc,setCopiedDoc] = useState(false);
+  const [pdfBusy,setPdfBusy]     = useState(false);
   const [sessions,setSessions]   = useState<any[]>([]);
   const [detected,setDetected]   = useState<{chs:string[],ctrs:string[]}>({chs:[],ctrs:[]});
   // ── Słońce / Ziemia panel ──
@@ -343,6 +344,26 @@ setError('');
     );
     win.document.close();
     setTimeout(() => win.print(), cl ? 800 : 300);
+  };
+  // ── Pobierz PDF dla klienta (okładka + tło Reflectorlab) ─────────────────
+  // TODO DE: po otrzymaniu okładki i tła DE podmienić ścieżki dla lang==='DE'.
+  const downloadClientDoc = async () => {
+    if (!cliDoc || pdfBusy) return;
+    setPdfBusy(true); setError("");
+    try {
+      const { downloadClientPdf, safeFileName } = await import("./pdf/ClientPdf");
+      const base = lang === 'DE' ? 'Dein_Spiegel' : 'Twoje_Lustro';
+      await downloadClientPdf({
+        markdown: cliDoc,
+        cover: "/pdf/cover-pl.jpg",
+        background: "/pdf/bg-pl.jpg",
+        title: (lang === 'DE' ? 'Dein Spiegel · Deine Karte · Dein Weg' : 'Twoje Lustro · Twoja Mapa · Twoja Droga') + (form.name ? ' — ' + form.name : ''),
+        filename: safeFileName(base + '_' + (form.name || 'klient')) + '.pdf',
+      });
+    } catch (e: any) {
+      setError("Nie udało się utworzyć PDF (" + (e?.message || e) + "). Otwieram wersję do druku.");
+      handlePrint(cliDoc, form.name, "client");
+    } finally { setPdfBusy(false); }
   };
   const copy = (txt: string, set: (v: boolean)=>void) => { navigator.clipboard.writeText(txt); set(true); setTimeout(()=>set(false),2500); };
   const reset = () => { setView('form'); setForm({}); setIntake(''); setResult(''); setCliDoc(''); setSessionNotes(''); setError(''); setValidErr(''); setDetected({chs:[],ctrs:[]}); setShowSE(false); setSe({}); resultRef.current=''; };
@@ -671,10 +692,12 @@ const S: Record<string,any> = {
             <button style={{...S.btnG,flex:1,padding:"9px"}} onClick={genDocDirect}>Spróbuj ponownie</button>
           </div>
         </div>}
+        {!loadDoc&&cliDoc&&error&&<div style={{...S.err,marginTop:12}}>{error}</div>}
         {!loadDoc&&cliDoc&&<div style={{...S.row,marginTop:12}}>
           <button style={S.btnO} onClick={()=>setView('analysis')}>← analiza</button>
           <button style={S.btnO} onClick={()=>copy(cliDoc,setCopiedDoc)}>{copiedDoc?"SKOPIOWANO ✓":"KOPIUJ DOKUMENT"}</button>
-          <button style={S.btnO} onClick={()=>handlePrint(cliDoc,form.name,"client")}>⬇ PDF</button>
+          <button style={{...S.btnG,width:"auto",padding:"9px 18px",opacity:pdfBusy?0.6:1}} disabled={pdfBusy} onClick={downloadClientDoc}>{pdfBusy?"TWORZĘ PDF…":"⬇ POBIERZ PDF"}</button>
+          <button style={S.btnO} onClick={()=>handlePrint(cliDoc,form.name,"client")}>DRUKUJ</button>
           <button style={{...S.btnS,flex:1}} onClick={()=>{ setShowSE(true); setView('analysis'); }}>EDYTUJ SŁOŃCE/ZIEMIA</button>
         </div>}
       </div>
