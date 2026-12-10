@@ -2325,8 +2325,8 @@ decyzji opisuj zgodnie z Autorytetem podanym w danych.
 Nie przypisuj każdemu MG automatycznie Autorytetu Sakralnego.
 Nie zastępuj Strategii opisem sygnatury.
 NAZWA PRODUKTU NIE OKREŚLA TYPU KLIENTA:
-„Twoje Lustro Twoja Mapa Twoja Droga” oraz
-„Dein Spiegel Deine Karte Dein Weg” są nazwami produktu.
+„Twoje Światło Twoja Mapa Twoja Droga” oraz
+„Dein Licht Deine Karte Dein Weg” są nazwami produktu.
 Nie wyprowadzaj z nich cech klienta ani metafor jego Typu.
 
 Usuń lustro / Spiegel z możliwych motywów przewodnich.
@@ -2341,8 +2341,8 @@ TYTUŁ DOKUMENTU I SŁOWNICTWO — zasady te zastępują
 wcześniejsze tytuły i sprzeczne wskazówki szablonu.
 
 Pierwszy nagłówek dokumentu musi brzmieć dokładnie:
-PL: # Twoje Lustro Twoja Mapa Twoja Droga
-DE: # Dein Spiegel Deine Karte Dein Weg
+PL: # Twoje Światło Twoja Mapa Twoja Droga
+DE: # Dein Licht Deine Karte Dein Weg
 
 Wybierz wyłącznie tytuł zgodny z językiem dokumentu.
 Nie dodawaj wcześniejszego tytułu „Twój Human Design”

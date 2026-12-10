@@ -310,8 +310,8 @@ setError('');
     const cl = kind === "client";
     const printTitle = cl
   ? (lang === 'DE'
-      ? 'Dein Spiegel Deine Karte Dein Weg'
-      : 'Twoje Lustro Twoja Mapa Twoja Droga')
+      ? 'Dein Licht Deine Karte Dein Weg'
+      : 'Twoje Światło Twoja Mapa Twoja Droga')
   : (lang === 'DE' ? 'Analyse' : 'Analiza');
     const css = cl
       ? "body{background:#F6F2EA;color:#211D2B;font-family:'Source Serif 4',Georgia,serif;max-width:760px;margin:40px auto;padding:0 36px;line-height:1.85}"
@@ -352,13 +352,13 @@ setError('');
     try {
       const { downloadClientPdf, safeFileName, LAYOUTS } = await import("./pdf/ClientPdf");
       const de = lang === 'DE';
-      const base = de ? 'Dein_Spiegel' : 'Twoje_Lustro';
+      const base = de ? 'Dein_Licht' : 'Twoje_Swiatlo';
       await downloadClientPdf({
         markdown: cliDoc,
         cover: de ? "/pdf/cover-de.jpg" : "/pdf/cover-pl.jpg",
         background: de ? "/pdf/bg-de.jpg" : "/pdf/bg-pl.jpg",
         layout: de ? LAYOUTS.lustroDE : LAYOUTS.reflectorPL,
-        title: (lang === 'DE' ? 'Dein Spiegel · Deine Karte · Dein Weg' : 'Twoje Lustro · Twoja Mapa · Twoja Droga') + (form.name ? ' — ' + form.name : ''),
+        title: (lang === 'DE' ? 'Dein Licht · Deine Karte · Dein Weg' : 'Twoje Światło · Twoja Mapa · Twoja Droga') + (form.name ? ' — ' + form.name : ''),
         filename: safeFileName(base + '_' + (form.name || 'klient')) + '.pdf',
       });
     } catch (e: any) {
