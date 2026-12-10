@@ -2470,7 +2470,7 @@ Potem jedna linia zaczynająca się od "> " — 3–4 zdania o tym, czym jest Hu
 
 3. KAŻDY ROZDZIAŁ:
 # [Nazwa rozdziału] | [tytuł strony wstępu rozdziału]
-> [jedno zdanie: o czym jest ten rozdział — trafi do spisu treści i na ciemną stronę otwierającą]
+> [opis rozdziału: 2–3 zdania w JEDNEJ linii — o czym jest ten rozdział; trafi do spisu treści i na ciemną stronę otwierającą]
 [2–3 zdania wprowadzenia: czym jest to pojęcie i czego czytelnik dowie się tutaj — krótki wstęp rozdziału z wcześniejszych zasad]
 ## [mały napis nad tytułem] | [tytuł strony]
 [treść tej strony]
@@ -2509,59 +2509,61 @@ STYL CAŁEGO DOKUMENTU — ZASADA NADRZĘDNA (obowiązuje po polsku i po niemiec
 — Język lekki i prosty: zwykłe słowa, płynne zdania, żadnego naukowego, ezoterycznego ani podręcznikowego tonu.
 — Objętość rozkładasz równo na cały dokument: zawsze dochodzisz do końca, łącznie z listem i podpisem. Lepiej o akapit mniej w jednym rozdziale niż urwany koniec.
 
-7. SPIS TREŚCI — STAŁY. Rozdziały dokładnie te, dokładnie w tej kolejności, z dokładnie tymi nazwami. Linię "> " (opis do spisu treści) przepisujesz SŁOWO W SŁOWO, jak niżej — nie zmieniasz w niej ani słowa. Przy rozdziałach bez opisu linii "> " NIE piszesz. Żadnego rozdziału nie pomijasz.
+7. SPIS TREŚCI — STAŁY. Rozdziały dokładnie te, dokładnie w tej kolejności, z dokładnie tymi nazwami. Linię "> " (opis do spisu treści) przepisujesz SŁOWO W SŁOWO, jak niżej — nie zmieniasz w niej ani słowa. Linia "> " to zawsze jedna linia tekstu (2–3 zdania), bez łamania. Żadnego rozdziału nie pomijasz.
 PL:
 # Typ | [tytuł]
-> Skąd bierze się Twoja energia – i po czym poznasz, czy dzień Cię karmi, czy wyczerpuje.
+> Skąd bierze się Twoja energia – i po czym poznasz, czy dzień Cię karmi, czy wyczerpuje. Opowiem Ci, jak działa Twoja energia na co dzień: kiedy płynie sama, a kiedy zaczynasz ciągnąć resztkami sił. Dowiesz się też, po jakich małych sygnałach rozpoznasz, że jesteś na dobrej drodze.
 # Variables | [tytuł]
-> Jedzenie, miejsca i myśli: małe rzeczy z Twojej codzienności, które możesz wypróbować.
+> Jedzenie, miejsca i myśli: małe rzeczy z Twojej codzienności, które możesz wypróbować. Pokażę Ci cztery proste obszary: jak najlepiej trawisz, w jakim otoczeniu odpoczywasz, jak myślisz i jak patrzysz na świat. To nie zasady do przestrzegania, tylko zaproszenie do spokojnych eksperymentów.
 # Strategia | [tytuł]
-> Jak dobre okazje do Ciebie trafiają i dlaczego jedne rzeczy idą lekko, a inne opornie.
+> Jak dobre okazje do Ciebie trafiają i dlaczego jedne rzeczy idą lekko, a inne opornie. Opowiem Ci o Twoim naturalnym sposobie wchodzenia w nowe sprawy: w pracę, w relacje, w codzienne wybory. Zobaczysz na prostych przykładach, co się zmienia, kiedy przestajesz pchać i zaczynasz działać po swojemu.
 # Autorytet | [tytuł]
-> Twój wewnętrzny kompas: jak prawdziwe „tak” czuć w ciele, zanim odezwie się głowa.
+> Twój wewnętrzny kompas: jak prawdziwe „tak” czuć w ciele, zanim odezwie się głowa. Pokażę Ci, skąd przychodzą Twoje najlepsze decyzje i ile czasu naprawdę potrzebujesz, żeby je podjąć. Dostaniesz też proste sposoby, jak to sprawdzać w zwykłych sytuacjach – od zakupów po ważne rozmowy.
 # Splits | [tytuł]
-> Dlaczego niektóre rozmowy nagle wszystko Ci rozjaśniają – i jak płyną w Tobie informacje.
+> Dlaczego niektóre rozmowy nagle wszystko Ci rozjaśniają – i jak płyną w Tobie informacje. Opowiem Ci, czy myśli układają Ci się najlepiej w ciszy, czy w rozmowie z kimś bliskim. Dowiesz się, ile czasu i ilu ludzi potrzebujesz, żeby poczuć jasność.
 # Linie | [tytuł]
-> Twój rytm w ciągu dnia, między czasem dla siebie a czasem z ludźmi.
+> Twój rytm w ciągu dnia, między czasem dla siebie a czasem z ludźmi. Twój Profil składa się z dwóch Linii – opowiem Ci o każdej z nich osobno. Zobaczysz, kiedy potrzebujesz zamkniętych drzwi i spokoju, a kiedy rozkwitasz wśród ludzi.
 # Profil | [tytuł]
-> Co inni w Tobie dostrzegają, często zanim Ty to zauważysz.
+> Co inni w Tobie dostrzegają, często zanim Ty to zauważysz. Tu obie Linie łączą się w jedną całość – w to, jak działasz w świecie. Dowiesz się, po co ludzie do Ciebie przychodzą i jak możesz z tego korzystać bez wysiłku.
 # Świadome Słońce i Ziemia | [tytuł]
-> Światło, które świadomie niesiesz w świat – i grunt, który daje Ci oparcie.
+> Światło, które świadomie niesiesz w świat – i grunt, który daje Ci oparcie. Opowiem Ci o tym, co w sobie znasz i co lubisz w sobie pokazywać. Zobaczysz też, co daje Ci stabilność w dniach, kiedy wszystko się chwieje.
 # Nieświadome Słońce i Ziemia | [tytuł]
-> Co działa w Tobie od zawsze, zanim zdążysz to nazwać – i co najpierw widzą inni.
+> Co działa w Tobie od zawsze, zanim zdążysz to nazwać – i co najpierw widzą inni. To ta część Ciebie, która działa sama, często bez Twojej wiedzy. Pokażę Ci, jak ją zauważać w codziennych sytuacjach i jak się na niej oprzeć.
 # Centra | [tytuł]
-> Dziewięć miejsc w Tobie: gdzie Twoja siła jest stała, a gdzie przyjmujesz nastroje innych.
+> Dziewięć miejsc w Tobie: gdzie Twoja siła jest stała, a gdzie przyjmujesz nastroje innych. Najpierw prosto wyjaśnię, co znaczy zdefiniowane i niezdefiniowane Centrum. Potem przejdziemy przez każde z nich po kolei, na przykładach z Twojej codzienności.
 # Kanały i Bramy | [tytuł]
-> Twoje stałe połączenia energii: co Cię napędza i na czym zawsze możesz polegać.
+> Twoje stałe połączenia energii: co Cię napędza i na czym zawsze możesz polegać. Każdy Kanał to talent, który masz w sobie na stałe – nie musisz go dopiero zdobywać. Opowiem Ci o każdym z nich i o tym, jak go widać w Twoim życiu.
 # Pytania do refleksji | [tytuł]
+> Pytania tylko dla Ciebie – do spokojnego zatrzymania się i przyjrzenia własnemu życiu. Nie ma tu dobrych ani złych odpowiedzi. Wracaj do nich w swoim tempie, choćby po jednym pytaniu dziennie.
 # Narzędzie dla Ciebie | [tytuł]
-> Jedno proste ćwiczenie dobrane właśnie do Ciebie – dlaczego to i jak zacząć je od jutra.
+> Jedno proste ćwiczenie dobrane właśnie do Ciebie – dlaczego to i jak zacząć je od jutra. Wyjaśnię Ci, czemu wybrałam właśnie je i jak łączy się z Twoim Designem. Dostaniesz kroki, które łatwo wpleciesz w swój zwykły dzień.
 DE:
 # Typ | [Titel]
-> Woher deine Energie kommt – und woran du merkst, ob ein Tag dich nährt oder auslaugt.
+> Woher deine Energie kommt – und woran du merkst, ob ein Tag dich nährt oder auslaugt. Ich erzähle dir, wie deine Energie im Alltag arbeitet: wann sie von selbst fließt und wann du nur noch auf Reserve läufst. Du erfährst auch, an welchen kleinen Zeichen du merkst, dass du auf einem guten Weg bist.
 # Variablen | [Titel]
-> Essen, Orte und Gedanken: kleine Dinge aus deinem Alltag, die du ausprobieren kannst.
+> Essen, Orte und Gedanken: kleine Dinge aus deinem Alltag, die du ausprobieren kannst. Ich zeige dir vier einfache Bereiche: wie du am besten verdaust, in welcher Umgebung du dich erholst, wie du denkst und wie du auf die Welt schaust. Das sind keine Regeln, sondern eine Einladung zu ruhigen Experimenten.
 # Strategie | [Titel]
-> Wie gute Gelegenheiten zu dir finden und warum sich manches leicht anfühlt, anderes zäh.
+> Wie gute Gelegenheiten zu dir finden und warum sich manches leicht anfühlt, anderes zäh. Ich erzähle dir von deiner natürlichen Art, Neues anzugehen: in der Arbeit, in Beziehungen, bei alltäglichen Entscheidungen. An einfachen Beispielen siehst du, was sich verändert, wenn du aufhörst zu drücken und auf deine Art handelst.
 # Autorität | [Titel]
-> Dein innerer Kompass: wie sich ein echtes Ja im Körper anfühlt, noch bevor der Kopf etwas sagt.
+> Dein innerer Kompass: wie sich ein echtes Ja im Körper anfühlt, noch bevor der Kopf etwas sagt. Ich zeige dir, woher deine besten Entscheidungen kommen und wie viel Zeit du dafür wirklich brauchst. Dazu bekommst du einfache Wege, das in ganz normalen Situationen zu prüfen – vom Einkauf bis zum wichtigen Gespräch.
 # Splits | [Titel]
-> Warum dich manche Gespräche plötzlich klar machen – und wie Informationen in dir fließen.
+> Warum dich manche Gespräche plötzlich klar machen – und wie Informationen in dir fließen. Ich erzähle dir, ob sich deine Gedanken am besten in der Stille ordnen oder im Gespräch mit einem vertrauten Menschen. Du erfährst, wie viel Zeit und wie viele Menschen du brauchst, um Klarheit zu spüren.
 # Linien | [Titel]
-> Dein Rhythmus über den Tag, zwischen Ruhe für dich und Zeit mit Menschen.
+> Dein Rhythmus über den Tag, zwischen Ruhe für dich und Zeit mit Menschen. Dein Profil besteht aus zwei Linien – ich erzähle dir von jeder einzeln. Du siehst, wann du eine geschlossene Tür und Ruhe brauchst und wann du unter Menschen aufblühst.
 # Profil | [Titel]
-> Was andere an dir wahrnehmen, oft schon bevor du es selbst bemerkst.
+> Was andere an dir wahrnehmen, oft schon bevor du es selbst bemerkst. Hier fügen sich beide Linien zu einem Ganzen – zu der Art, wie du in der Welt wirkst. Du erfährst, warum Menschen zu dir kommen und wie du das ganz ohne Anstrengung nutzen kannst.
 # Bewusste Sonne und Erde | [Titel]
-> Das Licht, das du bewusst in die Welt trägst – und der Boden, der dir Halt gibt.
+> Das Licht, das du bewusst in die Welt trägst – und der Boden, der dir Halt gibt. Ich erzähle dir von dem, was du an dir kennst und gern zeigst. Du siehst auch, was dir Halt gibt an Tagen, an denen alles wackelt.
 # Unbewusste Sonne und Erde | [Titel]
-> Was in dir schon immer wirkt, bevor du es benennen kannst – und was andere oft zuerst sehen.
+> Was in dir schon immer wirkt, bevor du es benennen kannst – und was andere oft zuerst sehen. Das ist der Teil von dir, der von selbst arbeitet, oft ohne dass du es merkst. Ich zeige dir, wie du ihn in alltäglichen Momenten bemerkst und dich auf ihn stützen kannst.
 # Energie-Zentren | [Titel]
-> Neun Orte in dir: wo deine Kraft beständig ist und wo du die Stimmungen anderer aufnimmst.
+> Neun Orte in dir: wo deine Kraft beständig ist und wo du die Stimmungen anderer aufnimmst. Zuerst erkläre ich dir ganz einfach, was ein definiertes und ein nicht definiertes Zentrum bedeutet. Dann gehen wir jedes einzeln durch, mit Beispielen aus deinem Alltag.
 # Kanäle und Tore | [Titel]
-> Deine festen Energieverbindungen: was dich antreibt und worauf du dich immer verlassen kannst.
+> Deine festen Energieverbindungen: was dich antreibt und worauf du dich immer verlassen kannst. Jeder Kanal ist ein Talent, das du fest in dir trägst – du musst es dir nicht erst erarbeiten. Ich erzähle dir von jedem einzelnen und davon, wie man ihn in deinem Leben sieht.
 # Fragen zum Nachspüren | [Titel]
+> Fragen nur für dich – zum ruhigen Innehalten und um dein eigenes Leben anzuschauen. Es gibt hier keine richtigen oder falschen Antworten. Komm in deinem Tempo darauf zurück, gern mit einer Frage pro Tag.
 # Dein Werkzeug | [Titel]
-> Eine einfache Übung, nur für dich ausgewählt – warum gerade diese und wie du morgen damit anfängst.
+> Eine einfache Übung, nur für dich ausgewählt – warum gerade diese und wie du morgen damit anfängst. Ich erkläre dir, warum ich genau diese gewählt habe und wie sie mit deinem Design zusammenhängt. Du bekommst Schritte, die du leicht in deinen ganz normalen Tag einbauen kannst.
 SKĄD TREŚĆ (treść, długość i zasady każdej dawnej sekcji zostają bez zmian — zmienia się tylko kolejność i podział):
 Variables / Variablen ← sekcja 4c — ZAWSZE wszystkie 4 strzałki, na dwóch stronach:
 PL: ## Ciało i otoczenie | Trawienie i środowisko (w środku: ### Trawienie | [Aktywne/Pasywne] i ### Środowisko | [Spójne/Zmienne]) oraz ## Umysł i spojrzenie | Świadomość i perspektywa (### Świadomość | [Strategiczna/Receptywna] i ### Perspektywa | [Skupiona/Peryferyjna]).
