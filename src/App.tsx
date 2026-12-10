@@ -373,7 +373,7 @@ setError('');
         await downloadMasterPdf({
           markdown: cliDoc, lang: de ? 'DE' : 'PL',
           cover: de ? "/pdf/cover-de.jpg" : "/pdf/cover-pl.jpg",
-          background: de ? "/pdf/bg-de.jpg" : "/pdf/bg-pl.jpg",
+          background: de ? "/pdf/bg-de-v2.jpg" : "/pdf/bg-pl-v2.jpg",
           layout: de ? LAYOUTS.lustroDE : LAYOUTS.reflectorPL,
           docTitle: de ? 'Dein Licht · Deine Karte · Dein Weg' : 'Twoje Światło · Twoja Mapa · Twoja Droga',
           docLabel: de ? 'Dein Licht' : 'Twoje Światło',

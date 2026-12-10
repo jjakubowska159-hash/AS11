@@ -34,7 +34,7 @@ Font.registerHyphenationCallback((w) => [w]);
 
 const PW = 595.28, PH = 841.89;
 const INK = "#2A2520", GOLD = "#A9782E", GOLD_SOFT = "#C9A86A", MUTED = "#7A7068", RULE = "#D8C9AE";
-const LIGHT = "#F3EBDD", HL = "#F1E5CB";
+const LIGHT = "#F3EBDD", HL = "#F1E5CB", FOOT = "#8C7556";
 
 // ───────────────────────── TYP → OBRAZ ─────────────────────────
 export function typeImage(typ: string): string | null {
@@ -269,12 +269,20 @@ const Mark = ({ id, pm }: { id: string; pm: PageMap }) => (
 );
 
 function Footer({ o, label }: { o: MasterOptions; label: string }) {
-  // Stopka: tylko nazwa rozdziału i numer strony — lekko, bez ozdobników.
+  // Stopka w jednym wierszu na samym dole: NAZWA ROZDZIAŁU — 07 — REFLECTORLAB.ORG.
+  // Boki mają równą szerokość, więc numer zawsze stoi dokładnie na środku strony.
   const L = o.layout;
+  const H = 14, SIDE = 168;
+  const top = (L.footY ?? L.pageNoTop + 6) - H / 2;
+  const small = { fontFamily: "MBarlow", fontWeight: 500 as const, fontSize: 5.6, letterSpacing: 1.9, color: FOOT, textTransform: "uppercase" as const };
+  const rule = { width: 20, height: 0.5, backgroundColor: GOLD_SOFT };
   return (
-    <View fixed style={{ position: "absolute", top: L.pageNoTop, left: 0, right: 0, flexDirection: "row", alignItems: "center", justifyContent: "center" }}>
-      <Text style={{ fontFamily: "MBarlow", fontSize: 5.6, letterSpacing: 2.2, color: GOLD_SOFT, textTransform: "uppercase" }}>{label}</Text>
-      <Text style={{ fontFamily: "MCorm", fontSize: 10, color: "#8A7A63", marginLeft: 10 }} render={({ pageNumber }) => pad(pageNumber)} />
+    <View fixed style={{ position: "absolute", top, left: 0, right: 0, height: H, flexDirection: "row", alignItems: "center", justifyContent: "center" }}>
+      <Text style={{ ...small, width: SIDE, textAlign: "right" }}>{label}</Text>
+      <View style={{ ...rule, marginLeft: 12 }} />
+      <Text style={{ fontFamily: "MBarlow", fontSize: 8, letterSpacing: 1, color: "#7E6C52", width: 26, textAlign: "center" }} render={({ pageNumber }) => pad(pageNumber)} />
+      <View style={{ ...rule, marginRight: 12 }} />
+      <Text style={{ ...small, width: SIDE, textAlign: "left" }}>REFLECTORLAB.ORG</Text>
     </View>
   );
 }

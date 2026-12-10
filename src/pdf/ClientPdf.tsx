@@ -22,14 +22,15 @@ const PW = 595.28, PH = 841.89;
 
 // Układ treści dla każdego tła (zmierzony na obrazach): marginesy tekstu i miejsce numeru strony.
 // Tła DE mają chmury pod tekstem rozjaśnione już w samym obrazie (public/pdf/bg-de.jpg).
-export type PdfLayout = { pt: number; pb: number; pl: number; pr: number; pageNoTop: number };
+// footY = środek wiersza stopki w nowym układzie (tła *-v2.jpg, w miejscu dawnego napisu REFLECTORLAB.ORG).
+export type PdfLayout = { pt: number; pb: number; pl: number; pr: number; pageNoTop: number; footY?: number };
 export const LAYOUTS: Record<"reflectorPL" | "lustroDE" | "startkarteDE", PdfLayout> = {
   // Tła PL (Mapa Startowa i Światło): ramka x 145–878, y 114–1290 na obrazie 1024×1448.
-  reflectorPL:  { pt: 92, pb: 122, pl: 106, pr: 107, pageNoTop: 730 },
+  reflectorPL:  { pt: 92, pb: 122, pl: 106, pr: 107, pageNoTop: 730, footY: 795 },
   // Tło DE „Dein Licht…": podwójna ramka, napis u góry, gwiazda i REFLECTORLAB.ORG na dole.
-  lustroDE:     { pt: 80, pb: 138, pl: 71, pr: 71, pageNoTop: 712 },
+  lustroDE:     { pt: 80, pb: 138, pl: 71, pr: 71, pageNoTop: 712, footY: 788.5 },
   // Tło DE „Deine Startkarte": ciemne chmury w prawym dolnym rogu ramki.
-  startkarteDE: { pt: 84, pb: 110, pl: 71, pr: 70, pageNoTop: 745 },
+  startkarteDE: { pt: 84, pb: 110, pl: 71, pr: 70, pageNoTop: 745, footY: 793.5 },
 };
 
 const INK = "#24202C", GOLD = "#A9782E", MUTED = "#6B7079";
