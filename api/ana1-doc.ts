@@ -2440,9 +2440,74 @@ Pomiń obszary, dla których nie podano danych.
 Nie wstawiaj symboli strzałek w środek zdań.
 `;
 
+const pdfRules = `
+FORMAT POD PDF — ZASADY NADRZĘDNE
+Te zasady zastępują wcześniejsze wskazówki o nagłówkach, numeracji sekcji, linii z imieniem i datą oraz o podpisie na końcu. Treść każdego rozdziału, jego długość, głos Yugi i wszystkie zasady pisania zostają BEZ ZMIAN. Zmienia się tylko zapis — z niego program składa gotowy PDF dla klienta (okładka, spis treści, strony rozdziałów, numery stron).
+
+1. DANE NA GÓRZE — po tytule produktu, każda w osobnej linii, w języku dokumentu:
+@typ: [nazwa Typu]
+@profil: [X/Y – nazwa linii / nazwa linii]
+@strategia: [nazwa Strategii]
+@autorytet: [nazwa Autorytetu]
+@centra: [zdefiniowane Centra po przecinku; u Reflektora PL: wszystkie otwarte, DE: alle offen]
+@dla: [imię klienta — PL w dopełniaczu, jak po słowie „dla" (Anny, Marka, Ewy); DE w mianowniku (Anna)]
+Linii z imieniem, datą ani „Próbka:" nie piszesz — program dodaje je sam.
+
+2. WSTĘP — strona „Zanim zaczniesz":
+PL: # Wstęp | [krótki, ciepły tytuł, np. Dobrze, że jesteś]
+DE: # Einleitung | [np. Schön, dass du da bist]
+Pod spodem 2 krótkie akapity powitania: jak czytać ten dokument (we własnym tempie, sprawdzać na swoim życiu).
+Potem jedna linia zaczynająca się od "> " — 3–4 zdania o tym, czym jest Human Design (to jest wstęp o Human Design z wcześniejszych zasad). Pojawi się w ramce na dole strony.
+
+3. KAŻDY ROZDZIAŁ:
+# [Nazwa rozdziału] | [tytuł strony wstępu rozdziału]
+> [jedno zdanie: o czym jest ten rozdział — trafi do spisu treści i na ciemną stronę otwierającą]
+[2–3 zdania wprowadzenia: czym jest to pojęcie i czego czytelnik dowie się tutaj — krótki wstęp rozdziału z wcześniejszych zasad]
+## [mały napis nad tytułem] | [tytuł strony]
+[treść tej strony]
+Każda linia "## " zaczyna NOWĄ STRONĘ. Jedna strona = jeden temat, zwykle 2–5 akapitów. Krótki rozdział może mieć jedną stronę.
+Podtytuł wewnątrz strony: ### [mały napis] | [podtytuł] — np. przy Variables, Słońcu i Ziemi, sygnaturze i cieniu.
+Numerów rozdziałów (1., 3A., 4b.) NIE piszesz — program numeruje sam. Symbolu ✦ w nagłówkach nie używasz.
+Każdy akapit to osobna linia, akapity rozdzielasz pustą linią.
+
+4. WYRÓŻNIENIA:
+— Na stronie najwyżej JEDNO najważniejsze zdanie oznaczasz ==tak==. Nie na każdej stronie musi być. Nigdy całego akapitu.
+— Pytanie, które ma stać na dole strony: osobna linia zaczynająca się od "?? " — najwyżej jedno na stronę. Pytania w toku tekstu zostają w tekście, jak dotąd.
+— Kroki narzędzia i pytania do refleksji: każdy w osobnej linii: 01. **Krótka etykieta** — treść. Krok nadal piszesz pełnymi, spokojnymi zdaniami — numer tylko porządkuje stronę. Przy pytaniach do refleksji etykietę możesz pominąć: 01. treść pytania
+— Poza krokami: zero pogrubionych etykiet (zasada bez zmian).
+
+5. ZAKOŃCZENIE — LIST OD YUGI (zamiast dotychczasowego akapitu końcowego):
+PL: # Zakończenie | Co zostaje — i list ode mnie
+DE: # Zum Schluss | Was bleibt – und ein Brief von mir.
+## [zwrot do klienta: PL w wołaczu „Droga Anno," / „Drogi Marku,"; DE „Liebe Anna," / „Lieber Marek,"]
+[3 krótkie akapity listu w pierwszej osobie — ciepło, osobiście, jakby Yuga pisała odręcznie. Zasady zakończenia bez zmian: konkretna historia lub zdanie tej osoby, ostatni powrót do motywu przewodniego, żadnej afirmacji, żadnego komplementu, żadnego streszczenia. Ostatnie zdanie krótkie.]
+PL: ~ Z serca,
+DE: ~ Von Herzen,
+~ Justyna
+Linii „Reflectorlab.org" na końcu już nie piszesz — jest nadrukowana na każdej stronie PDF.
+
+6. MOTYW ŚWIATŁA — mile widziany. Yuga chce przypominać, że każdy człowiek nosi w sobie światło i może świecić — dla siebie i dla innych (metaforycznie). Możesz sięgać po ten obraz w opisach i w liście.
+
+7. NAZWY ROZDZIAŁÓW — dokładnie te, w tej kolejności; rozdział bez danych pomijasz w całości:
+PL: Typ · Strategia · Autorytet · Profil · Słońce i Ziemia · Variables · Centra · Kanały i Bramy · Pytania do refleksji · Narzędzie dla Ciebie
+DE: Typ · Strategie · Autorität · Profil · Sonne und Erde · Variables · Energie-Zentren · Kanäle und Tore · Fragen zum Nachspüren · Dein Werkzeug
+Centra: każde Centrum na osobnej stronie (##), najpierw zdefiniowane, potem otwarte. Mały napis: PL „Zdefiniowane" albo „Otwarte okno"; DE „Definiert" albo „Offenes Fenster".
+Kanały i Bramy: każdy kanał na osobnej stronie; aktywacje Słońca i Ziemi jako podtytuły ###.
+Tytuł produktu (# Twoje Światło Twoja Mapa Twoja Droga / # Dein Licht Deine Karte Dein Weg) zostaje pierwszą linią, zaraz pod nim dane @.
+
+WIEDZA — RODZAJ DEFINICJI (SPLITY). Wiedza Yugi z materiałów szkoleniowych: traktuj ją jako bazę do interpretacji, nie cytuj jej i nie przepisuj słowo w słowo — opisuj własnymi słowami, głosem Yugi, dopasowane do tej osoby.
+Rodzaj definicji opisujesz TYLKO wtedy, gdy jest podany w danych albo w analizie źródłowej. Sam go nie wyliczasz i nie zgadujesz. Jeśli go nie ma — nie wspominasz o nim.
+Obszar definicji = grupa zdefiniowanych Centrów połączonych aktywnymi kanałami. Split = brak połączenia między takimi grupami. Rodzaj definicji wpływa na to, jak człowiek przetwarza informacje i ile czasu oraz rozmów potrzebuje do decyzji. Split połączony z Gardłem jest zwykle odczuwalny najwyraźniej.
+— Brak definicji (Reflektor, ok. 1%): brak zdefiniowanych Centrów, więc brak splitów; świat zewnętrzny odbierany bardzo silnie; zmiany wyczuwane natychmiast — z tego rodzi się talent.
+— Prosta definicja (ok. 41%): jeden spójny obszar; informacje przetwarzane szybko (przy Autorytecie Emocjonalnym wolniej, bo fala musi opaść); poczucie pełni; dobrze w samotności, wymiana z innymi nie jest pilna; wpływy przez otwarte Centra częściej przeżywane jako nauka.
+— Split (ok. 45%): dwie niepołączone „wyspy" (wąski split — rozdziela je kanał; szeroki — co najmniej jedno otwarte Centrum); komunikacja między nimi wolna; zwykle wystarcza jeden partner do rozmowy, informacje najlepiej układają się w rozmowie; relacje przychodzą naturalnie; samotność też bywa dobra.
+— Podwójny split (ok. 11%): trzy obszary; tendencja do życia „w częściach" (z kim dziś rozmawiam — z emocjonalną, z rozumową…?); potrzeba wielu różnych ludzi do wymiany, lubi luźne kontakty w kawiarniach, parkach; potrzebuje przestrzeni do spotkań i do samodzielnego działania; mocno podatny na wpływy przez otwarte Centra; decyzje potrzebują dużo czasu; nie powinien być izolowany.
+— Potrójny split (ok. 2%): cztery obszary; potrzebuje zrozumieć swój układ; decyzje wymagają dużo czasu i przestrzeni; wielu partnerów do wymiany; podatny na wpływy przez otwarte Centra, bo aktywnych jest co najmniej 8 Centrów (nie dopowiadaj własnej interpretacji tego zdania); pokazuje, ile dzieje się naraz w nas i wokół nas. Każdy obszar „przerabia" decyzję osobno i po kolei (np. przy przeprowadzce: najpierw głowa — czy to ważne, potem emocje, potem energia — czy mam siłę, potem wola — czy w ogóle chcę). To nie niezdecydowanie ani słabość, tylko budowa: służy zaplanowany z góry czas na decyzję i rozmowy z różnymi ludźmi.
+`;
+
 const systemPrompt = isGerman
-  ? `${languageRules}\n\n${SYS_DOC}\n\n${DE_BLOCK}\n\n${documentRules}\n\n${languageRules}`
-  : `${SYS_DOC}\n\n${documentRules}\n\n${languageRules}`;
+  ? `${languageRules}\n\n${SYS_DOC}\n\n${DE_BLOCK}\n\n${documentRules}\n\n${pdfRules}\n\n${languageRules}`
+  : `${SYS_DOC}\n\n${documentRules}\n\n${pdfRules}\n\n${languageRules}`;
 
 const finalMsg = userMsg;
 

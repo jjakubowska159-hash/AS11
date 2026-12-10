@@ -1660,8 +1660,18 @@ Całość napisz w języku wybranym dla analizy,
 korzystając z odpowiedniej nazwy PL lub DE w bazie.
 `;
 
+const splitsKnowledge = `WIEDZA — RODZAJ DEFINICJI (SPLITY). Wiedza Yugi z materiałów szkoleniowych: traktuj ją jako bazę do interpretacji, nie cytuj jej i nie przepisuj słowo w słowo — opisuj własnymi słowami, głosem Yugi, dopasowane do tej osoby.
+Rodzaj definicji opisujesz TYLKO wtedy, gdy jest podany w danych albo w analizie źródłowej. Sam go nie wyliczasz i nie zgadujesz. Jeśli go nie ma — nie wspominasz o nim.
+Obszar definicji = grupa zdefiniowanych Centrów połączonych aktywnymi kanałami. Split = brak połączenia między takimi grupami. Rodzaj definicji wpływa na to, jak człowiek przetwarza informacje i ile czasu oraz rozmów potrzebuje do decyzji. Split połączony z Gardłem jest zwykle odczuwalny najwyraźniej.
+— Brak definicji (Reflektor, ok. 1%): brak zdefiniowanych Centrów, więc brak splitów; świat zewnętrzny odbierany bardzo silnie; zmiany wyczuwane natychmiast — z tego rodzi się talent.
+— Prosta definicja (ok. 41%): jeden spójny obszar; informacje przetwarzane szybko (przy Autorytecie Emocjonalnym wolniej, bo fala musi opaść); poczucie pełni; dobrze w samotności, wymiana z innymi nie jest pilna; wpływy przez otwarte Centra częściej przeżywane jako nauka.
+— Split (ok. 45%): dwie niepołączone „wyspy" (wąski split — rozdziela je kanał; szeroki — co najmniej jedno otwarte Centrum); komunikacja między nimi wolna; zwykle wystarcza jeden partner do rozmowy, informacje najlepiej układają się w rozmowie; relacje przychodzą naturalnie; samotność też bywa dobra.
+— Podwójny split (ok. 11%): trzy obszary; tendencja do życia „w częściach" (z kim dziś rozmawiam — z emocjonalną, z rozumową…?); potrzeba wielu różnych ludzi do wymiany, lubi luźne kontakty w kawiarniach, parkach; potrzebuje przestrzeni do spotkań i do samodzielnego działania; mocno podatny na wpływy przez otwarte Centra; decyzje potrzebują dużo czasu; nie powinien być izolowany.
+— Potrójny split (ok. 2%): cztery obszary; potrzebuje zrozumieć swój układ; decyzje wymagają dużo czasu i przestrzeni; wielu partnerów do wymiany; podatny na wpływy przez otwarte Centra, bo aktywnych jest co najmniej 8 Centrów (nie dopowiadaj własnej interpretacji tego zdania); pokazuje, ile dzieje się naraz w nas i wokół nas. Każdy obszar „przerabia" decyzję osobno i po kolei (np. przy przeprowadzce: najpierw głowa — czy to ważne, potem emocje, potem energia — czy mam siłę, potem wola — czy w ogóle chcę). To nie niezdecydowanie ani słabość, tylko budowa: służy zaplanowany z góry czas na decyzję i rozmowy z różnymi ludźmi.
+`;
+
 const systemPrompt =
-  `${SYS_AN}\n\n${authorityRules}\n\n${languageRules}`;
+  `${SYS_AN}\n\n${authorityRules}\n\n${splitsKnowledge}\n\n${languageRules}`;
 
   // Centra liczone w kodzie — AI nie odejmuje od dziewięciu i nie zgaduje nazw
   const CENTER_ORDER = ['Head','Ajna','Gardło','G','Serce','SplotS','Sakralne','Śledziona','Root'];

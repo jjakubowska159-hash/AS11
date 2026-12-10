@@ -1,0 +1,527 @@
+// Nowy układ PDF według wzoru Yugi („Deine Startkarte" dla Arona, strony 1–56).
+// Okładka → Przegląd → Spis treści → Strona Typu → [Rozdział: strona otwierająca → wstęp → strony] → Zakończenie (list).
+// Ten sam plik jest w AS11 i w Darku. Treść przychodzi od AI w prostym formacie (opis: parseMaster).
+import { Document, Page, Text, View, Image, Font, Svg, Path, Circle, Line, pdf } from "@react-pdf/renderer";
+
+// react-pdf w przeglądarce sprawdza „Buffer.isBuffer” (zmienna z Node.js, której przeglądarka nie ma).
+// Bez niej to samo tło zapisuje się w pliku na każdej stronie osobno (PDF 3–4 razy cięższy).
+// W przeglądarce nie ma prawdziwych Bufferów, więc odpowiedź „nie” (false) jest zawsze prawdziwa.
+const G = globalThis as any;
+if (typeof G.Buffer === "undefined") G.Buffer = { isBuffer: () => false };
+import type { ReactNode } from "react";
+import type { PdfLayout } from "./ClientPdf";
+export { isMasterFormat } from "./format";
+
+const F = "/pdf/fonts/";
+Font.register({
+  family: "MBarlow",
+  fonts: [
+    { src: F + "Barlow-Regular.ttf" },
+    { src: F + "Barlow-Italic.ttf", fontStyle: "italic" },
+    { src: F + "Barlow-Medium.ttf", fontWeight: 500 },
+    { src: F + "Barlow-SemiBold.ttf", fontWeight: 600 },
+  ],
+});
+Font.register({
+  family: "MCorm",
+  fonts: [
+    { src: F + "CormorantGaramond-Regular.ttf" },
+    { src: F + "CormorantGaramond-Medium.ttf", fontWeight: 500 },
+    { src: F + "CormorantGaramond-Italic.ttf", fontStyle: "italic" },
+  ],
+});
+Font.registerHyphenationCallback((w) => [w]);
+
+const PW = 595.28, PH = 841.89;
+const INK = "#2A2520", GOLD = "#A9782E", GOLD_SOFT = "#C9A86A", MUTED = "#7A7068", RULE = "#D8C9AE";
+const LIGHT = "#F3EBDD", HL = "#F1E5CB";
+
+// ───────────────────────── TYP → OBRAZ ─────────────────────────
+export function typeImage(typ: string): string | null {
+  const t = (typ || "").toLowerCase();
+  if (/manifestuj|manifestier|manifesting|\bmg\b/.test(t)) return "/pdf/typy/manifesting_generator.jpg";
+  if (/manifestor/.test(t)) return "/pdf/typy/manifestor.jpg";
+  if (/generator/.test(t)) return "/pdf/typy/generator.jpg";
+  if (/projekt|projector/.test(t)) return "/pdf/typy/projector.jpg";
+  if (/reflekt|reflector/.test(t)) return "/pdf/typy/reflector.jpg";
+  return null;
+}
+
+// ───────────────────────── FORMAT TREŚCI ─────────────────────────
+// @typ: … / @profil: … / @strategia: … / @autorytet: … / @centra: … / @dla: …   (dane do przeglądu)
+// # Wstęp | Tytuł                       → strona Przegląd (akapity + „> ramka")
+// # Nazwa rozdziału | Tytuł wstępu      → nowy rozdział; „> opis" = spis treści i strona otwierająca
+//   akapity przed pierwszym ## = wstęp rozdziału
+// ## Mały napis | Tytuł strony          → nowa strona
+// ### Mały napis | Podtytuł             → podrozdział na stronie
+// ==ważne zdanie==  **pogrubienie**  *kursywa*
+// 01. **Etykieta** — tekst              → krok / pytanie z dużym numerem
+// — punkt                               → lista
+// ?? Pytanie                            → pytanie na dole strony
+// # Zakończenie | …   ## Droga Anno,    → list; „~ Z serca," „~ Justyna" = podpis
+type Block =
+  | { k: "p"; t: string }
+  | { k: "h3"; kicker: string; title: string }
+  | { k: "li"; t: string }
+  | { k: "step"; n: string; label: string; t: string }
+  | { k: "box"; t: string }
+  | { k: "meta"; t: string }
+  | { k: "sig"; t: string };
+type Section = { id: string; kicker: string; title: string; blocks: Block[]; question: string[] };
+type Chapter = { id: string; kind: "intro" | "chapter" | "closing"; name: string; title: string; desc: string; lead: Block[]; sections: Section[] };
+export type MasterDoc = { meta: Record<string, string>; intro?: Chapter; chapters: Chapter[]; closing?: Chapter };
+
+const META_KEYS: Record<string, string> = {
+  typ: "typ", type: "typ", profil: "profil", profile: "profil", strategia: "strategia", strategie: "strategia",
+  autorytet: "autorytet", "autorität": "autorytet", autoritaet: "autorytet", centra: "centra", zentren: "centra",
+  dla: "dla", "für": "dla", fuer: "dla",
+};
+const PRODUCT_TITLE = /^(✦\s*)?(twoje (światło|lustro)|dein (licht|spiegel)|twoja mapa startowa|deine startkarte|twój human design|dein human design)\b/i;
+const INTRO_NAME = /^(wstęp|einleitung|start|intro)$/i;
+const CLOSING_NAME = /^(zakończenie|zum schluss|abschluss|na koniec)$/i;
+
+const splitPipe = (s: string) => s.split("|").map((x) => x.trim());
+const clean = (s: string) => s.replace(/✦/g, "").replace(/\s+/g, " ").trim();
+
+export function parseMaster(md: string): MasterDoc {
+  const doc: MasterDoc = { meta: {}, chapters: [] };
+  let ch: Chapter | null = null, sec: Section | null = null, n = 0;
+  const target = (): Block[] | null => (sec ? sec.blocks : ch ? ch.lead : null);
+  for (const raw of md.replace(/\r/g, "").split("\n")) {
+    const line = raw.trim();
+    if (!line || /^-{3,}$/.test(line) || /^\*{0,2}reflectorlab(\.org)?\*{0,2}$/i.test(line)) continue;
+    const m = line.match(/^@([\p{L}]+)\s*:\s*(.*)$/u);
+    if (m) { const key = META_KEYS[m[1].toLowerCase()]; if (key) doc.meta[key] = m[2].trim(); continue; }
+    if (/^#\s/.test(line)) {
+      const [nameRaw, title = ""] = splitPipe(line.slice(2));
+      const name = clean(nameRaw);
+      if (!title && PRODUCT_TITLE.test(nameRaw)) continue; // tytuł produktu — jest na okładce
+      const kind = INTRO_NAME.test(name) ? "intro" : CLOSING_NAME.test(name) ? "closing" : "chapter";
+      ch = { id: "c" + n++, kind, name, title: clean(title), desc: "", lead: [], sections: [] };
+      sec = null;
+      if (kind === "intro") doc.intro = ch; else if (kind === "closing") doc.closing = ch; else doc.chapters.push(ch);
+      continue;
+    }
+    if (!ch) continue; // tekst przed pierwszym rozdziałem pomijamy
+    if (/^##\s/.test(line) && !/^###/.test(line)) {
+      const parts = splitPipe(line.slice(3));
+      const [kicker, title] = parts.length > 1 ? [clean(parts[0]), clean(parts.slice(1).join(" "))] : ["", clean(parts[0])];
+      sec = { id: "s" + n++, kicker, title, blocks: [], question: [] };
+      ch.sections.push(sec);
+      continue;
+    }
+    if (/^###\s/.test(line)) {
+      const parts = splitPipe(line.replace(/^#+\s*/, ""));
+      const b: Block = parts.length > 1 ? { k: "h3", kicker: clean(parts[0]), title: clean(parts.slice(1).join(" ")) } : { k: "h3", kicker: "", title: clean(parts[0]) };
+      target()?.push(b);
+      continue;
+    }
+    if (/^>\s?/.test(line)) {
+      const t = line.replace(/^>\s?/, "");
+      if (!sec && !ch.desc && ch.lead.length === 0 && ch.kind !== "intro") ch.desc = clean(t);
+      else target()?.push({ k: "box", t });
+      continue;
+    }
+    if (/^\?\??\s/.test(line)) { const q = line.replace(/^\?\??\s/, ""); if (sec) sec.question.push(q); else target()?.push({ k: "box", t: q }); continue; }
+    if (/^~\s/.test(line)) { target()?.push({ k: "sig", t: line.slice(2) }); continue; }
+    const st = line.match(/^(\d{1,2})[.)]\s+(.*)$/);
+    if (st) {
+      let rest = st[2], label = "";
+      const lb = rest.match(/^\*\*([^*]+)\*\*\s*[—–:-]?\s*(.*)$/);
+      if (lb) { label = lb[1].replace(/[:.]$/, ""); rest = lb[2]; }
+      target()?.push({ k: "step", n: st[1].padStart(2, "0"), label, t: rest });
+      continue;
+    }
+    if (/^[—–•-]\s/.test(line)) { target()?.push({ k: "li", t: line.replace(/^[—–•-]\s/, "") }); continue; }
+    if (/^\*[^*].*\*$/.test(line) && !/^\*\*/.test(line)) { target()?.push({ k: "meta", t: line.slice(1, -1) }); continue; }
+    target()?.push({ k: "p", t: line.replace(/^#+\s*/, "") });
+  }
+  // rozdział bez stron: cały tekst idzie na stronę wstępu
+  return doc;
+}
+
+// ───────────────────────── INLINE ─────────────────────────
+function Inline({ t, base }: { t: string; base?: any }) {
+  const parts = t.replace(/✦/g, "").split(/(\*\*[^*]+\*\*|==[^=]+==|\*[^*\s][^*]*\*)/g).filter(Boolean);
+  return (
+    <Text style={base}>
+      {parts.map((p, i) => {
+        if (p.startsWith("**") && p.endsWith("**")) return <Text key={i} style={{ fontWeight: 600 }}>{p.slice(2, -2)}</Text>;
+        if (p.startsWith("==") && p.endsWith("==")) return <Text key={i} style={{ backgroundColor: HL, color: "#3A2D1C", fontWeight: 500 }}>{p.slice(2, -2)}</Text>;
+        if (p.startsWith("*") && p.endsWith("*") && p.length > 2) return <Text key={i} style={{ fontStyle: "italic" }}>{p.slice(1, -1)}</Text>;
+        return p;
+      })}
+    </Text>
+  );
+}
+
+// ───────────────────────── OZDOBY ─────────────────────────
+const Star = ({ size = 7, color = GOLD }: { size?: number; color?: string }) => (
+  <Svg width={size} height={size} viewBox="0 0 10 10">
+    <Path d="M5 0 C5.4 3.6 6.4 4.6 10 5 C6.4 5.4 5.4 6.4 5 10 C4.6 6.4 3.6 5.4 0 5 C3.6 4.6 4.6 3.6 5 0 Z" fill={color} />
+  </Svg>
+);
+const Ornament = ({ w = 58, color = GOLD_SOFT, mt = 10, mb = 16 }: { w?: number; color?: string; mt?: number; mb?: number }) => (
+  <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "center", marginTop: mt, marginBottom: mb }}>
+    <View style={{ width: w, height: 0.6, backgroundColor: color }} />
+    <View style={{ marginHorizontal: 7 }}><Star size={6} color={color} /></View>
+    <View style={{ width: w, height: 0.6, backgroundColor: color }} />
+  </View>
+);
+const Kicker = ({ t, color = GOLD, lines = false }: { t: string; color?: string; lines?: boolean }) => (
+  <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "center" }}>
+    {lines && <View style={{ width: 40, height: 0.6, backgroundColor: color, marginRight: 9 }} />}
+    <Text style={{ fontFamily: "MBarlow", fontWeight: 500, fontSize: 6.6, letterSpacing: 2.4, color, textTransform: "uppercase" }}>{t}</Text>
+    {lines && <View style={{ width: 40, height: 0.6, backgroundColor: color, marginLeft: 9 }} />}
+  </View>
+);
+const Title = ({ t, size = 25, color = INK }: { t: string; size?: number; color?: string }) => (
+  <Text style={{ fontFamily: "MCorm", fontWeight: 500, fontSize: size, color, textAlign: "center", marginTop: 6, lineHeight: 1.15 }}>{t}</Text>
+);
+const Symbol = () => (
+  <Svg width={150} height={150} viewBox="0 0 150 150">
+    <Circle cx="75" cy="75" r="58" stroke={GOLD_SOFT} strokeWidth={0.7} fill="none" />
+    <Circle cx="75" cy="75" r="44" stroke={GOLD_SOFT} strokeWidth={0.5} fill="none" strokeDasharray="1 4" />
+    <Line x1="75" y1="2" x2="75" y2="148" stroke={GOLD_SOFT} strokeWidth={0.5} />
+    <Path d="M75 48 C76.5 70 80 73.5 102 75 C80 76.5 76.5 80 75 102 C73.5 80 70 76.5 48 75 C70 73.5 73.5 70 75 48 Z" fill={GOLD_SOFT} />
+  </Svg>
+);
+
+// ───────────────────────── TEKST ─────────────────────────
+const S = {
+  p: { fontFamily: "MBarlow", fontSize: 10.4, lineHeight: "18.8pt", letterSpacing: 0.12, color: INK, textAlign: "justify" as const, marginBottom: 8 },
+  lead: { fontFamily: "MCorm", fontSize: 13, lineHeight: "19.5pt", color: INK, textAlign: "center" as const, marginBottom: 8 },
+  leadMeta: { fontFamily: "MCorm", fontStyle: "italic" as const, fontSize: 12.5, lineHeight: "19pt", color: "#7B6646", textAlign: "center" as const, marginBottom: 8 },
+  letter: { fontFamily: "MCorm", fontSize: 12.6, lineHeight: "19.5pt", color: INK, textAlign: "justify" as const, marginBottom: 10 },
+};
+
+function Blocks({ blocks, mode = "body" }: { blocks: Block[]; mode?: "body" | "lead" | "letter" }) {
+  const out: ReactNode[] = [];
+  blocks.forEach((b, i) => {
+    if (b.k === "p") out.push(<Inline key={i} t={b.t} base={mode === "lead" ? S.lead : mode === "letter" ? S.letter : S.p} />);
+    else if (b.k === "meta") out.push(<Inline key={i} t={b.t} base={mode === "letter" ? { ...S.leadMeta, fontSize: 10.5, marginTop: 14 } : S.leadMeta} />);
+    else if (b.k === "h3")
+      out.push(
+        <View key={i} minPresenceAhead={60} style={{ marginTop: 12, marginBottom: 8, alignItems: "center" }}>
+          {b.kicker ? <Kicker t={b.kicker} /> : null}
+          <Text style={{ fontFamily: "MCorm", fontWeight: 500, fontSize: 14.5, color: INK, marginTop: 4, textAlign: "center" }}>{b.title}</Text>
+        </View>
+      );
+    else if (b.k === "li")
+      out.push(
+        <View key={i} wrap={false} style={{ flexDirection: "row", marginBottom: 5, paddingLeft: 6 }}>
+          <Text style={{ fontFamily: "MBarlow", fontSize: 9.9, color: GOLD, width: 14 }}>—</Text>
+          <Inline t={b.t} base={{ ...S.p, flex: 1, marginBottom: 0 }} />
+        </View>
+      );
+    else if (b.k === "step")
+      out.push(
+        <View key={i} wrap={false} style={{ flexDirection: "row", borderTopWidth: 0.6, borderTopColor: RULE, paddingTop: 12, marginBottom: 10 }}>
+          <Text style={{ fontFamily: "MCorm", fontSize: 21, color: GOLD, width: 42, marginTop: 4 }}>{b.n}</Text>
+          <View style={{ flex: 1 }}>
+            {b.label ? <Text style={{ fontFamily: "MBarlow", fontWeight: 600, fontSize: 7, letterSpacing: 1.8, color: INK, textTransform: "uppercase", marginBottom: 4 }}>{b.label}</Text> : null}
+            <Inline t={b.t} base={{ ...S.p, marginBottom: 0 }} />
+          </View>
+        </View>
+      );
+    else if (b.k === "box")
+      out.push(
+        <View key={i} wrap={false} style={{ borderWidth: 0.6, borderColor: RULE, backgroundColor: "#FBF7EF", paddingVertical: 12, paddingHorizontal: 18, marginTop: 10, marginBottom: 6 }}>
+          <Inline t={b.t} base={{ fontFamily: "MCorm", fontStyle: "italic", fontSize: 11.2, lineHeight: "16.5pt", color: "#5A4E40", textAlign: "center" }} />
+        </View>
+      );
+    else if (b.k === "sig") out.push(<Text key={i} style={{ fontFamily: "MCorm", fontStyle: "italic", fontSize: 14, color: "#6B5233", textAlign: "right", lineHeight: "18pt" }}>{b.t}</Text>);
+  });
+  return <>{out}</>;
+}
+
+// ───────────────────────── STRONY ─────────────────────────
+export type MasterLabels = {
+  typ: string; profil: string; strategia: string; autorytet: string; before: string; tocKicker: string; tocTitle: string;
+  design: string; chapter: string; inChapter: string; forYou: string; overview: string; toc: string; letter: string; centersLabel: string;
+};
+export const LABELS: Record<"PL" | "DE", MasterLabels> = {
+  PL: { typ: "Typ", profil: "Profil", strategia: "Strategia", autorytet: "Autorytet", before: "Zanim zaczniesz", tocKicker: "Co Cię czeka", tocTitle: "Spis treści",
+    design: "Twój Design", chapter: "Rozdział", inChapter: "W tym rozdziale", forYou: "Dla Ciebie", overview: "Przegląd", toc: "Spis treści", letter: "Osobisty list", centersLabel: "zdefiniowane centra" },
+  DE: { typ: "Typ", profil: "Profil", strategia: "Strategie", autorytet: "Autorität", before: "Bevor du beginnst", tocKicker: "Was dich erwartet", tocTitle: "Inhalt",
+    design: "Dein Design", chapter: "Kapitel", inChapter: "In diesem Kapitel", forYou: "Für dich", overview: "Übersicht", toc: "Inhalt", letter: "Persönliche Notiz", centersLabel: "definierte Zentren" },
+};
+
+export type MasterOptions = {
+  markdown: string;
+  lang: "PL" | "DE";
+  cover: string;
+  background: string;
+  layout: PdfLayout;
+  docTitle: string;      // np. „Deine Startkarte" — tytuł na stronie Przegląd
+  docLabel: string;      // np. „Deine Startkarte" — prawa strona stopki
+  forLine?: string;      // np. „Für Aron · 20. November 2026" — gdy brak, składamy z @dla / clientName i dateText
+  clientName?: string;
+  dateText?: string;
+  title?: string;        // metadane PDF
+  typeFallback?: string; // Typ z formularza, gdy AI nie podało @typ
+  veil?: boolean;        // jasne, półprzezroczyste tło pod pytaniem i stopką (tła z ciemnymi chmurami u dołu)
+};
+const VEIL = "rgba(250,246,238,0.88)";
+
+type PageMap = Record<string, number>;
+const pad = (n?: number) => (n ? String(n).padStart(2, "0") : "");
+const Mark = ({ id, pm }: { id: string; pm: PageMap }) => (
+  <Text style={{ position: "absolute", fontSize: 1, color: "transparent" }} render={({ pageNumber }) => { pm[id] = pageNumber; return " "; }} />
+);
+
+function Footer({ o, label }: { o: MasterOptions; label: string }) {
+  const L = o.layout;
+  return (
+    <View fixed style={{ position: "absolute", top: L.pageNoTop, left: 0, right: 0, flexDirection: "row", justifyContent: "center" }}>
+     <View style={{ flexDirection: "row", alignItems: "center", ...(o.veil ? { backgroundColor: VEIL, borderRadius: 8, paddingVertical: 3, paddingHorizontal: 8 } : {}) }}>
+      <Text style={{ fontFamily: "MBarlow", fontWeight: 500, fontSize: 5.8, letterSpacing: 2, color: GOLD, textTransform: "uppercase", width: 150, textAlign: "right" }}>{label}</Text>
+      <View style={{ width: 26, height: 0.5, backgroundColor: GOLD_SOFT, marginHorizontal: 9 }} />
+      <Text style={{ fontFamily: "MCorm", fontSize: 11, color: INK }} render={({ pageNumber }) => pad(pageNumber)} />
+      <View style={{ width: 26, height: 0.5, backgroundColor: GOLD_SOFT, marginHorizontal: 9 }} />
+      <Text style={{ fontFamily: "MBarlow", fontWeight: 500, fontSize: 5.8, letterSpacing: 2, color: GOLD_SOFT, textTransform: "uppercase", width: 150 }}>{o.docLabel}</Text>
+     </View>
+    </View>
+  );
+}
+
+function LightPage({ o, label, children, id, pm }: { o: MasterOptions; label: string; children: ReactNode; id?: string; pm: PageMap }) {
+  const L = o.layout;
+  return (
+    <Page size="A4" wrap style={{ paddingTop: L.pt + 18, paddingBottom: L.pb + 6, paddingLeft: L.pl + 12, paddingRight: L.pr + 12, backgroundColor: "#F7F1E6" }}>
+      <Image fixed src={o.background} style={{ position: "absolute", top: 0, left: 0, width: PW, height: PH }} />
+      {id ? <Mark id={id} pm={pm} /> : null}
+      <View style={{ flexGrow: 1, flexDirection: "column" }}>{children}</View>
+      <Footer o={o} label={label} />
+    </Page>
+  );
+}
+
+function DarkPage({ children, id, pm, image, imageTop }: { children: ReactNode; id?: string; pm: PageMap; image?: string; imageTop?: number }) {
+  // imageTop: obraz Typu przesunięty w dół, żeby nazwa typu nie zasłaniała głowy postaci; szew wygładza miękki gradient.
+  const T = imageTop || 0;
+  return (
+    <Page size="A4" style={{ backgroundColor: T ? "#0D0E16" : "#0E0F18" }}>
+      {T ? (
+        <Image fixed src={image!} style={{ position: "absolute", top: T, left: 0, width: PW, height: PW * 1.5 }} />
+      ) : (
+        <Image fixed src={image || "/pdf/dark.jpg"} style={{ position: "absolute", top: 0, left: 0, width: PW, height: PH, objectFit: "cover" }} />
+      )}
+      {T ? (
+        // Miękkie przejście: 40 pasków po 2 pt z malejącą nieprzezroczystością (gradient SVG z opacity nie działa w react-pdf)
+        <View fixed style={{ position: "absolute", top: 0, left: 0, width: PW }}>
+          <View style={{ height: T, backgroundColor: "#0D0E16" }} />
+          {Array.from({ length: 40 }, (_, i) => (
+            <View key={i} style={{ height: 2, backgroundColor: "#0D0E16", opacity: Math.pow(1 - (i + 1) / 41, 1.6) }} />
+          ))}
+        </View>
+      ) : null}
+      <View style={{ position: "absolute", top: 20, left: 20, right: 20, bottom: 20, borderWidth: 0.5, borderColor: "#6E5B3C" }} />
+      {id ? <Mark id={id} pm={pm} /> : null}
+      {children}
+    </Page>
+  );
+}
+
+function Head({ kicker, title, size }: { kicker?: string; title: string; size?: number }) {
+  return (
+    <View wrap={false} style={{ alignItems: "center" }}>
+      {kicker ? <Kicker t={kicker} /> : null}
+      <Title t={title} size={size} />
+      <Ornament />
+    </View>
+  );
+}
+
+function ChapterBox({ ch, pm, L }: { ch: Chapter; pm: PageMap; L: MasterLabels }) {
+  if (ch.sections.length < 1) return null;
+  return (
+    <View wrap={false} style={{ borderWidth: 0.6, borderColor: RULE, backgroundColor: "#FBF7EF", paddingVertical: 10, paddingHorizontal: 16, marginTop: 14 }}>
+      <View style={{ alignItems: "center", marginBottom: 6 }}><Kicker t={L.inChapter} /></View>
+      {ch.sections.map((s, i) => (
+        <View key={s.id} style={{ flexDirection: "row", alignItems: "flex-end", borderTopWidth: 0.5, borderTopColor: RULE, paddingTop: 5, paddingBottom: 3 }}>
+          <Text style={{ fontFamily: "MBarlow", fontSize: 7.5, color: MUTED, width: 22 }}>{pad(i + 1)}</Text>
+          <Text style={{ fontFamily: "MCorm", fontSize: 12, color: INK }}>{s.title}</Text>
+          <View style={{ flexGrow: 1, borderBottomWidth: 0.6, borderBottomColor: RULE, borderBottomStyle: "dotted", marginHorizontal: 6, marginBottom: 3 }} />
+          <Text style={{ fontFamily: "MCorm", fontSize: 11, color: MUTED }}>{pad(pm[s.id])}</Text>
+        </View>
+      ))}
+    </View>
+  );
+}
+
+function MasterDocument({ o, d, pm }: { o: MasterOptions; d: MasterDoc; pm: PageMap }) {
+  const L = LABELS[o.lang];
+  const m = d.meta;
+  const typ = m.typ || o.typeFallback || "";
+  const timg = typeImage(typ);
+  const forLine = o.forLine || [`${o.lang === "DE" ? "Für" : "Dla"} ${m.dla || o.clientName || ""}`.trim(), o.dateText || formatDate(o.lang)].filter(Boolean).join(" · ");
+  const grid: [string, string][] = [[L.typ, typ], [L.profil, m.profil || ""], [L.strategia, m.strategia || ""], [L.autorytet, m.autorytet || ""]];
+  const bottomLine = [m.profil ? L.profil + " " + m.profil.split(/\s[–—-]\s/)[0] : "", m.autorytet || "", m.centra ? L.centersLabel + ": " + m.centra : ""].filter(Boolean).join(" · ");
+  const tocRows = [...d.chapters.map((c, i) => ({ c, n: pad(i + 1) })), ...(d.closing ? [{ c: d.closing, n: "✦" }] : [])];
+  return (
+    <Document title={o.title || o.docTitle} author="Reflectorlab" creator="Reflectorlab" producer="Reflectorlab">
+      {/* OKŁADKA */}
+      <Page size="A4"><Image fixed src={o.cover} style={{ position: "absolute", top: 0, left: 0, width: PW, height: PH }} /></Page>
+
+      {/* PRZEGLĄD */}
+      <LightPage o={o} label={L.overview} pm={pm}>
+        <Head kicker={forLine} title={o.docTitle} size={o.docTitle.length > 24 ? 22 : 26} />
+        <View style={{ borderTopWidth: 0.6, borderTopColor: RULE, marginBottom: 18 }}>
+          {[grid.slice(0, 2), grid.slice(2, 4)].map((row, ri) => (
+            <View key={ri} style={{ flexDirection: "row", borderBottomWidth: 0.6, borderBottomColor: RULE }}>
+              {row.map(([k, v], i) => (
+                <View key={k} style={{ flex: 1, alignItems: "center", paddingVertical: 8, borderLeftWidth: i === 1 ? 0.6 : 0, borderLeftColor: RULE }}>
+                  <Text style={{ fontFamily: "MBarlow", fontWeight: 500, fontSize: 5.8, letterSpacing: 2, color: GOLD, textTransform: "uppercase" }}>{k}</Text>
+                  <Text style={{ fontFamily: "MCorm", fontSize: 13.5, color: INK, marginTop: 3, textAlign: "center" }}>{v || "—"}</Text>
+                </View>
+              ))}
+            </View>
+          ))}
+        </View>
+        {d.intro ? (
+          <>
+            <View style={{ alignItems: "center", marginTop: 14, marginBottom: 8 }}>
+              <Kicker t={L.before} />
+              {d.intro.title ? <Text style={{ fontFamily: "MCorm", fontWeight: 500, fontSize: 15, color: INK, marginTop: 4 }}>{d.intro.title}</Text> : null}
+            </View>
+            <Blocks blocks={d.intro.lead.filter((b) => b.k !== "box")} />
+            <View style={{ flexGrow: 1 }} />
+            <Blocks blocks={d.intro.lead.filter((b) => b.k === "box")} />
+          </>
+        ) : null}
+      </LightPage>
+
+      {/* SPIS TREŚCI */}
+      <LightPage o={o} label={L.toc} pm={pm}>
+        <Head kicker={L.tocKicker} title={L.tocTitle} size={28} />
+        {tocRows.map(({ c, n }) => (
+          <View key={c.id} wrap={false} style={{ flexDirection: "row", borderTopWidth: 0.6, borderTopColor: RULE, paddingTop: 7, paddingBottom: c.desc ? 6 : 5 }}>
+            <View style={{ width: 30, paddingTop: 4 }}>{n === "✦" ? <Star size={7} /> : <Text style={{ fontFamily: "MBarlow", fontSize: 7.5, color: MUTED }}>{n}</Text>}</View>
+            <View style={{ flex: 1 }}>
+              <View style={{ flexDirection: "row", alignItems: "flex-end" }}>
+                <Text style={{ fontFamily: "MCorm", fontWeight: 500, fontSize: 14, color: INK }}>{c.name}</Text>
+                <View style={{ flexGrow: 1, borderBottomWidth: 0.6, borderBottomColor: RULE, borderBottomStyle: "dotted", marginHorizontal: 6, marginBottom: 4 }} />
+                <Text style={{ fontFamily: "MCorm", fontSize: 12, color: MUTED }}>{pad(pm[c.id])}</Text>
+              </View>
+              {c.desc && c.kind !== "closing" ? <Text style={{ fontFamily: "MBarlow", fontSize: 8.8, color: "#4A4238", marginTop: 2, lineHeight: "13pt" }}>{c.desc}</Text> : null}
+            </View>
+          </View>
+        ))}
+      </LightPage>
+
+      {/* STRONA TYPU */}
+      {timg ? (
+        <DarkPage pm={pm} image={timg} imageTop={64}>
+          <View style={{ position: "absolute", top: 46, left: 0, right: 0, alignItems: "center" }}>
+            <Kicker t={L.design} color={GOLD_SOFT} lines />
+            <Title t={typ} size={36} color={LIGHT} />
+          </View>
+          {bottomLine ? (
+            <View style={{ position: "absolute", bottom: 46, left: 50, right: 50, alignItems: "center" }}>
+              <Star size={6} color={GOLD_SOFT} />
+              <Text style={{ fontFamily: "MCorm", fontStyle: "italic", fontSize: 11.5, color: LIGHT, textAlign: "center", marginTop: 6 }}>{bottomLine}</Text>
+            </View>
+          ) : null}
+        </DarkPage>
+      ) : null}
+
+      {/* ROZDZIAŁY */}
+      {d.chapters.map((c, ci) => (
+        <ChapterPages key={c.id} o={o} c={c} n={ci + 1} pm={pm} L={L} />
+      ))}
+
+      {/* ZAKOŃCZENIE */}
+      {d.closing ? (
+        <>
+          <DarkPage id={d.closing.id} pm={pm}>
+            <DividerHead kicker={L.forYou} title={d.closing.name} sub={d.closing.title || d.closing.desc} />
+          </DarkPage>
+          <LightPage o={o} label={L.letter} pm={pm}>
+            <Head kicker={L.forYou} title={d.closing.sections[0]?.title || ""} />
+            <View style={{ marginTop: 10 }}>
+              <Blocks blocks={[...d.closing.lead, ...d.closing.sections.flatMap((s) => s.blocks)]} mode="letter" />
+            </View>
+          </LightPage>
+        </>
+      ) : null}
+    </Document>
+  );
+}
+
+function DividerHead({ kicker, title, sub }: { kicker: string; title: string; sub?: string }) {
+  return (
+    <>
+      <View style={{ position: "absolute", top: 70, left: 60, right: 60, alignItems: "center" }}>
+        <Kicker t={kicker} color={GOLD_SOFT} lines />
+        <Title t={title} size={32} color={LIGHT} />
+        <View style={{ marginTop: 8 }}><Star size={6} color={GOLD_SOFT} /></View>
+        {sub ? <Text style={{ fontFamily: "MCorm", fontStyle: "italic", fontSize: 12.5, color: "#D9CBB3", textAlign: "center", marginTop: 10, lineHeight: "17pt" }}>{sub}</Text> : null}
+      </View>
+      <View style={{ position: "absolute", top: PH / 2 - 60, left: 0, right: 0, alignItems: "center" }}><Symbol /></View>
+    </>
+  );
+}
+
+function ChapterPages({ o, c, n, pm, L }: { o: MasterOptions; c: Chapter; n: number; pm: PageMap; L: MasterLabels }) {
+  const label = c.name;
+  const hasIntro = c.lead.length > 0 || !!c.title;
+  return (
+    <>
+      <DarkPage id={c.id} pm={pm}>
+        <DividerHead kicker={`${L.chapter} ${pad(n)}`} title={c.name} sub={c.desc} />
+      </DarkPage>
+      {hasIntro ? (
+        <LightPage o={o} label={label} pm={pm}>
+          <Head kicker={c.name} title={c.title || c.name} />
+          <Blocks blocks={c.lead} mode="lead" />
+          <View style={{ flexGrow: 1 }} />
+          <ChapterBox ch={c} pm={pm} L={L} />
+        </LightPage>
+      ) : null}
+      {c.sections.map((s) => (
+        <LightPage key={s.id} o={o} label={label} id={s.id} pm={pm}>
+          <Head kicker={s.kicker || c.name} title={s.title} />
+          <View style={{ height: 14 }} />
+          <Blocks blocks={s.blocks} />
+          {s.question.length ? (
+            <>
+              <View style={{ flexGrow: 1 }} />
+              <View wrap={false} style={{ borderTopWidth: 0.6, borderBottomWidth: 0.6, borderColor: RULE, paddingVertical: 11, marginTop: 14, marginHorizontal: 14, ...(o.veil ? { backgroundColor: VEIL, paddingHorizontal: 12 } : {}) }}>
+                {s.question.map((q, i) => <Inline key={i} t={q} base={{ fontFamily: "MCorm", fontStyle: "italic", fontSize: 12.5, lineHeight: "17.5pt", color: "#4A3C2A", textAlign: "center" }} />)}
+              </View>
+            </>
+          ) : null}
+        </LightPage>
+      ))}
+    </>
+  );
+}
+
+export async function buildMasterPdf(o: MasterOptions): Promise<Blob> {
+  const d = parseMaster(o.markdown);
+  const pm: PageMap = {};
+  // 1. przebieg: liczymy, na której stronie zaczyna się każdy rozdział i każda strona
+  await pdf(<MasterDocument o={o} d={d} pm={pm} />).toBlob();
+  // 2. przebieg: te same strony, ale ze spisem treści i numerami
+  const pm2: PageMap = { ...pm };
+  return await pdf(<MasterDocument o={o} d={d} pm={pm2} />).toBlob();
+}
+
+export async function downloadMasterPdf(o: MasterOptions & { filename: string }) {
+  const blob = await buildMasterPdf(o);
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = o.filename;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+}
+
+export function parseDateText(lang: "PL" | "DE", t?: string): string {
+  const m = (t || "").trim().match(/^(\d{1,2})[./-](\d{1,2})[./-](\d{4})$/);
+  if (m) return formatDate(lang, new Date(+m[3], +m[2] - 1, +m[1]));
+  return t && t.trim() && t.trim() !== "—" ? t.trim() : formatDate(lang);
+}
+
+export const formatDate = (lang: "PL" | "DE", d = new Date()) =>
+  d.toLocaleDateString(lang === "DE" ? "de-DE" : "pl-PL", { day: "numeric", month: "long", year: "numeric" });

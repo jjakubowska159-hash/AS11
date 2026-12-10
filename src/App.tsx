@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import { isMasterFormat, toScreenMarkdown } from "./pdf/format";
 
 const GM: Record<number,[string,string,string]> = {
   1:["G","1-8","Ind"],2:["G","2-14","Ind"],3:["Sakralne","3-60","Ind"],
@@ -353,17 +354,33 @@ setError('');
       const { downloadClientPdf, safeFileName, LAYOUTS } = await import("./pdf/ClientPdf");
       const de = lang === 'DE';
       const base = de ? 'Dein_Licht' : 'Twoje_Swiatlo';
+      const filename = safeFileName(base + '_' + (form.name || 'klient')) + '.pdf';
+      const title = (de ? 'Dein Licht · Deine Karte · Dein Weg' : 'Twoje Światło · Twoja Mapa · Twoja Droga') + (form.name ? ' — ' + form.name : '');
+      if (isMasterFormat(cliDoc)) {
+        // Nowy układ według wzoru (spis treści, rozdziały, strona Typu, list)
+        const { downloadMasterPdf, parseDateText } = await import("./pdf/MasterPdf");
+        await downloadMasterPdf({
+          markdown: cliDoc, lang: de ? 'DE' : 'PL',
+          cover: de ? "/pdf/cover-de.jpg" : "/pdf/cover-pl.jpg",
+          background: de ? "/pdf/bg-de.jpg" : "/pdf/bg-pl.jpg",
+          layout: de ? LAYOUTS.lustroDE : LAYOUTS.reflectorPL,
+          docTitle: de ? 'Dein Licht · Deine Karte · Dein Weg' : 'Twoje Światło · Twoja Mapa · Twoja Droga',
+          docLabel: de ? 'Dein Licht' : 'Twoje Światło',
+          clientName: form.name, dateText: parseDateText(de ? 'DE' : 'PL', form.date),
+          typeFallback: form.hdType, title, filename,
+        });
+        return;
+      }
       await downloadClientPdf({
         markdown: cliDoc,
         cover: de ? "/pdf/cover-de.jpg" : "/pdf/cover-pl.jpg",
         background: de ? "/pdf/bg-de.jpg" : "/pdf/bg-pl.jpg",
         layout: de ? LAYOUTS.lustroDE : LAYOUTS.reflectorPL,
-        title: (lang === 'DE' ? 'Dein Licht · Deine Karte · Dein Weg' : 'Twoje Światło · Twoja Mapa · Twoja Droga') + (form.name ? ' — ' + form.name : ''),
-        filename: safeFileName(base + '_' + (form.name || 'klient')) + '.pdf',
+        title, filename,
       });
     } catch (e: any) {
       setError("Nie udało się utworzyć PDF (" + (e?.message || e) + "). Otwieram wersję do druku.");
-      handlePrint(cliDoc, form.name, "client");
+      handlePrint(toScreenMarkdown(cliDoc), form.name, "client");
     } finally { setPdfBusy(false); }
   };
   const copy = (txt: string, set: (v: boolean)=>void) => { navigator.clipboard.writeText(txt); set(true); setTimeout(()=>set(false),2500); };
@@ -685,7 +702,7 @@ const S: Record<string,any> = {
       </nav>
       <div style={S.main}>
         {loadDoc&&!cliDoc&&<div style={{textAlign:"center",padding:"60px 0",color:"#9a8060",fontSize:11,letterSpacing:2,fontFamily:"sans-serif"}}>⟡<br/><br/>Tworzę dokument dla {form.name}...<br/><span style={{fontSize:10,color:"#5a4020"}}>personalny · elegancki · głęboki</span></div>}
-        {cliDoc&&<div style={S.docWrap}><MDDoc text={cliDoc}/>{loadDoc&&<span style={{...S.cur,background:"#c4a040"}}/>}</div>}
+        {cliDoc&&<div style={S.docWrap}><MDDoc text={toScreenMarkdown(cliDoc)}/>{loadDoc&&<span style={{...S.cur,background:"#c4a040"}}/>}</div>}
                 {!loadDoc&&!cliDoc&&error&&<div>
           <div style={S.err}>{error}</div>
           <div style={S.row}>
@@ -696,9 +713,9 @@ const S: Record<string,any> = {
         {!loadDoc&&cliDoc&&error&&<div style={{...S.err,marginTop:12}}>{error}</div>}
         {!loadDoc&&cliDoc&&<div style={{...S.row,marginTop:12}}>
           <button style={S.btnO} onClick={()=>setView('analysis')}>← analiza</button>
-          <button style={S.btnO} onClick={()=>copy(cliDoc,setCopiedDoc)}>{copiedDoc?"SKOPIOWANO ✓":"KOPIUJ DOKUMENT"}</button>
+          <button style={S.btnO} onClick={()=>copy(toScreenMarkdown(cliDoc),setCopiedDoc)}>{copiedDoc?"SKOPIOWANO ✓":"KOPIUJ DOKUMENT"}</button>
           <button style={{...S.btnG,width:"auto",padding:"9px 18px",opacity:pdfBusy?0.6:1}} disabled={pdfBusy} onClick={downloadClientDoc}>{pdfBusy?"TWORZĘ PDF…":"⬇ POBIERZ PDF"}</button>
-          <button style={S.btnO} onClick={()=>handlePrint(cliDoc,form.name,"client")}>DRUKUJ</button>
+          <button style={S.btnO} onClick={()=>handlePrint(toScreenMarkdown(cliDoc),form.name,"client")}>DRUKUJ</button>
           <button style={{...S.btnS,flex:1}} onClick={()=>{ setShowSE(true); setView('analysis'); }}>EDYTUJ SŁOŃCE/ZIEMIA</button>
         </div>}
       </div>
