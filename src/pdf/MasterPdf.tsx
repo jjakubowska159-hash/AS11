@@ -34,7 +34,7 @@ Font.registerHyphenationCallback((w) => [w]);
 
 const PW = 595.28, PH = 841.89;
 const INK = "#2A2520", GOLD = "#A9782E", GOLD_SOFT = "#C9A86A", MUTED = "#7A7068", RULE = "#D8C9AE";
-const LIGHT = "#F3EBDD", HL = "#F1E5CB", FOOT = "#8C7556";
+const LIGHT = "#F3EBDD", FOOT = "#8C7556";
 
 // ───────────────────────── TYP → OBRAZ ─────────────────────────
 export function typeImage(typ: string): string | null {
@@ -102,6 +102,8 @@ const PRODUCT_TITLE = /^(✦\s*)?(twoje (światło|lustro)|dein (licht|spiegel)|
 const INTRO_NAME = /^(wstęp|einleitung|start|intro)$/i;
 const CLOSING_NAME = /^(zakończenie|zum schluss|abschluss|na koniec)$/i;
 
+// Status Centrum (mały napis nad nazwą) — pokazujemy go też w spisie „W tym rozdziale”
+const STATUS = /^(zdefiniowane|niezdefiniowane|otwarte okno|definiert|nicht definiert|undefiniert|offenes fenster)$/i;
 const splitPipe = (s: string) => s.split("|").map((x) => x.trim());
 const clean = (s: string) => s.replace(/✦/g, "").replace(/\s+/g, " ").trim();
 
@@ -128,7 +130,8 @@ export function parseMaster(md: string): MasterDoc {
     if (/^##\s/.test(line) && !/^###/.test(line)) {
       const parts = splitPipe(line.slice(3));
       const [kicker, title] = parts.length > 1 ? [clean(parts[0]), clean(parts.slice(1).join(" "))] : ["", clean(parts[0])];
-      sec = { id: "s" + n++, kicker, title, blocks: [], question: [] };
+      const swap = STATUS.test(title) && kicker && !STATUS.test(kicker);
+      sec = { id: "s" + n++, kicker: swap ? title : kicker, title: swap ? kicker : title, blocks: [], question: [] };
       ch.sections.push(sec);
       continue;
     }
@@ -169,7 +172,7 @@ function Inline({ t, base }: { t: string; base?: any }) {
     <Text style={base}>
       {parts.map((p, i) => {
         if (p.startsWith("**") && p.endsWith("**")) return <Text key={i} style={{ fontWeight: 600 }}>{p.slice(2, -2)}</Text>;
-        if (p.startsWith("==") && p.endsWith("==")) return <Text key={i} style={{ backgroundColor: HL, color: "#3A2D1C", fontWeight: 500 }}>{p.slice(2, -2)}</Text>;
+        if (p.startsWith("==") && p.endsWith("==")) return p.slice(2, -2); // podświetleń nie pokazujemy — zwykły tekst
         if (p.startsWith("*") && p.endsWith("*") && p.length > 2) return <Text key={i} style={{ fontStyle: "italic" }}>{p.slice(1, -1)}</Text>;
         return p;
       })}
@@ -356,6 +359,7 @@ function ChapterBox({ ch, pm, L }: { ch: Chapter; pm: PageMap; L: MasterLabels }
         <View key={s.id} style={{ flexDirection: "row", alignItems: "flex-end", borderTopWidth: 0.5, borderTopColor: RULE, paddingTop: 5, paddingBottom: 3 }}>
           <Text style={{ fontFamily: "MBarlow", fontSize: 7.5, color: MUTED, width: 22 }}>{pad(i + 1)}</Text>
           <Text style={{ fontFamily: "MCorm", fontSize: 12, color: INK }}>{s.title}</Text>
+          {STATUS.test(s.kicker) ? <Text style={{ fontFamily: "MBarlow", fontWeight: 500, fontSize: 5.8, letterSpacing: 1.6, color: GOLD, textTransform: "uppercase", marginLeft: 8, marginBottom: 2.5 }}>{s.kicker}</Text> : null}
           <View style={{ flexGrow: 1, borderBottomWidth: 0.6, borderBottomColor: RULE, borderBottomStyle: "dotted", marginHorizontal: 6, marginBottom: 3 }} />
           <Text style={{ fontFamily: "MCorm", fontSize: 11, color: MUTED }}>{pad(pm[s.id])}</Text>
         </View>
@@ -462,13 +466,34 @@ function MasterDocument({ o, d, pm }: { o: MasterOptions; d: MasterDoc; pm: Page
           </DarkPage>
           <LightPage o={o} label={L.letter} pm={pm}>
             <Head kicker={L.forYou} title={d.closing.sections[0]?.title || ""} />
-            <View style={{ marginTop: 10 }}>
-              <Blocks blocks={[...d.closing.lead, ...d.closing.sections.flatMap((s) => s.blocks)]} mode="letter" />
-            </View>
+            <LetterBody blocks={[...d.closing.lead, ...d.closing.sections.flatMap((s) => s.blocks)]} />
           </LightPage>
         </>
       ) : null}
     </Document>
+  );
+}
+
+// List: treść u góry, a linie kursywą po podpisie (np. zaproszenie na sesję 1:1) — elegancko na samym dole strony.
+function LetterBody({ blocks }: { blocks: Block[] }) {
+  const lastSig = blocks.map((b) => b.k).lastIndexOf("sig");
+  const cut = lastSig >= 0 && blocks.slice(lastSig + 1).every((b) => b.k === "meta" || b.k === "p") ? lastSig + 1 : blocks.length;
+  const body = blocks.slice(0, cut), tail = blocks.slice(cut);
+  return (
+    <>
+      <View style={{ marginTop: 10 }}><Blocks blocks={body} mode="letter" /></View>
+      {tail.length ? (
+        <>
+          <View style={{ flexGrow: 1, minHeight: 30 }} />
+          <View wrap={false} style={{ alignItems: "center" }}>
+            <Ornament w={46} mt={0} mb={12} />
+            {tail.map((b, i) => (
+              <Inline key={i} t={"t" in b ? b.t : ""} base={{ fontFamily: "MCorm", fontStyle: "italic", fontSize: 11.5, lineHeight: "17pt", color: "#7B6646", textAlign: "center", marginTop: i ? 6 : 0 }} />
+            ))}
+          </View>
+        </>
+      ) : null}
+    </>
   );
 }
 
