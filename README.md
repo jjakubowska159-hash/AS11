@@ -1,6 +1,6 @@
 # AS11
 
-Osobisty asystent Reflector.Lab (Yuga) — analiza przed sesją, dokument dla klienta po sesji, dokument wstępny po intake. Użytek prywatny.
+Osobisty asystent Reflectorlab (Yuga) — analiza przed sesją, dokument dla klienta po sesji, dokument wstępny po intake. Użytek prywatny.
 
 ## Struktura
 - `src/` — aplikacja (React + Vite)

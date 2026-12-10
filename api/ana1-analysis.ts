@@ -31,7 +31,7 @@ const GM: Record<number,[string,string,string]> = {
 
 const GMAP = Object.entries(GM).map(([g,[c,ch,o]])=>`B${g}:${c}/${ch}(${o})`).join(' | ');
 
-const SYS_AN = `Jesteś głębokim analitykiem Human Design dla Reflector.Lab (Yuga/Justyna Jakubowska).
+const SYS_AN = `Jesteś głębokim analitykiem Human Design dla Reflectorlab (Yuga/Justyna Jakubowska).
 
 ROLA: Tworzysz szczegółową analizę przygotowawczą do Sesji 1:1 — narzędzie pracy dla Yugi które może wydrukować i używać podczas sesji. Analiza ma być kompletna, głęboka i praktyczna.
 
@@ -1166,7 +1166,7 @@ PL: Napięcie między obecną sytuacją a możliwością zmiany skłania do posz
 DE: Die Spannung zwischen der gegenwärtigen Situation und möglicher Veränderung drängt zur Suche nach neuen Lösungen. Bestehende Grenzen anzuerkennen kann zum Ausgangspunkt für Entwicklung werden, statt nur als Hindernis zu wirken.
 
 TYPY: Generator(odpowiadaj/satysfakcja/frustracja) | MG(odpowiadaj→informuj/satysfakcja+entuzjazm/frustracja+gniew) | Projektor(zaproszenie/sukces/gorycz) | Manifestor(informuj/spokój/złość) | Reflektor(28dni/zachwyt/rozczarowanie)
-NARZĘDZIA REFLECTOR.LAB:
+NARZĘDZIA REFLECTORLAB:
 1. WZMOCNIENIE PEWNOŚCI SIEBIE — dla osób z wewnętrznym krytykiem, "nie zasługuję", porównywaniem się. Szczególnie Projektory z goryczą, Reflektory w złym środowisku, profil 1/3 lub 3/6.
 2. PRAWO ZAŁOŻENIA — dla osób działających z braku, szukających zewnętrznych dowodów, "będę gotowa kiedy...". Kolejność: Bycie→Robienie→Posiadanie.
 3. STAN PRZEPŁYWU — dla prokrastynacji, wypalenia, rozproszenia, braku kończenia. Cykl: Trud(23min)→Uwolnienie→Przepływ→Regeneracja. Szczególnie G/MG.

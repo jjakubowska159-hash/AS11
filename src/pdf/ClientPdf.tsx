@@ -26,7 +26,7 @@ export type PdfLayout = { pt: number; pb: number; pl: number; pr: number; pageNo
 export const LAYOUTS: Record<"reflectorPL" | "lustroDE" | "startkarteDE", PdfLayout> = {
   // Tła PL (Mapa Startowa i Lustro): ramka x 145–878, y 114–1290 na obrazie 1024×1448.
   reflectorPL:  { pt: 92, pb: 122, pl: 106, pr: 107, pageNoTop: 730 },
-  // Tło DE „Dein Spiegel…": podwójna ramka, napis u góry, gwiazda i ReflectorLab.org na dole.
+  // Tło DE „Dein Spiegel…": podwójna ramka, napis u góry, gwiazda i REFLECTORLAB.ORG na dole.
   lustroDE:     { pt: 80, pb: 138, pl: 71, pr: 71, pageNoTop: 712 },
   // Tło DE „Deine Startkarte": ciemne chmury w prawym dolnym rogu ramki.
   startkarteDE: { pt: 84, pb: 110, pl: 71, pr: 70, pageNoTop: 745 },
