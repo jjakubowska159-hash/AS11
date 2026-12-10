@@ -1754,4 +1754,4 @@ WAŻNE: Wygeneruj kompletną analizę ze WSZYSTKIMI sekcjami według struktury (
       'X-Accel-Buffering': 'no',
     },
   });
-}s
+}
