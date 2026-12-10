@@ -378,7 +378,7 @@ function MasterDocument({ o, d, pm }: { o: MasterOptions; d: MasterDoc; pm: Page
   const typeFacts = ([[L.strategia, m.strategia || ""], [L.autorytet, m.autorytet || ""], [L.profil, m.profil || ""]] as [string, string][]).filter(([, v]) => v);
   // Długi spis treści (AS11: 13 rozdziałów) — zwarty układ, żeby zmieścił się na jednej stronie
   const tocRows = [...d.chapters.map((c, i) => ({ c, n: pad(i + 1) })), ...(d.closing ? [{ c: d.closing, n: "✦" }] : [])];
-  const tc = false; // opisy rozdziałów mają 2–3 zdania: spis idzie na 2 strony w normalnym, czytelnym rozmiarze
+  const tc = tocRows.length > 11;
   return (
     <Document title={o.title || o.docTitle} author="Reflectorlab" creator="Reflectorlab" producer="Reflectorlab">
       {/* OKŁADKA */}
