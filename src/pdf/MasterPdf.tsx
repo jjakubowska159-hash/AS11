@@ -57,6 +57,8 @@ const CHAPTER_ART: [RegExp, string][] = [
   [/^splits?$/i, "splits"],
   [/^lini/i, "linie"],
   [/^profil$/i, "profil"],
+  [/słońce|sonne/i, "slonce_ziemia"],
+  [/kanał|kanäle|kanaele/i, "kanaly"],
   [/centr|zentren/i, "centra"],
   [/^pytania|^fragen/i, "pytania"],
   [/narzędzi|werkzeug/i, "narzedzie"],
@@ -470,14 +472,18 @@ function MasterDocument({ o, d, pm }: { o: MasterOptions; d: MasterDoc; pm: Page
   );
 }
 
+// Krótkie słowa („i”, „und”, „für den”) łączymy z następnym twardą spacją — nie zostają same na końcu linii.
+const glue = (t: string) => { let r = t, prev; do { prev = r; r = r.replace(/(^|[ \u00A0])(i|w|z|o|a|und|für|den|der|die|das|zum|zur) /gi, "$1$2\u00A0"); } while (r !== prev); return r; };
+
 function DividerHead({ kicker, title, sub, art }: { kicker: string; title: string; sub?: string; art?: boolean }) {
   if (art) {
     // Strona z obrazem rozdziału: symbol jest w obrazie, więc napisy idą na górę (tytuł) i na dół (opis) — nie zasłaniają go.
     return (
       <>
-        <View style={{ position: "absolute", top: 54, left: 50, right: 50, alignItems: "center" }}>
+        {/* boki 104 pt: tytuł nie wchodzi na księżyc w lewym górnym rogu obrazów; długi tytuł przechodzi do 2. linii */}
+        <View style={{ position: "absolute", top: 54, left: 104, right: 104, alignItems: "center" }}>
           <Kicker t={kicker} color={GOLD_SOFT} lines big />
-          <Title t={title} size={title.length > 20 ? 38 : 46} color={LIGHT} />
+          <Title t={glue(title)} size={title.length > 20 ? 40 : 46} color={LIGHT} />
         </View>
         {sub ? (
           <View style={{ position: "absolute", bottom: 62, left: 80, right: 80, alignItems: "center" }}>
