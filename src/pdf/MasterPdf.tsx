@@ -188,11 +188,11 @@ const Ornament = ({ w = 58, color = GOLD_SOFT, mt = 10, mb = 16 }: { w?: number;
     <View style={{ width: w, height: 0.6, backgroundColor: color }} />
   </View>
 );
-const Kicker = ({ t, color = GOLD, lines = false }: { t: string; color?: string; lines?: boolean }) => (
+const Kicker = ({ t, color = GOLD, lines = false, big = false }: { t: string; color?: string; lines?: boolean; big?: boolean }) => (
   <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "center" }}>
-    {lines && <View style={{ width: 40, height: 0.6, backgroundColor: color, marginRight: 9 }} />}
-    <Text style={{ fontFamily: "MBarlow", fontWeight: 500, fontSize: 6.6, letterSpacing: 2.4, color, textTransform: "uppercase" }}>{t}</Text>
-    {lines && <View style={{ width: 40, height: 0.6, backgroundColor: color, marginLeft: 9 }} />}
+    {lines && <View style={{ width: big ? 56 : 40, height: 0.6, backgroundColor: color, marginRight: big ? 12 : 9 }} />}
+    <Text style={{ fontFamily: "MBarlow", fontWeight: 500, fontSize: big ? 9 : 6.6, letterSpacing: big ? 3.4 : 2.4, color, textTransform: "uppercase" }}>{t}</Text>
+    {lines && <View style={{ width: big ? 56 : 40, height: 0.6, backgroundColor: color, marginLeft: big ? 12 : 9 }} />}
   </View>
 );
 const Title = ({ t, size = 25, color = INK }: { t: string; size?: number; color?: string }) => (
@@ -475,9 +475,9 @@ function DividerHead({ kicker, title, sub, art }: { kicker: string; title: strin
     // Strona z obrazem rozdziału: symbol jest w obrazie, więc napisy idą na górę (tytuł) i na dół (opis) — nie zasłaniają go.
     return (
       <>
-        <View style={{ position: "absolute", top: 58, left: 60, right: 60, alignItems: "center" }}>
-          <Kicker t={kicker} color={GOLD_SOFT} lines />
-          <Title t={title} size={32} color={LIGHT} />
+        <View style={{ position: "absolute", top: 54, left: 50, right: 50, alignItems: "center" }}>
+          <Kicker t={kicker} color={GOLD_SOFT} lines big />
+          <Title t={title} size={title.length > 20 ? 38 : 46} color={LIGHT} />
         </View>
         {sub ? (
           <View style={{ position: "absolute", bottom: 62, left: 80, right: 80, alignItems: "center" }}>
@@ -490,9 +490,9 @@ function DividerHead({ kicker, title, sub, art }: { kicker: string; title: strin
   }
   return (
     <>
-      <View style={{ position: "absolute", top: 70, left: 60, right: 60, alignItems: "center" }}>
-        <Kicker t={kicker} color={GOLD_SOFT} lines />
-        <Title t={title} size={32} color={LIGHT} />
+      <View style={{ position: "absolute", top: 66, left: 50, right: 50, alignItems: "center" }}>
+        <Kicker t={kicker} color={GOLD_SOFT} lines big />
+        <Title t={title} size={title.length > 20 ? 38 : 46} color={LIGHT} />
         <View style={{ marginTop: 8 }}><Star size={6} color={GOLD_SOFT} /></View>
         {sub ? <Text style={{ fontFamily: "MCorm", fontStyle: "italic", fontSize: 12.5, color: "#D9CBB3", textAlign: "center", marginTop: 10, lineHeight: "17pt" }}>{sub}</Text> : null}
       </View>
