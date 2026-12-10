@@ -1200,6 +1200,19 @@ NARZĘDZIA REFLECTORLAB (zastosuj w sekcji 8):
 3. STAN PRZEPŁYWU — prokrastynacja, wypalenie, rozproszenie. Cykl: Trud(23min)→Uwolnienie(5-10min bez telefonu)→Przepływ→Regeneracja. Zasada 5 sekund na start.
 4. KREOWANIE RZECZYWISTOŚCI — schematy reagowania, poczucie ofiary, wchłanianie dramatów. Rozpoznaj częstotliwość → wybierz linię czasu → ucieleśnij (5 min) → obserwuj wahadła zamiast wchodzić.`;
 
+// Jakość języka niemieckiego — dokładana na sam koniec instrukcji przy DE (najsilniejsza pozycja)
+const DE_QUALITY = `
+SPRACHQUALITÄT – OBERSTE REGEL (gilt für jeden deutschen Satz im Dokument und hat Vorrang vor allen Stilwünschen):
+— Fehlerfreies, natürliches Hochdeutsch, so wie eine deutsche Muttersprachlerin schreibt. Jeder Satz ist grammatikalisch korrekt: Wortstellung, Fälle, Endungen, Präpositionen, Artikel, Rechtschreibung und Zeichensetzung.
+— Wortstellung im Hauptsatz: Das konjugierte Verb steht an zweiter Stelle („Morgen probierst du es aus.“). Im Nebensatz mit „ob“, „dass“, „wenn“, „weil“, „wie“, „was“, „wohin“ steht das konjugierte Verb am Ende („…, ob du das Bild konkret vor dir siehst.“). Nie zwei Subjekte im selben Satz, nie ein Verb doppelt, nie ein halber Satz.
+— Kurze, klare Sätze: höchstens 15–20 Wörter, höchstens ein Nebensatz pro Satz. Lieber zwei kurze Sätze als ein langer, verschachtelter Satz. Der Leser versteht jeden Satz beim ersten Lesen.
+— Einfache Alltagswörter statt Fachwörter, Fremdwörter oder poetischer Wendungen. Keine wörtlichen Übersetzungen aus dem Polnischen, keine polnische Satzstellung, keine erfundenen Wörter.
+— Durchgehend „du“ (klein geschrieben), nie „Sie“. Eine Zeitform pro Gedanken, keine Sprünge.
+— Schreib langsam und sorgfältig. Prüfe jeden Satz, bevor du weiterschreibst: Klingt er natürlich, wenn man ihn laut vorliest? Wenn ein Satz holpert, formuliere ihn einfacher.
+— Beispiel. FALSCH: „Prüf mal, ob du das Bild kannst du konkret sehen, also wohin du willst.“ RICHTIG: „Prüf einmal, ob du das Bild konkret vor dir siehst – also wohin du eigentlich willst.“
+Ein einziger Grammatikfehler macht das Dokument unbrauchbar. Lieber ein einfacherer Satz als ein fehlerhafter.
+`;
+
 const DE_BLOCK = `
 ════════════════════════════════════════════════════════════
 DEUTSCHES DOKUMENT — EIGENE SPRACHSCHICHT (gilt nur bei lang = DE)
@@ -2590,7 +2603,7 @@ Obszar definicji = grupa zdefiniowanych Centrów połączonych aktywnymi kanała
 `;
 
 const systemPrompt = isGerman
-  ? `${languageRules}\n\n${SYS_DOC}\n\n${DE_BLOCK}\n\n${documentRules}\n\n${pdfRules}\n\n${languageRules}`
+  ? `${languageRules}\n\n${SYS_DOC}\n\n${DE_BLOCK}\n\n${documentRules}\n\n${pdfRules}\n\n${languageRules}\n\n${DE_QUALITY}`
   : `${SYS_DOC}\n\n${documentRules}\n\n${pdfRules}\n\n${languageRules}`;
 
 const finalMsg = userMsg;
@@ -2606,6 +2619,8 @@ const finalMsg = userMsg;
       model: 'claude-sonnet-4-6',
       max_tokens: 16000,
       stream: true,
+      // DE: mniej „swobody” przy losowaniu słów = mniej przypadkowych błędów gramatycznych
+      ...(isGerman ? { temperature: 0.6 } : {}),
       system: [{ type: 'text', text: systemPrompt, cache_control: { type: 'ephemeral' } }],
       messages: [{ role: 'user', content: finalMsg }],
     }),
