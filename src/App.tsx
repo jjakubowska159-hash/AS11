@@ -147,6 +147,8 @@ const MDDoc = ({text}: {text: string}) => {
   );
 };
 
+const DEFINITIONS = ["Single — jedna całość","Split — dwie części","Triple Split — trzy części","Quadruple Split — cztery części"];
+
 export default function ANA1() {
   const [view,setView]           = useState('form');
   const [lang, setLang] = useState<'PL'|'DE'>('PL');
@@ -217,11 +219,13 @@ export default function ANA1() {
 
   const goReview = () => { const m=missing(); if(m.length){setValidErr("Uzupełnij: "+m.join(" · "));return;} setValidErr(""); setView('review'); };
 
+  // Definicja (Splits): Reflektor zawsze bez definicji
+  const defValue = () => form.hdType === "Reflektor" ? "Brak definicji (Reflektor)" : (form.definition || "");
   const generate = async () => {
     setError(""); setResult(""); resultRef.current=""; setView('analysis'); setLoading(true);
     streamAPI(
       '/api/ana1-analysis',
-      { lang, name:form.name, date:form.date, hdType:form.hdType, authority:form.authority, profile:form.profile, gates:form.gates, pain:form.pain, context:form.context, intake, detectedChs: form.gates?.trim() ? detect(form.gates).chs : undefined,
+      { lang, name:form.name, date:form.date, hdType:form.hdType, authority:form.authority, profile:form.profile, definition:defValue(), gates:form.gates, pain:form.pain, context:form.context, intake, detectedChs: form.gates?.trim() ? detect(form.gates).chs : undefined,
 detectedCtrs: form.gates?.trim() ? detect(form.gates).ctrs : undefined, sunC:form.sunC, earthC:form.earthC, sunU:form.sunU, earthU:form.earthU, varTraw:form.varTraw, varSrod:form.varSrod, varSwiad:form.varSwiad, varPersp:form.varPersp },
       chunk => { resultRef.current+=chunk; setResult(p=>p+chunk); },
       () => { setLoading(false); saveArc(resultRef.current); },
@@ -273,6 +277,7 @@ setError('');
       hdType: form.hdType,
       authority: form.authority,
       profile: form.profile,
+      definition: defValue(),
       pain: form.pain,
       gates: form.gates,
       detectedChs: detect(form.gates).chs,
@@ -477,6 +482,13 @@ const S: Record<string,any> = {
                   </select>
                 </div>
               ))}
+            </div>
+            <div style={{marginBottom:16}}>
+              <label style={S.lbl}>Definicja (Splits) <span style={{fontSize:10,opacity:0.7}}>{form.hdType==="Reflektor"?"— Reflektor: brak definicji":"— z bodygraphu; puste = AI pisze ogólnie"}</span></label>
+              <select style={S.sel} value={form.hdType==="Reflektor"?"":(form.definition||"")} onChange={e=>setF("definition",e.target.value)} disabled={form.hdType==="Reflektor"}>
+                <option value="">{form.hdType==="Reflektor"?"Brak definicji":"— wybierz —"}</option>
+                {DEFINITIONS.map(o=><option key={o}>{o}</option>)}
+              </select>
             </div>
 
             <div style={S.fld}>

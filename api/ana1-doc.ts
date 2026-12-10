@@ -1393,7 +1393,11 @@ export default async function handler(req: Request): Promise<Response> {
   const apiKey = process.env.ANTHROPIC_API_KEY;
   if (!apiKey) return new Response(JSON.stringify({ error: 'Brak ANTHROPIC_API_KEY' }), { status: 500 });
 
-  const { analysis, sessionNotes, name, date, hdType, authority, profile, pain, gates, detectedChs, detectedCtrs, sunPersonality, earthPersonality, sunDesign, earthDesign, lang, varTraw, varSrod, varSwiad, varPersp } = await req.json();
+  const body = await req.json();
+  const { analysis, sessionNotes, name, date, hdType, authority, profile, pain, gates, detectedChs, detectedCtrs, sunPersonality, earthPersonality, sunDesign, earthDesign, lang, varTraw, varSrod, varSwiad, varPersp } = body;
+  // Definicja (Splits): tylko wartości z listy formularza
+  const DEFINITIONS = ["Single — jedna całość","Split — dwie części","Triple Split — trzy części","Quadruple Split — cztery części","Brak definicji (Reflektor)"];
+  const definition = typeof body.definition === 'string' && DEFINITIONS.includes(body.definition) ? body.definition : '';
 
   // Centra liczone w kodzie — AI nie odejmuje od dziewięciu i nie zgaduje nazw
   const CENTER_ORDER = ['Head','Ajna','Gardło','G','Serce','SplotS','Sakralne','Śledziona','Root'];
@@ -1449,8 +1453,8 @@ Perspektywa: ${stripArrow(varPersp) || "nie podano"}`
     : `VARIABLES: nie podano — pomiń sekcję 4c`;
 
 const sessionInput = analysis
-  ? `PEŁNA ANALIZA HD:\n${analysis}\n\n${centersBlock}`
-  : `DANE KLIENTA:\nTyp HD: ${hdType}\nAutorytet: ${authority}\nProfil: ${profile}\nBramy: ${gates||"—"}\nKanały: ${detectedChs?.join(', ')||"—"}\n${centersBlock}\nBÓL/WZORZEC: ${pain||"—"}\n\nNOTATKI Z SESJI GŁÓWNEJ:\n${sessionNotes}`;
+  ? `PEŁNA ANALIZA HD:\n${analysis}\n\n${centersBlock}\nDEFINICJA (SPLITS): ${definition || "nie podano — rodzaju definicji nie zgadujesz"}`
+  : `DANE KLIENTA:\nTyp HD: ${hdType}\nAutorytet: ${authority}\nProfil: ${profile}\nDefinicja (Splits): ${definition || "nie podano — rodzaju definicji nie zgadujesz"}\nBramy: ${gates||"—"}\nKanały: ${detectedChs?.join(', ')||"—"}\n${centersBlock}\nBÓL/WZORZEC: ${pain||"—"}\n\nNOTATKI Z SESJI GŁÓWNEJ:\n${sessionNotes}`;
 
 const userMsg = `Stwórz pełny, spersonalizowany dokument dla klienta na podstawie sesji:
 

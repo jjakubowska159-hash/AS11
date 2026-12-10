@@ -1193,6 +1193,9 @@ export default async function handler(req: Request): Promise<Response> {
     varTraw, varSrod, varSwiad, varPersp,
     lang
   } = body;
+  // Definicja (Splits): tylko wartości z listy formularza
+  const DEFINITIONS = ["Single — jedna całość","Split — dwie części","Triple Split — trzy części","Quadruple Split — cztery części","Brak definicji (Reflektor)"];
+  const definition = typeof body.definition === 'string' && DEFINITIONS.includes(body.definition) ? body.definition : '';
 
 const languageRules = lang === 'DE'
   ? `
@@ -1728,6 +1731,7 @@ DATA: ${date || "—"}
 TYP HD: ${hdType}
 AUTORYTET: ${authority}
 PROFIL: ${profile}
+DEFINICJA (SPLITS): ${definition || "nie podano — rodzaju definicji nie zgadujesz"}
 BRAMY AKTYWNE: ${gates || "nie podano"}
 KANAŁY WYKRYTE AUTO: ${detectedChs?.length ? detectedChs.join(', ') : "—"}
 CENTRA ZDEFINIOWANE (${defNames.length}): ${defNames.length ? defNames.join(', ') : "BRAK"}
@@ -1764,4 +1768,4 @@ WAŻNE: Wygeneruj kompletną analizę ze WSZYSTKIMI sekcjami według struktury (
       'X-Accel-Buffering': 'no',
     },
   });
-}s
+}
