@@ -378,7 +378,7 @@ setError('');
           docTitle: de ? 'Dein Licht · Deine Karte · Dein Weg' : 'Twoje Światło · Twoja Mapa · Twoja Droga',
           docLabel: de ? 'Dein Licht' : 'Twoje Światło',
           clientName: form.name, dateText: parseDateText(de ? 'DE' : 'PL', form.date),
-          typeFallback: form.hdType, title, filename,
+          chapterArt: true, typeFallback: form.hdType, title, filename,
         });
         return;
       }

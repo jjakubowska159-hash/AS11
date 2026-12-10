@@ -47,6 +47,26 @@ export function typeImage(typ: string): string | null {
   return null;
 }
 
+// ───────────────────────── ROZDZIAŁ → OBRAZ ─────────────────────────
+// Obrazy stron otwierających rozdziały (public/pdf/rozdzialy/*.jpg, przycięte do A4). Gdy obrazu nie ma — dawne ciemne tło z symbolem.
+const CHAPTER_ART: [RegExp, string][] = [
+  [/^typ$/i, "typ"],
+  [/^variabl/i, "variables"],
+  [/^strategi/i, "strategia"],
+  [/^autor/i, "autorytet"],
+  [/^splits?$/i, "splits"],
+  [/^lini/i, "linie"],
+  [/^profil$/i, "profil"],
+  [/centr|zentren/i, "centra"],
+  [/^pytania|^fragen/i, "pytania"],
+  [/narzędzi|werkzeug/i, "narzedzie"],
+];
+export function chapterImage(name: string, closing = false): string | undefined {
+  if (closing) return "/pdf/rozdzialy/zakonczenie.jpg";
+  const hit = CHAPTER_ART.find(([re]) => re.test((name || "").trim()));
+  return hit ? `/pdf/rozdzialy/${hit[1]}.jpg` : undefined;
+}
+
 // ───────────────────────── FORMAT TREŚCI ─────────────────────────
 // @typ: … / @profil: … / @strategia: … / @autorytet: … / @centra: … / @dla: …   (dane do przeglądu)
 // # Wstęp | Tytuł                       → strona Przegląd (akapity + „> ramka")
@@ -260,6 +280,7 @@ export type MasterOptions = {
   dateText?: string;
   title?: string;        // metadane PDF
   typeFallback?: string; // Typ z formularza, gdy AI nie podało @typ
+  chapterArt?: boolean;  // obrazy stron otwierających rozdziały (public/pdf/rozdzialy/*.jpg)
 };
 
 type PageMap = Record<string, number>;
@@ -434,8 +455,8 @@ function MasterDocument({ o, d, pm }: { o: MasterOptions; d: MasterDoc; pm: Page
       {/* ZAKOŃCZENIE */}
       {d.closing ? (
         <>
-          <DarkPage id={d.closing.id} pm={pm}>
-            <DividerHead kicker={L.forYou} title={d.closing.name} sub={d.closing.title || d.closing.desc} />
+          <DarkPage id={d.closing.id} pm={pm} image={o.chapterArt ? chapterImage(d.closing.name, true) : undefined}>
+            <DividerHead kicker={L.forYou} title={d.closing.name} sub={d.closing.title || d.closing.desc} art={!!o.chapterArt} />
           </DarkPage>
           <LightPage o={o} label={L.letter} pm={pm}>
             <Head kicker={L.forYou} title={d.closing.sections[0]?.title || ""} />
@@ -449,7 +470,24 @@ function MasterDocument({ o, d, pm }: { o: MasterOptions; d: MasterDoc; pm: Page
   );
 }
 
-function DividerHead({ kicker, title, sub }: { kicker: string; title: string; sub?: string }) {
+function DividerHead({ kicker, title, sub, art }: { kicker: string; title: string; sub?: string; art?: boolean }) {
+  if (art) {
+    // Strona z obrazem rozdziału: symbol jest w obrazie, więc napisy idą na górę (tytuł) i na dół (opis) — nie zasłaniają go.
+    return (
+      <>
+        <View style={{ position: "absolute", top: 58, left: 60, right: 60, alignItems: "center" }}>
+          <Kicker t={kicker} color={GOLD_SOFT} lines />
+          <Title t={title} size={32} color={LIGHT} />
+        </View>
+        {sub ? (
+          <View style={{ position: "absolute", bottom: 62, left: 80, right: 80, alignItems: "center" }}>
+            <Star size={6} color={GOLD_SOFT} />
+            <Text style={{ fontFamily: "MCorm", fontStyle: "italic", fontSize: 12.5, color: "#EFE6D6", textAlign: "center", marginTop: 10, lineHeight: "17pt" }}>{sub}</Text>
+          </View>
+        ) : null}
+      </>
+    );
+  }
   return (
     <>
       <View style={{ position: "absolute", top: 70, left: 60, right: 60, alignItems: "center" }}>
@@ -465,11 +503,12 @@ function DividerHead({ kicker, title, sub }: { kicker: string; title: string; su
 
 function ChapterPages({ o, c, n, pm, L }: { o: MasterOptions; c: Chapter; n: number; pm: PageMap; L: MasterLabels }) {
   const label = c.name;
+  const art = o.chapterArt ? chapterImage(c.name) : undefined;
   const hasIntro = c.lead.length > 0 || !!c.title;
   return (
     <>
-      <DarkPage id={c.id} pm={pm}>
-        <DividerHead kicker={`${L.chapter} ${pad(n)}`} title={c.name} sub={c.desc} />
+      <DarkPage id={c.id} pm={pm} image={art}>
+        <DividerHead kicker={`${L.chapter} ${pad(n)}`} title={c.name} sub={c.desc} art={!!art} />
       </DarkPage>
       {hasIntro ? (
         <LightPage o={o} label={label} pm={pm}>

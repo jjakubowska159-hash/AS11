@@ -2498,10 +2498,10 @@ Linii „Reflectorlab.org" na końcu już nie piszesz — jest nadrukowana na ka
 
 7. SPIS TREŚCI — STAŁY. Rozdziały dokładnie te, dokładnie w tej kolejności, z dokładnie tymi nazwami. Linię "> " (opis do spisu treści) przepisujesz SŁOWO W SŁOWO, jak niżej — nie zmieniasz w niej ani słowa. Przy rozdziałach bez opisu linii "> " NIE piszesz. Żadnego rozdziału nie pomijasz.
 PL:
-# Variables | [tytuł]
-> Jedzenie, miejsca i myśli: małe rzeczy z Twojej codzienności, które możesz wypróbować.
 # Typ | [tytuł]
 > Skąd bierze się Twoja energia – i po czym poznasz, czy dzień Cię karmi, czy wyczerpuje.
+# Variables | [tytuł]
+> Jedzenie, miejsca i myśli: małe rzeczy z Twojej codzienności, które możesz wypróbować.
 # Strategia | [tytuł]
 > Jak dobre okazje do Ciebie trafiają i dlaczego jedne rzeczy idą lekko, a inne opornie.
 # Autorytet | [tytuł]
@@ -2523,10 +2523,10 @@ PL:
 # Pytania do refleksji | [tytuł]
 # Narzędzie dla Ciebie | [tytuł]
 DE:
-# Variablen | [Titel]
-> Essen, Orte und Gedanken: kleine Dinge aus deinem Alltag, die du ausprobieren kannst.
 # Typ | [Titel]
 > Woher deine Energie kommt – und woran du merkst, ob ein Tag dich nährt oder auslaugt.
+# Variablen | [Titel]
+> Essen, Orte und Gedanken: kleine Dinge aus deinem Alltag, die du ausprobieren kannst.
 # Strategie | [Titel]
 > Wie gute Gelegenheiten zu dir finden und warum sich manches leicht anfühlt, anderes zäh.
 # Autorität | [Titel]
