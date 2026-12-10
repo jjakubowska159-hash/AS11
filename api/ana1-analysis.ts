@@ -1197,6 +1197,9 @@ export default async function handler(req: Request): Promise<Response> {
   const DEFINITIONS = ["Single — jedna całość","Split — dwie części","Triple Split — trzy części","Quadruple Split — cztery części","Brak definicji (Reflektor)"];
   const definition = typeof body.definition === 'string' && DEFINITIONS.includes(body.definition) ? body.definition : (body.hdType === 'Reflektor' ? 'Brak definicji (Reflektor)' : '');
   if (!definition) return new Response(JSON.stringify({ error: 'Uzupełnij pole „Definicja (Splits)" w formularzu.' }), { status: 400, headers: { 'Content-Type': 'application/json' } });
+  // Słońce i Ziemia (świadome i nieświadome): obowiązkowe — AI nie pisze tych rozdziałów „z głowy”
+  const GATE_RE = /^([1-9]|[1-5]\d|6[0-4])(\.[1-6])?$/;
+  if (![sunC, earthC, sunU, earthU].every((v: unknown) => GATE_RE.test(String(v ?? '').trim()))) return new Response(JSON.stringify({ error: 'Uzupełnij wszystkie 4 pola Słońca i Ziemi (Brama.Linia, np. 13.3).' }), { status: 400, headers: { 'Content-Type': 'application/json' } });
 
 const languageRules = lang === 'DE'
   ? `

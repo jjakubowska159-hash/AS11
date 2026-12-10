@@ -341,7 +341,9 @@ function MasterDocument({ o, d, pm }: { o: MasterOptions; d: MasterDoc; pm: Page
   const forLine = o.forLine || [`${o.lang === "DE" ? "Für" : "Dla"} ${m.dla || o.clientName || ""}`.trim(), o.dateText || formatDate(o.lang)].filter(Boolean).join(" · ");
   const grid: [string, string][] = [[L.typ, typ], [L.profil, m.profil || ""], [L.strategia, m.strategia || ""], [L.autorytet, m.autorytet || ""]];
   const typeFacts = ([[L.strategia, m.strategia || ""], [L.autorytet, m.autorytet || ""], [L.profil, m.profil || ""]] as [string, string][]).filter(([, v]) => v);
+  // Długi spis treści (AS11: 13 rozdziałów) — zwarty układ, żeby zmieścił się na jednej stronie
   const tocRows = [...d.chapters.map((c, i) => ({ c, n: pad(i + 1) })), ...(d.closing ? [{ c: d.closing, n: "✦" }] : [])];
+  const tc = tocRows.length > 11;
   return (
     <Document title={o.title || o.docTitle} author="Reflectorlab" creator="Reflectorlab" producer="Reflectorlab">
       {/* OKŁADKA */}
@@ -377,17 +379,17 @@ function MasterDocument({ o, d, pm }: { o: MasterOptions; d: MasterDoc; pm: Page
 
       {/* SPIS TREŚCI */}
       <LightPage o={o} label={L.toc} pm={pm}>
-        <Head kicker={L.tocKicker} title={L.tocTitle} size={28} />
+        <Head kicker={L.tocKicker} title={L.tocTitle} size={tc ? 24 : 28} />
         {tocRows.map(({ c, n }) => (
-          <View key={c.id} wrap={false} style={{ flexDirection: "row", borderTopWidth: 0.6, borderTopColor: RULE, paddingTop: 7, paddingBottom: c.desc ? 6 : 5 }}>
+          <View key={c.id} wrap={false} style={{ flexDirection: "row", borderTopWidth: 0.6, borderTopColor: RULE, paddingTop: tc ? 4.5 : 7, paddingBottom: tc ? 3.5 : (c.desc ? 6 : 5) }}>
             <View style={{ width: 30, paddingTop: 4 }}>{n === "✦" ? <Star size={7} /> : <Text style={{ fontFamily: "MBarlow", fontSize: 7.5, color: MUTED }}>{n}</Text>}</View>
             <View style={{ flex: 1 }}>
               <View style={{ flexDirection: "row", alignItems: "flex-end" }}>
-                <Text style={{ fontFamily: "MCorm", fontWeight: 500, fontSize: 14, color: INK }}>{c.name}</Text>
+                <Text style={{ fontFamily: "MCorm", fontWeight: 500, fontSize: tc ? 12.5 : 14, color: INK }}>{c.name}</Text>
                 <View style={{ flexGrow: 1, borderBottomWidth: 0.6, borderBottomColor: RULE, borderBottomStyle: "dotted", marginHorizontal: 6, marginBottom: 4 }} />
                 <Text style={{ fontFamily: "MCorm", fontSize: 12, color: MUTED }}>{pad(pm[c.id])}</Text>
               </View>
-              {c.desc && c.kind !== "closing" ? <Text style={{ fontFamily: "MBarlow", fontSize: 9.4, color: "#4A4238", marginTop: 3, lineHeight: "14pt" }}>{c.desc}</Text> : null}
+              {c.desc && c.kind !== "closing" ? <Text style={{ fontFamily: "MBarlow", fontSize: tc ? 8.2 : 9.4, color: "#4A4238", marginTop: tc ? 1.5 : 3, lineHeight: tc ? "11.5pt" : "14pt" }}>{c.desc}</Text> : null}
             </View>
           </View>
         ))}

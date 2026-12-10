@@ -147,6 +147,8 @@ const MDDoc = ({text}: {text: string}) => {
   );
 };
 
+// Brama 1–64, opcjonalnie linia 1–6 (np. 13 albo 13.3)
+const GATE_RE = /^([1-9]|[1-5]\d|6[0-4])(\.[1-6])?$/;
 const DEFINITIONS = ["Single — jedna całość","Split — dwie części","Triple Split — trzy części","Quadruple Split — cztery części"];
 
 export default function ANA1() {
@@ -214,6 +216,7 @@ export default function ANA1() {
     if(!form.authority) m.push("Autorytet");
     if(!form.profile) m.push("Profil");
     if(form.hdType!=="Reflektor"&&!form.definition) m.push("Definicja (Splits)");
+    if(!["sunC","earthC","sunU","earthU"].every(k=>GATE_RE.test((form[k]||"").trim()))) m.push("Słońce i Ziemia (4 pola, np. 13.3)");
     if(!form.pain&&!intake) m.push("Wzorzec/ból");
     return m;
   };
@@ -241,6 +244,8 @@ detectedCtrs: form.gates?.trim() ? detect(form.gates).ctrs : undefined, sunC:for
       '/api/ana1-doc',
 {
   analysis: resultRef.current,
+  hdType: form.hdType,
+  definition: defValue(),
   detectedCtrs: form.gates?.trim() ? detect(form.gates).ctrs : undefined,
   detectedChs: form.gates?.trim() ? detect(form.gates).chs : undefined,
   name: form.name,
@@ -511,7 +516,7 @@ const S: Record<string,any> = {
               )}
             </div>
 <div style={{...S.card, marginBottom:14, border:"1px solid #1e2a1a"}}>
-              <div style={{...S.sT, marginBottom:10}}>Aktywacje Słońca i Ziemi <span style={{color:"#3a3428",fontWeight:"normal",fontSize:9,letterSpacing:1}}>(opcjonalne — precyzują dobór narzędzia)</span></div>
+              <div style={{...S.sT, marginBottom:10}}>Aktywacje Słońca i Ziemi <span style={{color:"#3a3428",fontWeight:"normal",fontSize:9,letterSpacing:1}}>(obowiązkowe — Brama.Linia, np. 13.3)</span></div>
               <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:12}}>
                 {[
                   {k:"sunC",  l:"Świadome Słońce",    ph:"np. 1.1"},
@@ -520,7 +525,7 @@ const S: Record<string,any> = {
                   {k:"earthU",l:"Nieświadoma Ziemia",  ph:"np. 7.3"},
                 ].map(f=>(
                   <div key={f.k} style={S.fld}>
-                    <label style={S.lbl}>{f.l}</label>
+                    <label style={S.lbl}>{f.l}<span style={S.req}>*</span></label>
                     <input style={S.inp} placeholder={f.ph} value={form[f.k]||""} onChange={e=>setF(f.k,e.target.value)}/>
                   </div>
                 ))}

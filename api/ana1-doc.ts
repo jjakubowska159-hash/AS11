@@ -1399,6 +1399,9 @@ export default async function handler(req: Request): Promise<Response> {
   const DEFINITIONS = ["Single — jedna całość","Split — dwie części","Triple Split — trzy części","Quadruple Split — cztery części","Brak definicji (Reflektor)"];
   const definition = typeof body.definition === 'string' && DEFINITIONS.includes(body.definition) ? body.definition : (body.hdType === 'Reflektor' ? 'Brak definicji (Reflektor)' : '');
   if (!definition) return new Response(JSON.stringify({ error: 'Uzupełnij pole „Definicja (Splits)" w formularzu.' }), { status: 400, headers: { 'Content-Type': 'application/json' } });
+  // Słońce i Ziemia (świadome i nieświadome): obowiązkowe — AI nie pisze tych rozdziałów „z głowy”
+  const GATE_RE = /^([1-9]|[1-5]\d|6[0-4])(\.[1-6])?$/;
+  if (![sunPersonality, earthPersonality, sunDesign, earthDesign].every((v: unknown) => GATE_RE.test(String(v ?? '').trim()))) return new Response(JSON.stringify({ error: 'Uzupełnij wszystkie 4 pola Słońca i Ziemi (Brama.Linia, np. 13.3).' }), { status: 400, headers: { 'Content-Type': 'application/json' } });
 
   // Centra liczone w kodzie — AI nie odejmuje od dziewięciu i nie zgaduje nazw
   const CENTER_ORDER = ['Head','Ajna','Gardło','G','Serce','SplotS','Sakralne','Śledziona','Root'];
@@ -2493,11 +2496,69 @@ Linii „Reflectorlab.org" na końcu już nie piszesz — jest nadrukowana na ka
 
 6. MOTYW ŚWIATŁA — mile widziany. Yuga chce przypominać, że każdy człowiek nosi w sobie światło i może świecić — dla siebie i dla innych (metaforycznie). Możesz sięgać po ten obraz w opisach i w liście.
 
-7. NAZWY ROZDZIAŁÓW — dokładnie te, w tej kolejności; rozdział bez danych pomijasz w całości:
-PL: Typ · Strategia · Autorytet · Profil · Słońce i Ziemia · Variables · Centra · Kanały i Bramy · Pytania do refleksji · Narzędzie dla Ciebie
-DE: Typ · Strategie · Autorität · Profil · Sonne und Erde · Variables · Energie-Zentren · Kanäle und Tore · Fragen zum Nachspüren · Dein Werkzeug
-Centra: każde Centrum na osobnej stronie (##), najpierw zdefiniowane, potem otwarte. Mały napis: PL „Zdefiniowane" albo „Otwarte okno"; DE „Definiert" albo „Offenes Fenster".
-Kanały i Bramy: każdy kanał na osobnej stronie; aktywacje Słońca i Ziemi jako podtytuły ###.
+7. SPIS TREŚCI — STAŁY. Rozdziały dokładnie te, dokładnie w tej kolejności, z dokładnie tymi nazwami. Linię "> " (opis do spisu treści) przepisujesz SŁOWO W SŁOWO, jak niżej — nie zmieniasz w niej ani słowa. Przy rozdziałach bez opisu linii "> " NIE piszesz. Żadnego rozdziału nie pomijasz.
+PL:
+# Variables | [tytuł]
+> Jedzenie, miejsca i myśli: małe rzeczy z Twojej codzienności, które możesz wypróbować.
+# Typ | [tytuł]
+> Skąd bierze się Twoja energia – i po czym poznasz, czy dzień Cię karmi, czy wyczerpuje.
+# Strategia | [tytuł]
+> Jak dobre okazje do Ciebie trafiają i dlaczego jedne rzeczy idą lekko, a inne opornie.
+# Autorytet | [tytuł]
+> Twój wewnętrzny kompas: jak prawdziwe „tak” czuć w ciele, zanim odezwie się głowa.
+# Splits | [tytuł]
+> Dlaczego niektóre rozmowy nagle wszystko Ci rozjaśniają – i jak płyną w Tobie informacje.
+# Linie | [tytuł]
+> Twój rytm w ciągu dnia, między czasem dla siebie a czasem z ludźmi.
+# Profil | [tytuł]
+> Co inni w Tobie dostrzegają, często zanim Ty to zauważysz.
+# Świadome Słońce i Ziemia | [tytuł]
+> Światło, które świadomie niesiesz w świat – i grunt, który daje Ci oparcie.
+# Nieświadome Słońce i Ziemia | [tytuł]
+> Co działa w Tobie od zawsze, zanim zdążysz to nazwać – i co najpierw widzą inni.
+# Centra | [tytuł]
+> Dziewięć miejsc w Tobie: gdzie Twoja siła jest stała, a gdzie przyjmujesz nastroje innych.
+# Kanały i Bramy | [tytuł]
+> Twoje stałe połączenia energii: co Cię napędza i na czym zawsze możesz polegać.
+# Pytania do refleksji | [tytuł]
+# Narzędzie dla Ciebie | [tytuł]
+DE:
+# Variablen | [Titel]
+> Essen, Orte und Gedanken: kleine Dinge aus deinem Alltag, die du ausprobieren kannst.
+# Typ | [Titel]
+> Woher deine Energie kommt – und woran du merkst, ob ein Tag dich nährt oder auslaugt.
+# Strategie | [Titel]
+> Wie gute Gelegenheiten zu dir finden und warum sich manches leicht anfühlt, anderes zäh.
+# Autorität | [Titel]
+> Dein innerer Kompass: wie sich ein echtes Ja im Körper anfühlt, noch bevor der Kopf etwas sagt.
+# Splits | [Titel]
+> Warum dich manche Gespräche plötzlich klar machen – und wie Informationen in dir fließen.
+# Linien | [Titel]
+> Dein Rhythmus über den Tag, zwischen Ruhe für dich und Zeit mit Menschen.
+# Profil | [Titel]
+> Was andere an dir wahrnehmen, oft schon bevor du es selbst bemerkst.
+# Bewusste Sonne und Erde | [Titel]
+> Das Licht, das du bewusst in die Welt trägst – und der Boden, der dir Halt gibt.
+# Unbewusste Sonne und Erde | [Titel]
+> Was in dir schon immer wirkt, bevor du es benennen kannst – und was andere oft zuerst sehen.
+# Energie-Zentren | [Titel]
+> Neun Orte in dir: wo deine Kraft beständig ist und wo du die Stimmungen anderer aufnimmst.
+# Kanäle und Tore | [Titel]
+> Deine festen Energieverbindungen: was dich antreibt und worauf du dich immer verlassen kannst.
+# Fragen zum Nachspüren | [Titel]
+# Dein Werkzeug | [Titel]
+SKĄD TREŚĆ (treść, długość i zasady każdej dawnej sekcji zostają bez zmian — zmienia się tylko kolejność i podział):
+Variables / Variablen ← sekcja 4c.
+Typ ← sekcja 1. Strategia ← sekcja 2. Autorytet ← sekcja 3.
+Splits ← rodzaj definicji z pola DEFINICJA (SPLITS), według wiedzy o Splitach niżej.
+Linie / Linien ← dwie linie Profilu z danych (np. 2/4 → linia 2 i linia 4), każda na osobnej stronie (##), według wiedzy o liniach.
+Profil ← sekcja 4: Profil jako całość.
+Świadome Słońce i Ziemia / Bewusste Sonne und Erde ← sekcja 4b, tylko część świadoma (Personality): strona ## Świadome Słońce (Brama z danych) i strona ## Świadoma Ziemia (Brama z danych).
+Nieświadome Słońce i Ziemia / Unbewusste Sonne und Erde ← sekcja 4b, tylko część nieświadoma (Design): strona ## Nieświadome Słońce i strona ## Nieświadoma Ziemia.
+Bramy Słońca i Ziemi bierzesz WYŁĄCZNIE z danych klienta (Yuga zawsze je uzupełnia). Znaczenie Bram — wyłącznie z listy 64 Bram w tym prompcie. Niczego nie dopisujesz „z głowy”.
+Centra / Energie-Zentren ← sekcja 5: każde Centrum na osobnej stronie (##), najpierw zdefiniowane, potem otwarte. Mały napis: PL „Zdefiniowane" albo „Otwarte okno"; DE „Definiert" albo „Offenes Fenster".
+Kanały i Bramy / Kanäle und Tore ← sekcja 6: każdy kanał na osobnej stronie.
+Pytania do refleksji / Fragen zum Nachspüren ← sekcja 7. Narzędzie dla Ciebie / Dein Werkzeug ← sekcja 8.
 Tytuł produktu (# Twoje Światło Twoja Mapa Twoja Droga / # Dein Licht Deine Karte Dein Weg) zostaje pierwszą linią, zaraz pod nim dane @.
 
 WIEDZA — RODZAJ DEFINICJI (SPLITY). Wiedza Yugi z materiałów szkoleniowych: traktuj ją jako bazę do interpretacji, nie cytuj jej i nie przepisuj słowo w słowo — opisuj własnymi słowami, głosem Yugi, dopasowane do tej osoby.
