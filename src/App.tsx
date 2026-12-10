@@ -213,6 +213,7 @@ export default function ANA1() {
     if(!form.hdType) m.push("Typ HD");
     if(!form.authority) m.push("Autorytet");
     if(!form.profile) m.push("Profil");
+    if(form.hdType!=="Reflektor"&&!form.definition) m.push("Definicja (Splits)");
     if(!form.pain&&!intake) m.push("Wzorzec/ból");
     return m;
   };
@@ -484,7 +485,7 @@ const S: Record<string,any> = {
               ))}
             </div>
             <div style={{marginBottom:16}}>
-              <label style={S.lbl}>Definicja (Splits) <span style={{fontSize:10,opacity:0.7}}>{form.hdType==="Reflektor"?"— Reflektor: brak definicji":"— z bodygraphu; puste = AI pisze ogólnie"}</span></label>
+              <label style={S.lbl}>Definicja (Splits){form.hdType==="Reflektor"?<span style={{fontSize:10,opacity:0.7}}> — Reflektor: brak definicji</span>:<span style={S.req}>*</span>}</label>
               <select style={S.sel} value={form.hdType==="Reflektor"?"":(form.definition||"")} onChange={e=>setF("definition",e.target.value)} disabled={form.hdType==="Reflektor"}>
                 <option value="">{form.hdType==="Reflektor"?"Brak definicji":"— wybierz —"}</option>
                 {DEFINITIONS.map(o=><option key={o}>{o}</option>)}

@@ -1195,7 +1195,8 @@ export default async function handler(req: Request): Promise<Response> {
   } = body;
   // Definicja (Splits): tylko wartości z listy formularza
   const DEFINITIONS = ["Single — jedna całość","Split — dwie części","Triple Split — trzy części","Quadruple Split — cztery części","Brak definicji (Reflektor)"];
-  const definition = typeof body.definition === 'string' && DEFINITIONS.includes(body.definition) ? body.definition : '';
+  const definition = typeof body.definition === 'string' && DEFINITIONS.includes(body.definition) ? body.definition : (body.hdType === 'Reflektor' ? 'Brak definicji (Reflektor)' : '');
+  if (!definition) return new Response(JSON.stringify({ error: 'Uzupełnij pole „Definicja (Splits)" w formularzu.' }), { status: 400, headers: { 'Content-Type': 'application/json' } });
 
 const languageRules = lang === 'DE'
   ? `
@@ -1664,7 +1665,7 @@ korzystając z odpowiedniej nazwy PL lub DE w bazie.
 `;
 
 const splitsKnowledge = `WIEDZA — RODZAJ DEFINICJI (SPLITY). Wiedza Yugi z materiałów szkoleniowych: traktuj ją jako bazę do interpretacji, nie cytuj jej i nie przepisuj słowo w słowo — opisuj własnymi słowami, głosem Yugi, dopasowane do tej osoby.
-Rodzaj definicji opisujesz TYLKO wtedy, gdy jest podany w danych albo w analizie źródłowej. Sam go nie wyliczasz i nie zgadujesz. Jeśli go nie ma — nie wspominasz o nim.
+Rodzaj definicji bierzesz WYŁĄCZNIE z pola DEFINICJA (SPLITS) w danych klienta — Yuga zawsze go uzupełnia. Sam go nie wyliczasz, nie zgadujesz i nie dopisujesz niczego „z głowy”.
 Obszar definicji = grupa zdefiniowanych Centrów połączonych aktywnymi kanałami. Split = brak połączenia między takimi grupami. Rodzaj definicji wpływa na to, jak człowiek przetwarza informacje i ile czasu oraz rozmów potrzebuje do decyzji. Split połączony z Gardłem jest zwykle odczuwalny najwyraźniej.
 — Brak definicji (Reflektor, ok. 1%): brak zdefiniowanych Centrów, więc brak splitów; świat zewnętrzny odbierany bardzo silnie; zmiany wyczuwane natychmiast — z tego rodzi się talent.
 — Prosta definicja (ok. 41%): jeden spójny obszar; informacje przetwarzane szybko (przy Autorytecie Emocjonalnym wolniej, bo fala musi opaść); poczucie pełni; dobrze w samotności, wymiana z innymi nie jest pilna; wpływy przez otwarte Centra częściej przeżywane jako nauka.
@@ -1731,7 +1732,7 @@ DATA: ${date || "—"}
 TYP HD: ${hdType}
 AUTORYTET: ${authority}
 PROFIL: ${profile}
-DEFINICJA (SPLITS): ${definition || "nie podano — rodzaju definicji nie zgadujesz"}
+DEFINICJA (SPLITS): ${definition}
 BRAMY AKTYWNE: ${gates || "nie podano"}
 KANAŁY WYKRYTE AUTO: ${detectedChs?.length ? detectedChs.join(', ') : "—"}
 CENTRA ZDEFINIOWANE (${defNames.length}): ${defNames.length ? defNames.join(', ') : "BRAK"}

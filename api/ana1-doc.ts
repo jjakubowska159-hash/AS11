@@ -1397,7 +1397,8 @@ export default async function handler(req: Request): Promise<Response> {
   const { analysis, sessionNotes, name, date, hdType, authority, profile, pain, gates, detectedChs, detectedCtrs, sunPersonality, earthPersonality, sunDesign, earthDesign, lang, varTraw, varSrod, varSwiad, varPersp } = body;
   // Definicja (Splits): tylko wartości z listy formularza
   const DEFINITIONS = ["Single — jedna całość","Split — dwie części","Triple Split — trzy części","Quadruple Split — cztery części","Brak definicji (Reflektor)"];
-  const definition = typeof body.definition === 'string' && DEFINITIONS.includes(body.definition) ? body.definition : '';
+  const definition = typeof body.definition === 'string' && DEFINITIONS.includes(body.definition) ? body.definition : (body.hdType === 'Reflektor' ? 'Brak definicji (Reflektor)' : '');
+  if (!definition) return new Response(JSON.stringify({ error: 'Uzupełnij pole „Definicja (Splits)" w formularzu.' }), { status: 400, headers: { 'Content-Type': 'application/json' } });
 
   // Centra liczone w kodzie — AI nie odejmuje od dziewięciu i nie zgaduje nazw
   const CENTER_ORDER = ['Head','Ajna','Gardło','G','Serce','SplotS','Sakralne','Śledziona','Root'];
@@ -1453,8 +1454,8 @@ Perspektywa: ${stripArrow(varPersp) || "nie podano"}`
     : `VARIABLES: nie podano — pomiń sekcję 4c`;
 
 const sessionInput = analysis
-  ? `PEŁNA ANALIZA HD:\n${analysis}\n\n${centersBlock}\nDEFINICJA (SPLITS): ${definition || "nie podano — rodzaju definicji nie zgadujesz"}`
-  : `DANE KLIENTA:\nTyp HD: ${hdType}\nAutorytet: ${authority}\nProfil: ${profile}\nDefinicja (Splits): ${definition || "nie podano — rodzaju definicji nie zgadujesz"}\nBramy: ${gates||"—"}\nKanały: ${detectedChs?.join(', ')||"—"}\n${centersBlock}\nBÓL/WZORZEC: ${pain||"—"}\n\nNOTATKI Z SESJI GŁÓWNEJ:\n${sessionNotes}`;
+  ? `PEŁNA ANALIZA HD:\n${analysis}\n\n${centersBlock}\nDEFINICJA (SPLITS): ${definition}`
+  : `DANE KLIENTA:\nTyp HD: ${hdType}\nAutorytet: ${authority}\nProfil: ${profile}\nDefinicja (Splits): ${definition}\nBramy: ${gates||"—"}\nKanały: ${detectedChs?.join(', ')||"—"}\n${centersBlock}\nBÓL/WZORZEC: ${pain||"—"}\n\nNOTATKI Z SESJI GŁÓWNEJ:\n${sessionNotes}`;
 
 const userMsg = `Stwórz pełny, spersonalizowany dokument dla klienta na podstawie sesji:
 
@@ -2500,7 +2501,7 @@ Kanały i Bramy: każdy kanał na osobnej stronie; aktywacje Słońca i Ziemi ja
 Tytuł produktu (# Twoje Światło Twoja Mapa Twoja Droga / # Dein Licht Deine Karte Dein Weg) zostaje pierwszą linią, zaraz pod nim dane @.
 
 WIEDZA — RODZAJ DEFINICJI (SPLITY). Wiedza Yugi z materiałów szkoleniowych: traktuj ją jako bazę do interpretacji, nie cytuj jej i nie przepisuj słowo w słowo — opisuj własnymi słowami, głosem Yugi, dopasowane do tej osoby.
-Rodzaj definicji opisujesz TYLKO wtedy, gdy jest podany w danych albo w analizie źródłowej. Sam go nie wyliczasz i nie zgadujesz. Jeśli go nie ma — nie wspominasz o nim.
+Rodzaj definicji bierzesz WYŁĄCZNIE z pola DEFINICJA (SPLITS) w danych klienta — Yuga zawsze go uzupełnia. Sam go nie wyliczasz, nie zgadujesz i nie dopisujesz niczego „z głowy”.
 Obszar definicji = grupa zdefiniowanych Centrów połączonych aktywnymi kanałami. Split = brak połączenia między takimi grupami. Rodzaj definicji wpływa na to, jak człowiek przetwarza informacje i ile czasu oraz rozmów potrzebuje do decyzji. Split połączony z Gardłem jest zwykle odczuwalny najwyraźniej.
 — Brak definicji (Reflektor, ok. 1%): brak zdefiniowanych Centrów, więc brak splitów; świat zewnętrzny odbierany bardzo silnie; zmiany wyczuwane natychmiast — z tego rodzi się talent.
 — Prosta definicja (ok. 41%): jeden spójny obszar; informacje przetwarzane szybko (przy Autorytecie Emocjonalnym wolniej, bo fala musi opaść); poczucie pełni; dobrze w samotności, wymiana z innymi nie jest pilna; wpływy przez otwarte Centra częściej przeżywane jako nauka.
