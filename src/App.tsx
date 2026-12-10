@@ -346,17 +346,18 @@ setError('');
     setTimeout(() => win.print(), cl ? 800 : 300);
   };
   // ── Pobierz PDF dla klienta (okładka + tło Reflectorlab) ─────────────────
-  // TODO DE: po otrzymaniu okładki i tła DE podmienić ścieżki dla lang==='DE'.
   const downloadClientDoc = async () => {
     if (!cliDoc || pdfBusy) return;
     setPdfBusy(true); setError("");
     try {
-      const { downloadClientPdf, safeFileName } = await import("./pdf/ClientPdf");
-      const base = lang === 'DE' ? 'Dein_Spiegel' : 'Twoje_Lustro';
+      const { downloadClientPdf, safeFileName, LAYOUTS } = await import("./pdf/ClientPdf");
+      const de = lang === 'DE';
+      const base = de ? 'Dein_Spiegel' : 'Twoje_Lustro';
       await downloadClientPdf({
         markdown: cliDoc,
-        cover: "/pdf/cover-pl.jpg",
-        background: "/pdf/bg-pl.jpg",
+        cover: de ? "/pdf/cover-de.jpg" : "/pdf/cover-pl.jpg",
+        background: de ? "/pdf/bg-de.jpg" : "/pdf/bg-pl.jpg",
+        layout: de ? LAYOUTS.lustroDE : LAYOUTS.reflectorPL,
         title: (lang === 'DE' ? 'Dein Spiegel · Deine Karte · Dein Weg' : 'Twoje Lustro · Twoja Mapa · Twoja Droga') + (form.name ? ' — ' + form.name : ''),
         filename: safeFileName(base + '_' + (form.name || 'klient')) + '.pdf',
       });

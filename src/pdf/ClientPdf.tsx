@@ -17,16 +17,27 @@ Font.register({ family: "SourceSerif", fonts: [
 // Bez dzielenia wyrazów — angielskie reguły psują polskie i niemieckie słowa.
 Font.registerHyphenationCallback(w => [w]);
 
-// Wymiary A4 w punktach. Ramka w tle (zmierzona na obrazie 1024×1448): x 145–878, y 114–1290.
-const PW = 595.28, PH = 841.89, K = PW / 1024;
-const FRAME = { left: 145 * K, right: PW - 878 * K, top: 114 * K, bottom: PH - 1290 * K };
+// Wymiary A4 w punktach.
+const PW = 595.28, PH = 841.89;
+
+// Układ treści dla każdego tła (zmierzony na obrazach): marginesy tekstu i miejsce numeru strony.
+// Tła DE mają chmury pod tekstem rozjaśnione już w samym obrazie (public/pdf/bg-de.jpg).
+export type PdfLayout = { pt: number; pb: number; pl: number; pr: number; pageNoTop: number };
+export const LAYOUTS: Record<"reflectorPL" | "lustroDE" | "startkarteDE", PdfLayout> = {
+  // Tła PL (Mapa Startowa i Lustro): ramka x 145–878, y 114–1290 na obrazie 1024×1448.
+  reflectorPL:  { pt: 92, pb: 122, pl: 106, pr: 107, pageNoTop: 730 },
+  // Tło DE „Dein Spiegel…": podwójna ramka, napis u góry, gwiazda i ReflectorLab.org na dole.
+  lustroDE:     { pt: 80, pb: 138, pl: 71, pr: 71, pageNoTop: 712 },
+  // Tło DE „Deine Startkarte": ciemne chmury w prawym dolnym rogu ramki.
+  startkarteDE: { pt: 84, pb: 110, pl: 71, pr: 70, pageNoTop: 745 },
+};
 
 const INK = "#24202C", GOLD = "#A9782E", MUTED = "#6B7079";
 
 const s = StyleSheet.create({
-  page:   { paddingTop: FRAME.top + 26, paddingBottom: FRAME.bottom + 30, paddingLeft: FRAME.left + 22, paddingRight: FRAME.right + 22, fontFamily: "SourceSerif", fontSize: 10.2, color: INK },
+  page:   { fontFamily: "SourceSerif", fontSize: 10.2, color: INK },
   bg:     { position: "absolute", top: 0, left: 0, width: PW, height: PH },
-  pageNo: { position: "absolute", top: PH - FRAME.bottom - 20, left: 0, right: 0, textAlign: "center", fontFamily: "Cormorant", fontSize: 9, color: MUTED, letterSpacing: 1 },
+  pageNo: { position: "absolute", left: 0, right: 0, textAlign: "center", fontFamily: "Cormorant", fontSize: 9, color: MUTED, letterSpacing: 1 },
   h1:     { fontFamily: "Cormorant", fontWeight: 500, fontSize: 25, textAlign: "center", letterSpacing: 1.2, marginTop: 6, marginBottom: 4 },
   meta:   { fontStyle: "italic", fontSize: 9, color: MUTED, textAlign: "center", marginTop: 2, marginBottom: 6 },
   h2:     { fontFamily: "Cormorant", fontWeight: 500, fontSize: 15.5, color: GOLD, letterSpacing: 0.6, marginTop: 16 },
@@ -94,22 +105,26 @@ export type ClientPdfOptions = {
   markdown: string;
   cover: string;       // ścieżka do okładki, np. "/pdf/cover-pl.jpg"
   background: string;  // ścieżka do tła stron, np. "/pdf/bg-pl.jpg"
+  layout?: PdfLayout;  // marginesy dla danego tła (domyślnie tła PL)
   title: string;       // tytuł w metadanych PDF
   filename: string;    // nazwa pobieranego pliku
 };
 
-export const ClientPdfDocument = ({ markdown, cover, background, title }: Omit<ClientPdfOptions, "filename">) => (
-  <Document title={title} author="Reflectorlab.org" creator="Reflectorlab.org" producer="Reflectorlab.org">
-    <Page size="A4" style={{ padding: 0 }}>
-      <Image src={cover} style={{ width: PW, height: PH, objectFit: "cover" }} />
-    </Page>
-    <Page size="A4" style={s.page} wrap>
-      <Image src={background} style={s.bg} fixed />
-      <Text style={s.pageNo} fixed render={({ pageNumber }) => `— ${pageNumber} —`} />
-      <Blocks md={markdown} />
-    </Page>
-  </Document>
-);
+export const ClientPdfDocument = ({ markdown, cover, background, title, layout = LAYOUTS.reflectorPL }: Omit<ClientPdfOptions, "filename">) => {
+  const L = layout;
+  return (
+    <Document title={title} author="Reflectorlab.org" creator="Reflectorlab.org" producer="Reflectorlab.org">
+      <Page size="A4" style={{ padding: 0 }}>
+        <Image src={cover} style={{ width: PW, height: PH, objectFit: "cover" }} />
+      </Page>
+      <Page size="A4" style={[s.page, { paddingTop: L.pt, paddingBottom: L.pb, paddingLeft: L.pl, paddingRight: L.pr }]} wrap>
+        <Image src={background} style={s.bg} fixed />
+        <Text style={[s.pageNo, { top: L.pageNoTop }]} fixed render={({ pageNumber }) => `— ${pageNumber} —`} />
+        <Blocks md={markdown} />
+      </Page>
+    </Document>
+  );
+};
 
 export const safeFileName = (t: string) =>
   t.normalize("NFC").replace(/[\\/:*?"<>|]+/g, "").trim().replace(/\s+/g, "_") || "dokument";
