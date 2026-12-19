@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { isMasterFormat, toScreenMarkdown } from "./pdf/format";
+import { loadAll, putEntry, removeEntry, askPersistent, type ArcEntry } from "./archive";
 
 const GM: Record<number,[string,string,string]> = {
   1:["G","1-8","Ind"],2:["G","2-14","Ind"],3:["Sakralne","3-60","Ind"],
@@ -46,9 +47,9 @@ const detect = (str: string) => {
   return { chs: chs.map(([a,b])=>`${a}-${b}`), ctrs };
 };
 
+// Archiwum: src/archive.ts (IndexedDB). localStorage tylko do odczytu, gdyby IndexedDB nie działało.
 const LS_KEY = 'ana1_sessions';
 const lsLoad = () => { try { return JSON.parse(localStorage.getItem(LS_KEY)||'[]'); } catch { return []; } };
-const lsSave = (data: any[]) => { try { localStorage.setItem(LS_KEY, JSON.stringify(data)); } catch {} };
 
 const streamAPI = async (
   endpoint: string,
@@ -167,15 +168,26 @@ export default function ANA1() {
   const [copied,setCopied]       = useState(false);
   const [copiedDoc,setCopiedDoc] = useState(false);
   const [pdfBusy,setPdfBusy]     = useState(false);
-  const [sessions,setSessions]   = useState<any[]>([]);
+  const [sessions,setSessions]   = useState<ArcEntry[]>([]);
   const [detected,setDetected]   = useState<{chs:string[],ctrs:string[]}>({chs:[],ctrs:[]});
   // ── Słońce / Ziemia panel ──
   const [showSE,setShowSE]       = useState(false);
   const [se,setSe]               = useState<Record<string,string>>({});
   const setSEf = (k: string, v: string) => setSe(f=>({...f,[k]:v}));
   const resultRef = useRef('');
+  const docRef = useRef('');
+  const arcIdRef = useRef<number|null>(null);   // wpis archiwum bieżącej sesji
+  const [arcErr,setArcErr] = useState('');
+  const sessionsRef = useRef<ArcEntry[]>([]);
+  useEffect(() => { sessionsRef.current = sessions; }, [sessions]);
 
-  useEffect(() => { setSessions(lsLoad()); }, []);
+  useEffect(() => {
+    askPersistent();
+    loadAll().then(setSessions).catch(e => {
+      setSessions(lsLoad());
+      setArcErr('Archiwum działa tylko w trybie awaryjnym (' + (e?.message || e) + '). Nowe sesje mogą się nie zapisać.');
+    });
+  }, []);
   useEffect(() => {
     const t = setTimeout(() => {
       if(form.gates) setDetected(detect(form.gates));
@@ -186,27 +198,46 @@ export default function ANA1() {
 
   const setF = (k: string, v: string) => setForm(f=>({...f,[k]:v}));
 
+  // ── Archiwum: każda analiza i każdy dokument dla klienta zapisują się automatycznie, bez limitu ──
+  const storeArc = (entry: ArcEntry) => {
+    setSessions(prev => [entry, ...prev.filter(x => x.id !== entry.id)].sort((a, b) => (b.ts || 0) - (a.ts || 0)));
+    putEntry(entry).then(() => setArcErr('')).catch(e => setArcErr('Nie udało się zapisać w archiwum (' + (e?.message || e) + '). Skopiuj tekst, zanim zamkniesz stronę.'));
+  };
+  const newArcEntry = (): ArcEntry => ({
+    id: Date.now(),
+    name: form.name,
+    date: form.date || new Date().toLocaleDateString('pl-PL'),
+    hdType: form.hdType,
+    profile: form.profile,
+    lang,
+    form: { ...form },
+    ts: Date.now(),
+  });
+
   const saveArc = (res: string) => {
-    const prev = lsLoad();
-    const s = {
-  id: Date.now(),
-  name: form.name,
-  date: form.date || new Date().toLocaleDateString('pl-PL'),
-  hdType: form.hdType,
-  profile: form.profile,
-  lang,
-  form: { ...form },
-  result: res,
-  ts: Date.now()
-};
-    const updated = [s,...prev].slice(0,49);
-    lsSave(updated); setSessions(updated);
+    if (!res.trim()) return;
+    const s: ArcEntry = { ...newArcEntry(), result: res };
+    arcIdRef.current = s.id;
+    storeArc(s);
+  };
+
+  // Dokument dla klienta dopisuje się do wpisu tej samej sesji (albo tworzy nowy, gdy powstał bez analizy)
+  const saveDocArc = (doc: string) => {
+    if (!doc.trim()) return;
+    const cur = arcIdRef.current != null ? sessionsRef.current.find(x => x.id === arcIdRef.current) : undefined;
+    const s: ArcEntry = cur
+      ? { ...cur, form: { ...form }, lang, cliDoc: doc, docTs: Date.now() }
+      : { ...newArcEntry(), result: '', cliDoc: doc, docTs: Date.now() };
+    arcIdRef.current = s.id;
+    storeArc(s);
   };
 
   const delArc = (id: number, e: React.MouseEvent) => {
     e.stopPropagation();
-    const updated = sessions.filter(s=>s.id!==id);
-    setSessions(updated); lsSave(updated);
+    if (!window.confirm('Usunąć tę sesję z archiwum? Tego nie da się cofnąć.')) return;
+    setSessions(prev => prev.filter(s => s.id !== id));
+    if (arcIdRef.current === id) arcIdRef.current = null;
+    removeEntry(id).catch(err => setArcErr('Nie udało się usunąć (' + (err?.message || err) + ').'));
   };
 
   const missing = () => {
@@ -240,7 +271,7 @@ detectedCtrs: form.gates?.trim() ? detect(form.gates).ctrs : undefined, sunC:for
 
   // ── Generuj dokument po sesji 1:1 (60 min) z Słońce/Ziemia ──────────────
   const genDoc = async () => {
-    setCliDoc(""); setView('clientDoc'); setLoadDoc(true); setShowSE(false);
+    setCliDoc(""); docRef.current=""; setView('clientDoc'); setLoadDoc(true); setShowSE(false);
     streamAPI(
       '/api/ana1-doc',
 {
@@ -258,8 +289,8 @@ detectedCtrs: form.gates?.trim() ? detect(form.gates).ctrs : undefined, sunC:for
   sunDesign:       se.sunD  || form.sunU  || "",
   earthDesign:     se.earthD || form.earthU || "",
 },
-      chunk => setCliDoc(p=>p+chunk),
-      () => setLoadDoc(false),
+      chunk => { docRef.current+=chunk; setCliDoc(p=>p+chunk); },
+      () => { setLoadDoc(false); saveDocArc(docRef.current); },
       e => { setError(e); setLoadDoc(false); }
     );
   };
@@ -274,7 +305,7 @@ const genDocDirect = async () => {
 }
 
 setError('');
-  setCliDoc(""); setLoadDoc(true); setShowSE(false);
+  setCliDoc(""); docRef.current=""; setLoadDoc(true); setShowSE(false);
   streamAPI(
     '/api/ana1-doc',
     {
@@ -296,8 +327,8 @@ setError('');
       sunDesign: se.sunD||form.sunU||"",
       earthDesign: se.earthD||form.earthU||"",
     },
-    chunk => setCliDoc(p=>p+chunk),
-    () => setLoadDoc(false),
+    chunk => { docRef.current+=chunk; setCliDoc(p=>p+chunk); },
+    () => { setLoadDoc(false); saveDocArc(docRef.current); },
     e => { setError(e); setLoadDoc(false); }
   );
 };
@@ -396,7 +427,7 @@ setError('');
     } finally { setPdfBusy(false); }
   };
   const copy = (txt: string, set: (v: boolean)=>void) => { navigator.clipboard.writeText(txt); set(true); setTimeout(()=>set(false),2500); };
-  const reset = () => { setView('form'); setForm({}); setIntake(''); setResult(''); setCliDoc(''); setSessionNotes(''); setError(''); setValidErr(''); setDetected({chs:[],ctrs:[]}); setShowSE(false); setSe({}); resultRef.current=''; };
+  const reset = () => { setView('form'); setForm({}); setIntake(''); setResult(''); setCliDoc(''); setSessionNotes(''); setError(''); setValidErr(''); setDetected({chs:[],ctrs:[]}); setShowSE(false); setSe({}); resultRef.current=''; docRef.current=''; arcIdRef.current=null; };
 
 const S: Record<string,any> = {
     wrap:{minHeight:"100vh",background:"#0a0a0a",color:"#e0d8cc"},
@@ -687,10 +718,12 @@ const S: Record<string,any> = {
             </div>
           )}
 
+          {arcErr&&<div style={{...S.err,marginTop:12}}>{arcErr}</div>}
           <div style={S.row}>
             <button style={S.btnO} onClick={reset}>⟡ Nowa</button>
             <button style={S.btnO} onClick={()=>copy(result,setCopied)}>{copied?"SKOPIOWANO ✓":"KOPIUJ"}</button>
             <button style={S.btnO} onClick={()=>handlePrint(result,form.name||"analiza","internal")}>⬇ PDF</button>
+            {cliDoc&&!loadDoc&&<button style={S.btnO} onClick={()=>setView('clientDoc')}>DOKUMENT KLIENTA</button>}
             <button style={{...S.btnS,flex:1}} onClick={()=>setShowSE(v=>!v)}>
               {showSE?"ZAMKNIJ PANEL ×":"DOKUMENT DLA KLIENTA →"}
             </button>
@@ -730,6 +763,7 @@ const S: Record<string,any> = {
           </div>
         </div>}
         {!loadDoc&&cliDoc&&error&&<div style={{...S.err,marginTop:12}}>{error}</div>}
+        {arcErr&&<div style={{...S.err,marginTop:12}}>{arcErr}</div>}
         {!loadDoc&&cliDoc&&<div style={{...S.row,marginTop:12}}>
           <button style={S.btnO} onClick={()=>setView('analysis')}>← analiza</button>
           <button style={S.btnO} onClick={()=>copy(toScreenMarkdown(cliDoc),setCopiedDoc)}>{copiedDoc?"SKOPIOWANO ✓":"KOPIUJ DOKUMENT"}</button>
@@ -742,6 +776,18 @@ const S: Record<string,any> = {
   );
 
   // ─── WIDOK: ARCHIWUM ─────────────────────────────────────────────────────
+  const openArc = (sess: ArcEntry, target: 'analysis' | 'clientDoc') => {
+    const savedForm = sess.form || { name: sess.name || '', date: sess.date || '', hdType: sess.hdType || '', profile: sess.profile || '' };
+    setSe({}); setShowSE(false); setIntake(''); setSessionNotes('');
+    setError(''); setValidErr(''); setCopied(false); setCopiedDoc(false); setFormTab('chart');
+    setForm(savedForm);
+    setLang(sess.lang === 'DE' ? 'DE' : 'PL');
+    setDetected(savedForm.gates?.trim() ? detect(savedForm.gates) : { chs: [], ctrs: [] });
+    setResult(sess.result || ''); resultRef.current = sess.result || '';
+    setCliDoc(sess.cliDoc || ''); docRef.current = sess.cliDoc || '';
+    arcIdRef.current = sess.id;
+    setView(target === 'clientDoc' && sess.cliDoc ? 'clientDoc' : (sess.result ? 'analysis' : 'clientDoc'));
+  };
   if(view==='archive') return (
     <div style={S.wrap}>
       <nav style={S.nav}>
@@ -749,51 +795,20 @@ const S: Record<string,any> = {
         <button style={S.nB(false)} onClick={()=>setView('form')}>+ NOWA SESJA</button>
       </nav>
       <div style={S.main}><div style={S.card}>
-        <div style={S.sT}>Zapisane analizy ({sessions.length})</div>
+        <div style={S.sT}>Zapisane sesje ({sessions.length})</div>
+        <div style={{fontSize:10,color:"#5a5040",fontFamily:"sans-serif",letterSpacing:1,marginBottom:12,lineHeight:1.6}}>Każda analiza i każdy dokument dla klienta zapisują się tu same. Archiwum jest w tej przeglądarce na tym urządzeniu.</div>
+        {arcErr&&<div style={{...S.err,marginBottom:10}}>{arcErr}</div>}
         {sessions.length===0&&<div style={{textAlign:"center",padding:"40px 0",color:"#3a3428",fontSize:11,letterSpacing:2,fontFamily:"sans-serif"}}>Brak zapisanych sesji</div>}
-        {sessions.map((sess: any)=>(
-          <div
-  key={sess.id}
-  style={S.arcRow}
-  onClick={() => {
-    const savedForm = sess.form || {
-      name: sess.name,
-      date: sess.date,
-      hdType: sess.hdType,
-      profile: sess.profile
-    };
-
-    setSe({});
-    setShowSE(false);
-    setIntake('');
-    setSessionNotes('');
-    setCliDoc('');
-    setError('');
-    setValidErr('');
-    setCopied(false);
-    setCopiedDoc(false);
-    setFormTab('chart');
-
-    setForm(savedForm);
-    setLang(sess.lang === 'DE' ? 'DE' : 'PL');
-
-    setDetected(
-      savedForm.gates?.trim()
-        ? detect(savedForm.gates)
-        : { chs: [], ctrs: [] }
-    );
-
-    setResult(sess.result || '');
-    resultRef.current = sess.result || '';
-    setView('analysis');
-  }}
->
+        {sessions.map(sess=>(
+          <div key={sess.id} style={S.arcRow} onClick={()=>openArc(sess,'analysis')}>
             <div>
               <div style={{fontSize:13,color:"#e0d8cc",marginBottom:2,fontFamily:"Georgia,serif"}}>{sess.name}</div>
-              <div style={{fontSize:10,color:"#5a5040",fontFamily:"sans-serif",letterSpacing:1}}>{sess.date} · {sess.hdType} · {sess.profile}</div>
+              <div style={{fontSize:10,color:"#5a5040",fontFamily:"sans-serif",letterSpacing:1}}>{sess.date} · {sess.hdType} · {sess.profile}{sess.lang==='DE'?' · DE':''}</div>
+              <div style={{fontSize:9,color:"#7a6a40",fontFamily:"sans-serif",letterSpacing:1,marginTop:3}}>{[sess.result?'analiza':'', sess.cliDoc?'dokument dla klienta':''].filter(Boolean).join(' · ')}</div>
             </div>
-            <div style={{display:"flex",gap:8,alignItems:"center"}}>
+            <div style={{display:"flex",gap:8,alignItems:"center",flexWrap:"wrap",justifyContent:"flex-end"}}>
               <span style={{fontSize:10,color:"#3a3428",fontFamily:"sans-serif"}}>{new Date(sess.ts).toLocaleDateString('pl-PL')}</span>
+              {sess.cliDoc&&<button style={{...S.btnO,padding:"4px 10px",fontSize:9}} onClick={e=>{e.stopPropagation();openArc(sess,'clientDoc');}}>dokument / PDF</button>}
               <button style={{...S.btnO,padding:"4px 10px",fontSize:9}} onClick={e=>delArc(sess.id,e)}>usuń</button>
             </div>
           </div>
